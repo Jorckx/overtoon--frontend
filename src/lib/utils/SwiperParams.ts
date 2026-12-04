@@ -6,18 +6,39 @@ const modules = [FreeMode, Pagination, Scrollbar, Mousewheel]
 
 // for image gallery's >> already set as default
 export const defaultParams: SwiperOptions = {
-	slidesPerView: 'auto',
+	slidesPerView: 1,
 	spaceBetween: 0,
 	loop: true,
-	centeredSlides: false,
+	centeredSlides: true,
 	grabCursor: false,
-	speed: 500,
+	speed: 0,
 	navigation: {
    	nextEl: ".swiper-next",
    	prevEl: ".swiper-prev",
  	},
 	direction: 'horizontal',
-	modules: modules,
+  modules: modules,
+  freeMode:  false,
+	keyboard: {
+		enabled: true,
+		onlyInViewport: true
+	},
+};
+// for image gallery's >> already set as default
+export const sliderParams: SwiperOptions = {
+	slidesPerView: 'auto',
+	spaceBetween: 0,
+	loop: true,
+	centeredSlides: true,
+	grabCursor: false,
+	speed: 0,
+	navigation: {
+   	nextEl: ".swiper-next",
+   	prevEl: ".swiper-prev",
+ 	},
+	direction: 'horizontal',
+  modules: modules,
+  freeMode:  false,
 	keyboard: {
 		enabled: true,
 		onlyInViewport: true
@@ -27,7 +48,7 @@ export const defaultParams: SwiperOptions = {
 // cards
 export const cardParams: SwiperOptions = {
 		slidesPerView: 'auto',
-		spaceBetween: 6,
+		spaceBetween: 0,
 		loop: true,
 		centeredSlides: true,
 		freeMode: {

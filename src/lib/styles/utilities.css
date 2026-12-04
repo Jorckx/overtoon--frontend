@@ -8,7 +8,9 @@
     @apply col-start-1 row-start-1 min-h-0 min-w-0;
 }
 @utility label {
-    @apply px-[0.35em] py-[0.05em] border border-black/35 font-marfa font-bold text-xs text-black rounded-xs leading-tight h-fit;
+    @apply
+        font-marfa font-bold
+        text-purple-500 rounded-xl leading-none lowercase h-fit;
 }
 
 

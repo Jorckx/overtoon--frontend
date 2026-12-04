@@ -36,10 +36,10 @@
         <ul>
             {#each visibleResidents as resident (resident.id)}
                 <li class="not-last:border-b border-black/10 flex gap-4 justify-between py-0.5">
-                    <a href={resolve(resident.id)} class="font-tz">
+                    <a href={resolve(resident.id)} class="font-marfa font-black">
                         {resident.title}
                     </a>
-                    <span class="opacity-35 font-marfa font-bold">
+                    <span class="font-marfa text-black/35">
                         {formatPeriod(resident.period)}
                     </span>
                 </li>
@@ -59,10 +59,10 @@
             >
                 <li class="font-marfa font-bold text-purple-500">{newsitems[nth].category}</li>
                 {#if newsitems[nth].highlightSum}
-                    <li>{newsitems[nth]?.highlightSum}</li>
+                    <li class="font-bold">{newsitems[nth]?.highlightSum}</li>
                 {/if}
                 {#if newsitems[nth].highlightSub}
-                    <li class="opacity-35">{newsitems[nth].highlightSub}</li>
+                    <li class="text-black/35">{newsitems[nth].highlightSub}</li>
                 {/if}
             </ul>
         {/key}

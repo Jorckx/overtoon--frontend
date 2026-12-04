@@ -1,0 +1,53 @@
+<!-- VideoPlayer.svelte -->
+<script lang="ts">
+	import VideoControls from '#lib/components/VideoControls.svelte'
+
+	type Props = {
+		src?: string
+		poster?: string,
+		muted?: boolean
+		autoplay?: boolean
+		loop?: boolean
+		playsinline?: boolean
+		fit?: string
+		objectPosition?: string
+		ratio?: string | number
+		maxh?: string
+	}
+
+	let {
+		src,
+		poster,
+		muted = false,
+		autoplay = false,
+		loop = false,
+		playsinline = true,
+		fit = 'contain',
+		objectPosition,
+		ratio,
+		maxh
+	}: Props = $props()
+
+	let video: HTMLVideoElement | undefined = $state()
+	let container: HTMLElement | undefined = $state()
+</script>
+
+<div class="player relative w-fit max-w-full bg-black" bind:this={container}>
+	<video
+		bind:this={video}
+		{src}
+		{muted}
+		{autoplay}
+		{loop}
+		{playsinline}
+		poster={poster}
+		style:height={ratio ? 'auto' : undefined}
+		style:object-fit={fit}
+		style:object-position={objectPosition}
+		style:aspect-ratio={ratio}
+		style:max-height={maxh}
+	>
+		<track kind="captions" />
+	</video>
+	<VideoControls {video} {container} />
+</div>

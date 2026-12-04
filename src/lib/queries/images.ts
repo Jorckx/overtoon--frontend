@@ -2,7 +2,8 @@ export type imageType = {
   id: string,
 	uuid: string,
 	category?: string,
-	url: string,
+  url: string,
+  type: string,
 	name?: string,
 	avif?: string | null,
 	webp?: string | null,
@@ -11,9 +12,11 @@ export type imageType = {
 	height?: string,
 	srcset?: string,
 	ratio?: string,
+	focus?: string | null,
 	alt?: string,
 	caption?: string,
-	extension?: string
+  extension?: string,
+  poster?: string | null,
 };
 
 export function getImages(imgQuery: string) {
@@ -23,7 +26,8 @@ export function getImages(imgQuery: string) {
 			id: true,
 			uuid: true,
 			category: true,
-			url: true,
+      url: true,
+			type: true,
 			name: true,
 			avif: 'file.type == "image" ? file.srcset("avif") : null',
 			webp: 'file.type == "image" ? file.srcset("webp") : null',
@@ -32,9 +36,11 @@ export function getImages(imgQuery: string) {
 			height: 'file.type == "image" ? file.s3_height : null',
 			srcset: true,
 			ratio: true,
+			focus: true,
 			alt: true,
 			caption: true,
-			extension: true
-		}
+      extension: true,
+      poster: 'file.type == "video" && file.poster.isNotEmpty ? file.poster.toFile.url : null',
+    }
 	};
 }

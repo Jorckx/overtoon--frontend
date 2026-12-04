@@ -1,5 +1,6 @@
 // src/lib/utils/date.ts
 export const DATE_FORMATS = {
+	year: { year: 'numeric' },
 	long: { day: 'numeric', month: 'long', year: 'numeric' },
 	short: { day: 'numeric', month: 'short', year: 'numeric' },
 	compact: { day: '2-digit', month: '2-digit', year: '2-digit' },

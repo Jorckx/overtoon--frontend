@@ -66,7 +66,7 @@
    	@reference '#lib/styles/app.css';
 
     .subscribe {
-        @apply  mr-auto mt-main relative text-black w-full font-tz;
+        @apply  mr-auto mt-main relative text-black w-full font-marfa;
 	}
 	.subscribe-message {
 	    @apply mt-1 text-sm text-black/60;
@@ -83,6 +83,6 @@
 	    @apply outline-none text-black border-black/50 bg-transparent ;
 	}
 	.subscribe-button {
-	    @apply text-sm cursor-pointer ;
+	    @apply text-sm cursor-pointer font-bold;
 	}
 </style>

@@ -20,6 +20,7 @@ export function getPageQuery(pageId: string) {
       text: 'page.text',
       images: getImages('page.files'),
       cover: getImages('page.cover.toFile'),
+      gallery: getImages('page.gallery.toFiles'),
       activities: 'page.publicActivities',
       links: {
         query: 'page.links.toStructure',

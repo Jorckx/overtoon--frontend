@@ -1,25 +1,64 @@
 <!-- Image.svelte -->
 <script lang="ts">
+    import type { imageType } from "#lib/queries/index.js";
+	import VideoPlayer from "#lib/components/VideoPlayer.svelte";
+
+	const defaultObjectPosition = 'center'
+	const focusPattern = /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/
+
+	interface Props {
+		image?: imageType;
+		/** External image instead of `image` */
+		web?: boolean;
+		websrc?: string;
+		webalt?: string;
+		/** Optional aspect-ratio override ('16/9', 1.5 …). Omit to fill the parent. */
+		ratio?: string | number;
+		fit?: string;
+		sizes?: string;
+		maxh?: string,
+		eager?: boolean;
+		delay?: number;
+		/** video */
+		muted?: boolean,
+		autoplay?: boolean,
+		loop?: boolean,
+		playsinline?: boolean,
+		controls?: boolean,
+		pointer?: boolean,
+		onload?: () => void;
+	}
+
 	let {
 		image,
 		web = false,
 		websrc = '',
 		webalt = '',
-		ratio = '',
+		ratio,
 		fit = 'cover',
-		position = 'center',
 		sizes = '100vw',
+		maxh,
 		eager = false,
 		delay = 0,
-		masked = false,
+		muted = true,
+        autoplay = true,
+        loop = true,
+        playsinline =true,
+        controls = false,
+        pointer,
 		onload
-	} = $props();
+	}: Props = $props();
 
 	let imgEl: HTMLImageElement | undefined = $state();
 	let loaded = $state(false);
 
-	const src = $derived(web ? websrc : (image?.srcset.split(' ')[0] ?? ''));
+	const src = $derived(web ? websrc : (image?.srcset?.split(' ')[0] ?? ''));
 	const alt = $derived(web ? webalt : image?.alt || image?.name || '');
+	const objectPosition = $derived(
+		!web && fit === 'cover' && image?.focus && focusPattern.test(image.focus)
+			? image.focus
+			: defaultObjectPosition
+	)
 	const isVideo = $derived(!web && image?.type === 'video');
 
 	function handleLoad() {
@@ -33,16 +72,35 @@
 	});
 </script>
 
-{#if isVideo}
+{#if isVideo && controls}
+
+	<VideoPlayer
+		src={image?.url}
+		poster={image?.poster ?? undefined}
+		{muted}
+		{autoplay}
+		{loop}
+		{playsinline}
+		{fit}
+		{objectPosition}
+		{ratio}
+		{maxh}
+	/>
+{:else if isVideo}
 	<video
 		src={image?.url}
-		muted
-		autoplay
-		loop
-		playsinline
+		poster={image?.poster ?? undefined}
+		{muted}
+		{autoplay}
+		{loop}
+		{playsinline}
 		style:object-fit={fit}
+		style:object-position={objectPosition}
 		style:aspect-ratio={ratio}
 		style:height={ratio ? 'auto' : undefined}
+		style:max-height={maxh}
+		style:pointer-events={!pointer ? 'none' : 'inherit'}
+		onloadedmetadata={handleLoad}
 	>
 		<track kind="captions" />
 	</video>
@@ -64,11 +122,12 @@
 			decoding="async"
 			class:loaded
 			style:object-fit={fit}
-			style:object-position={position}
+			style:object-position={objectPosition}
 			style:aspect-ratio={ratio}
-			style:height={ratio ? '100%' : undefined}
+			style:height={ratio && ratio !== 'inherit' ? 'auto' : undefined}
+			style:--maxh={maxh}
 			style:transition-delay="{delay}s"
-			class:rounded-[100%]={masked}
+			style:pointer-events={!pointer ? 'none' : 'inherit'}
 			onload={handleLoad}
 			onerror={() => console.warn('Failed to load image:', src)}
 		/>
@@ -84,10 +143,9 @@
 	img,
 	video {
 		display: block;
-		/* Fill the parent by default; a container can override via --fill-w / --fill-h */
-		width: var(--fill-w, 100%);
-		height: var(--fill-h, 100%);
-		object-position: center;
+		width: 100%;
+		height: 100%;
+		max-height: var(--maxh);
 	}
 
 	img {

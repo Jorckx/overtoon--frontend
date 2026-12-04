@@ -78,7 +78,9 @@
 </main >
 
 <!-- Ooo -->
+{#if path === '/'}
 <Ooo {slideOoo} {pushOoo} />
+{/if}
 
 {#if hasFooter.includes(path)}
 	<Footer />

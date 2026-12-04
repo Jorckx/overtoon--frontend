@@ -38,7 +38,7 @@
     <!-- footer content -->
     <div class="p-main pb-sm text-black w-full">
         <!-- menu -->
-        <nav aria-label={m.footer_nav_aria()} class="border-t-3 h-full flex flex-col flex-wrap md:flex-col md:justify-end justify-end md:items-center gap-y-main">
+        <nav aria-label={m.footer_nav_aria()} class="border-t-6 h-full flex flex-col flex-wrap md:flex-col md:justify-end justify-end md:items-center gap-y-main">
             <ul class="nav-prim">
                 {#each page.data.layoutData?.footermenu ?? [] as child, i (i)}
                 <li><a href={resolve(localizeHref('/' + (child.id === 'home' ? '' : child.id)))}>{child.title}</a></li>

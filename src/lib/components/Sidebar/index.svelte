@@ -21,13 +21,13 @@
         @apply grid grid-cols-1 grid-rows-[auto_auto] gap-y-0.5;
     }
     .sidebar :global(.sidebar-header){
-        @apply border-b-2 flex items-center h-fit leading-tight lowercase mb-0.75;
+        @apply border-b-2 flex items-center h-fit leading-snug lowercase mb-0.75;
     }
     .sidebar :global(.sidebar-header > h3){
-        @apply font-bold;
+        @apply font-bold font-tz;
     }
     .sidebar :global(.sidebar-content){
-        @apply text-sm font-tz;
+        @apply text-sm font-marfa;
     }
     .sidebar::after{
         content: '';

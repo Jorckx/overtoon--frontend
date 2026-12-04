@@ -41,10 +41,7 @@
     const slides = $derived.by(() => {
         if (count === 0) return [];
         const repeats = count < minLoopSlides ? Math.ceil(minLoopSlides / count) : 1;
-        return Array.from({ length: count * repeats }, (_, i) => ({
-            item: data[i % count],
-            isClone: i >= count,
-        }));
+        return Array.from({ length: count * repeats }, (_, i) => data[i % count]);
     });
 
     onMount(() => {
@@ -91,12 +88,10 @@
 
 >
 	<swiper-container bind:this={swiperEl} class="swiper h-full w-full max-w-full" init="false">
-  		{#each slides as { item, isClone }, i (i)}
+  		{#each slides as item, i (i)}
       		<swiper-slide
                 class="content-end {variant === 'images' ? 'image-slide' : 'card-slide'}"
 	            style:--ratio={ratio ? ratio : 'inherit'}
-                aria-hidden={isClone ? 'true' : undefined}
-                inert={isClone}
             >
      			{@render slide(item)}
       		</swiper-slide>
@@ -104,8 +99,8 @@
 	</swiper-container>
     {#if (nav || variant === 'images') && count > 1}
     	<div class="swiper-nav flex justify-end">
-    		<div class="swiper-prev font-black"><Arrow rotate={90} /></div>
-    		<div class="swiper-next font-black"><Arrow rotate={270} /></div>
+    		<div class="swiper-prev font-black">&larr;</div>
+    		<div class="swiper-next font-black">&rarr;</div>
     	</div>
 	{/if}
 </div>
@@ -143,6 +138,10 @@ swiper-slide.image-slide {
 	height: 100%;
 	width: auto;
 	align-items: stretch;
+	justify-content: center;
+	overflow: hidden;
+	background-repeat: repeat;
+	width: 100%;
 }
 swiper-slide.image-slide :global(figure) {
 	display: block;
@@ -162,9 +161,9 @@ swiper-slide.image-slide :global(video) {
 	display: block;
 }
 .swiper-next, .swiper-prev{
-    @apply p-main cursor-pointer bg-gray-200 text-(--txt2);
+    @apply p-sm cursor-pointer bg-(--thm) text-(--txt2);
 }
 .swiper-nav{
-    @apply absolute right-0 bottom-0 z-200;
+    @apply absolute right-0 bottom-0 leading-none z-200;
 }
 </style>

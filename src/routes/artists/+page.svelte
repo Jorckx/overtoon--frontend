@@ -24,7 +24,7 @@
 
 <!-- SNIPPETS -->
 {#snippet card(artist)}
-    <CardArtist item={artist}  />
+    <CardArtist item={artist} ratio="6/7"  />
 {/snippet}
 {#snippet row(artist)}
     <CardRow item={artist} />
@@ -32,7 +32,7 @@
 
 <!-- MARKUP -->
 
-<article class="w-full min-w-0 grid grid-rows-[auto_minmax(0,1fr)] grid-cols-1 h-full p-main lg:p-0" >
+<article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}">
     <!-- filter -->
     <fieldset class="m-0 flex justify-center mx-main fixed border-t-2 bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-200">
         <FilterSelect
@@ -46,7 +46,7 @@
 
     {#if !hasFilter}
         <!-- current -->
-        <section class="w-full h-full mt-lg">
+        <section class="w-full h-full min-h-0">
             <!-- filtered residents are defined in the root layout load -->
             <Swiper variant="cards" data={page.data.randomArtists}  height="100%" slide={card} params={cardParams} />
         </section>
