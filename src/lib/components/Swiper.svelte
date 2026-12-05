@@ -161,9 +161,9 @@ swiper-slide.image-slide :global(video) {
 	display: block;
 }
 .swiper-next, .swiper-prev{
-    @apply  cursor-pointer text-black;
+    @apply  cursor-pointer text-white;
 }
 .swiper-nav{
-    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200  bg-(--thm)  flex justify-end gap-3;
+    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-transparent flex justify-end gap-3 mix-blend-difference backdrop-grayscale backdrop-contrast-[100];
 }
 </style>
