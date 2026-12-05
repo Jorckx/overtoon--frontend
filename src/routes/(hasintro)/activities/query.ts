@@ -32,6 +32,7 @@ const activityQuery = {
 		isListed: true,
 		id: true,
     title: true,
+    intro: true,
     subtitle: true,
 		location: true,
     eventtype: true,

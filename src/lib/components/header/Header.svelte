@@ -65,7 +65,7 @@ let closeMenu = () => {
                         <li class="font-tz lowercase leading-tight text-right">
                             <a
                                 href={resolve(localizeHref('/' + child.id, { locale: currentLang }))}
-                                class:font-normal={page.url.pathname === child.id}
+                                class:font-tz-mono={page.url.pathname === '/' + child.id}
                             >{child.title}</a>
                         </li>
                     {/each}
@@ -127,7 +127,7 @@ let closeMenu = () => {
             duration-200 transition-all;
     }
     .menu {
-         @apply h-full transition-[border-size] duration-200 border-b-6;
+         @apply h-full transition-[border] duration-200 border-b-6;
     }
     .menu-inner {
          @apply h-fit flex gap-x-4 w-full justify-between;
@@ -143,7 +143,7 @@ let closeMenu = () => {
     }
     .header-wrapper.scrolled .menu-wrapper .menu{
         /*@apply border-b-6 pb-main ;*/
-        /*@apply border-b-0 pb-main ;*/
+        @apply border-transparent ;
     }
     .header-wrapper.scrolled :global(.logo-header) {
         @apply lg:border-transparent;

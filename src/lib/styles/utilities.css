@@ -9,8 +9,8 @@
 }
 @utility label {
     @apply
-        font-marfa font-bold
-        text-purple-500 rounded-xl leading-none lowercase h-fit;
+        font-marfa font-normal
+        text-black/35 rounded-xl leading-none lowercase h-fit;
 }
 
 

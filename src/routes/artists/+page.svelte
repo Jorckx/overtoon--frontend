@@ -24,10 +24,11 @@
 
 <!-- SNIPPETS -->
 {#snippet card(artist)}
-    <CardArtist item={artist} ratio="6/7"  />
+    <CardArtist item={artist}   />
 {/snippet}
 {#snippet row(artist)}
-    <CardRow item={artist} />
+    <CardArtist item={artist} ratio="1"  />
+    <!-- <CardRow item={artist} /> -->
 {/snippet}
 
 <!-- MARKUP -->
@@ -52,10 +53,10 @@
         </section>
     {:else}
         <!-- filtered grid -->
-        <section class="artists-grid min-h-[200vh] mt-lg">
-            <ul class="lg:w-full w-full lg:px-main flex flex-col flex-wrap justify-start">
-            {#each filtered as artist, i (i)}
-                <li class="grow-0 js:reveal reveal-bottom" use:reveal={{delay: 80, duration: '600ms', opacityDuration: '300ms'}}>
+        <section class="artists-grid min-h-[200vh] mt-lg lg:px-35 mb-lg">
+            <ul class="gap-x-[2px] w-full lg:px-main grid lg:grid-cols-3 grid-cols-2  flex-wrap justify-start items-center-safe">
+            {#each [...filtered, ...filtered,...filtered] as artist, i (i)}
+                <li class="grow-0 h-full grid js:reveal reveal-bottom" use:reveal={{delay: i * 80, duration: '600ms', opacityDuration: '300ms'}}>
                     {@render row(artist)}
                 </li>
             {/each}

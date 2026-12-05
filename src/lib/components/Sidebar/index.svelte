@@ -51,7 +51,7 @@
         @apply flex justify-between gap-4 text-sm lg:border-t-6 border-t-4 border-black pt-1;
     }
     .sidebar :global(.tab-back){
-        @apply flex justify-end text-base font-bold items-center gap-x-sm leading-tight mb-main;
+        @apply font-tz flex justify-end text-base items-center gap-x-sm leading-tight mb-main;
     }
     .sidebar :global(.tab-button){
         @apply cursor-pointer text-base font-bold;

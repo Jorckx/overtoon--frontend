@@ -9,7 +9,7 @@ interface Props {
   scale?: number;
 }
 
-let { active = false, scale = 1.8 }: Props = $props();
+let { active = false, scale = 2 }: Props = $props();
 </script>
 
 <a
@@ -41,9 +41,10 @@ let { active = false, scale = 1.8 }: Props = $props();
 
   }
   .o.active {
-    @apply pointer-events-auto opacity-80;
-    transform: scale(var(--o-scale)) translateY(-0.8rem) translateX(0.5rem);
+    @apply pointer-events-auto opacity-90  ;
+    transform: scale(var(--o-scale)) translateY(-1rem) translateX(0rem);
   }
+
   svg {
     display: block;
     width: 100%;

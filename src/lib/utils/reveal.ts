@@ -36,7 +36,7 @@ export default function reveal(node: HTMLElement, options: RevealOptions = {}) {
     duration,
 		opacityDuration,
 		effect = '',
-		threshold = 0.15,
+		threshold = 0.05,
 		rootMargin = '0px 0px -10% 0px',
 		once = true
 	} = options;
