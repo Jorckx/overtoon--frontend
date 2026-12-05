@@ -32,7 +32,7 @@
 	let container: HTMLElement | undefined = $state()
 </script>
 
-<div class="player relative w-fit max-w-full bg-black" bind:this={container}>
+<div class="player group relative w-fit max-w-full bg-black" bind:this={container}>
 	<video
 		bind:this={video}
 		{src}
@@ -49,5 +49,7 @@
 	>
 		<track kind="captions" />
 	</video>
+	<div class="group-hover:opacity-100 opacity-0 duration-300">
 	<VideoControls {video} {container} />
+	</div>
 </div>

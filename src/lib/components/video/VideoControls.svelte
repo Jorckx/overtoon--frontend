@@ -83,7 +83,7 @@
 </script>
 
 <div
-	class="controls absolute inset-x-0 bottom-0 flex p-main items-stretch justify-end gap-main bg-transparent text-white font-black lowercase"
+	class="controls absolute inset-x-0 bottom-0 flex p-main text-sm items-stretch justify-end gap-main bg-transparent text-white font-black lowercase"
 >
 	<!-- <button type="button" class="control" onclick={handleToggle} aria-pressed={!paused}>
 		{paused ? 'play' : 'pause'}
@@ -100,9 +100,9 @@
 		aria-valuetext={timeText}
 		oninput={handleSeek}
 	/> -->
-	<!-- <span class="control tabular-nums max-sm:hidden flex items-center" aria-hidden="true">
+	<span class="control fixed top-main tabular-nums max-sm:hidden flex items-center text-sm" aria-hidden="true">
 		{formatTime(currentTime)} / {formatTime(duration)}
-	</span> -->
+	</span>
 	<button type="button" class="control" onclick={handleReplay}>
 		replay
 	</button>
