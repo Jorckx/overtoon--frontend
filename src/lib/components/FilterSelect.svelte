@@ -49,3 +49,9 @@
     </label>
 {/if}
 {/if}
+<style>
+   	@reference '#lib/styles/app.css';
+    * {
+        @apply font-tz;
+    }
+</style>

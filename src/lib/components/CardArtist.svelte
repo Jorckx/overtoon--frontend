@@ -8,7 +8,7 @@
     let {item, height = 'h-full', masked = false, ratio = "inherit"} = $props()
 </script>
 
-<figure class="relative border-t-6 border-l-6 border-l-black/5">
+<figure class="relative border-t-6 lg:border-l-6 border-l-transparent bg-linear-to-l from-(--thm) to-transparent">
     <a href={localizeHref(item.id)} class="grid grid-rows-[65%_auto_minmax(0,1fr)] overflow-clip {height} items-start" >
         <div class="card-image h-full min-h-0 overflow-clip" style="--fill-w:auto; --fill-h:100%">
             <Image image={item.cover} {masked} fit="cover"  />
