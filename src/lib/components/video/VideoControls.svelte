@@ -122,7 +122,7 @@
 	@reference '#lib/styles/app.css';
 
 	.control {
-		@apply cursor-pointer leading-tight text-(--thm) font-normal font-tz text-sm;
+		@apply cursor-pointer leading-tight text-(--thm) font-normal font-tz text-shadow-2xs;
 	}
 	button.control:hover {
 		@apply  text-white;

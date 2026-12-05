@@ -48,7 +48,7 @@
     /* SHARED (activity/artists) */
 
     .sidebar :global(.tabs){
-        @apply flex justify-between gap-4 text-sm lg:border-t-6 border-t-4 border-black pt-1;
+        @apply flex justify-between gap-4 text-sm lg:border-t-6 border-t-4 border-black pt-1 leading-none font-tz;
     }
     .sidebar :global(.tab-back){
         @apply font-tz flex justify-end text-base items-center gap-x-sm leading-tight mb-main;
