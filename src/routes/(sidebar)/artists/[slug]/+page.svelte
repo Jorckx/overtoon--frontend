@@ -13,10 +13,9 @@
     <Image image={img}/>
 {/snippet}
 
-{#if page.data.pageData?.gallery.length}
 <figure class="col-span-1 h-[calc(100dvh-var(--hh))] relative hidden lg:block">
+{#if page.data.pageData?.gallery.length}
     <Swiper data={page.data.pageData?.gallery} variant="images" {slide} height="100%"/>
-</figure>
 <!-- <ul class="h-full overflow-scroll flex flex-col">
     {#each page.data.pageData?.gallery as img, i (i)}
         <div class="w-2/3">
@@ -27,4 +26,5 @@
 {:else}
     <Image image={page.data.pageData?.cover}/>
 {/if}
+</figure>
 <Sidebar content={sidebarContent} />

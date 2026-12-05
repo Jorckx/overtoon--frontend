@@ -26,6 +26,7 @@ export const pageQuery  = {
       query: "page.highlights.toPages",
       select: {
           title: 'page.title',
+          id: true,
           headline: 'page.headline',
           // https://unicode-org.github.io/icu/userguide/format_parse/datetime/#date-field-symbol-table
           startdate: 'page.startdate.toDate("LLLL d y")',

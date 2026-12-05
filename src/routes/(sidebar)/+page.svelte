@@ -37,9 +37,14 @@ function prev() {
     </div>
     {/if}
     {#key nth}
-    <div class="h-full max-w-dvw">
+    <figure class="h-full max-w-dvw">
         <Image image={page.data.pageData.highlights[nth].cover} ratio="inherit" />
-    </div>
+        <figcaption class="px-sm py-0.5 fixed bottom-sm left-sm bg-white/95 backdrop-blur-sm font-tz">
+            <a href="/{page.data.pageData.highlights[nth].id}">
+            {page.data.pageData.highlights[nth].title}
+            </a>
+        </figcaption>
+    </figure>
     {/key}
 </div>
 <div class="hidden lg:block">
