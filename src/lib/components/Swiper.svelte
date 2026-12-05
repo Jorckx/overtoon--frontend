@@ -98,9 +98,9 @@
   		{/each}
 	</swiper-container>
     {#if (nav || variant === 'images') && count > 1}
-    	<div class="swiper-nav flex justify-end">
-    		<div class="swiper-prev font-black">&larr;</div>
-    		<div class="swiper-next font-black">&rarr;</div>
+    	<div class="swiper-nav ">
+    		<div class="swiper-prev font-black font-tz">&larr;</div>
+    		<div class="swiper-next font-black font-tz">&rarr;</div>
     	</div>
 	{/if}
 </div>
@@ -161,9 +161,9 @@ swiper-slide.image-slide :global(video) {
 	display: block;
 }
 .swiper-next, .swiper-prev{
-    @apply p-3 cursor-pointer bg-(--thm) text-(--txt2);
+    @apply  cursor-pointer text-black;
 }
 .swiper-nav{
-    @apply absolute right-0 bottom-0 leading-none z-200;
+    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200  bg-(--thm)  flex justify-end gap-3;
 }
 </style>

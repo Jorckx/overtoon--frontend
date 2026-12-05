@@ -83,7 +83,7 @@
 </script>
 
 <div
-	class="controls absolute inset-x-0 bottom-0 flex p-main items-stretch gap-main bg-transparent text-white font-black lowercase"
+	class="controls absolute inset-x-0 bottom-0 flex p-main items-stretch justify-end gap-main bg-transparent text-white font-black lowercase"
 >
 	<!-- <button type="button" class="control" onclick={handleToggle} aria-pressed={!paused}>
 		{paused ? 'play' : 'pause'}
