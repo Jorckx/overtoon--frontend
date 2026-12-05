@@ -1,7 +1,7 @@
 <script lang="ts">
     import Image from '#lib/components/Image.svelte'
-   	// import { formatPeriod } from '#lib/utils/formatPeriod.js';
-   	import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
+   	import { formatPeriod } from '#lib/utils/formatPeriod.js';
+   	// import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
 	import { resolve } from '$app/paths';
 
     let {item} = $props()
@@ -22,7 +22,8 @@
                 <ul class="artist-periods mt-main">
                 {#each item.periods as period, i (i)}
                     <li>
-                        <time>{formatDate(period.start, DATE_FORMATS.year)}</time>
+                        <!-- <time>{formatDate(period.start, DATE_FORMATS.year)}</time> -->
+                        <time>{formatPeriod(period)}</time>
                         {#if period.residencetype}<span class="label">{period.residencetype}</span>{/if}
                     </li>
                 {/each}
@@ -50,6 +51,6 @@
 <style>
    	@reference '#lib/styles/app.css';
     .artist-periods > li{
-        @apply font-marfa font-bold text-xs justify-start text-balance leading-tight text-black flex gap-x-sm items-center;
+        @apply font-marfa text-base justify-start text-balance leading-tight text-black flex gap-x-sm items-center;
     }
 </style>
