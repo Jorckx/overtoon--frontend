@@ -48,7 +48,7 @@ export const sliderParams: SwiperOptions = {
 // cards
 export const cardParams: SwiperOptions = {
 		slidesPerView: 'auto',
-		spaceBetween: 0,
+		spaceBetween: 2,
 		loop: true,
 		centeredSlides: true,
 		freeMode: {
