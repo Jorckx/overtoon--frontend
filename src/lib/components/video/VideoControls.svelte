@@ -2,8 +2,8 @@
 <script lang="ts" module>
     import SoundOff from "#lib/components/icon/video/SoundOff.svelte"
     import SoundOn from "#lib/components/icon/video/SoundOn.svelte"
-	import Fullscreen from "./icon/video/Fullscreen.svelte";
-	import { m } from "#lib/paraglide/messages.js";
+	import Fullscreen from "#lib/components/icon/video/Fullscreen.svelte";
+	// import { m } from "#lib/paraglide/messages.js";
 	const secondsPerMinute = 60
 	const labels = {
 		play: 'play',
@@ -75,15 +75,20 @@
 		if (document.fullscreenElement) document.exitFullscreen()
 		else target?.requestFullscreen()
 	}
+	function handleReplay() {
+		if (!video) return
+		video.currentTime = 0
+		video.play()
+	}
 </script>
 
 <div
-	class="controls absolute inset-x-0 bottom-0 flex items-stretch gap-px bg-black text-white font-black lowercase"
+	class="controls absolute inset-x-0 bottom-0 flex p-main items-stretch gap-main bg-transparent text-white font-black lowercase"
 >
-	<button type="button" class="control" onclick={handleToggle} aria-pressed={!paused}>
-		{paused ? m.play() : m.pause()}
-	</button>
-	<input
+	<!-- <button type="button" class="control" onclick={handleToggle} aria-pressed={!paused}>
+		{paused ? 'play' : 'pause'}
+	</button> -->
+	<!-- <input
 		type="range"
 		class="seek"
 		min="0"
@@ -94,19 +99,22 @@
 		aria-label={labels.seek}
 		aria-valuetext={timeText}
 		oninput={handleSeek}
-	/>
-	<span class="control tabular-nums max-sm:hidden flex items-center" aria-hidden="true">
+	/> -->
+	<!-- <span class="control tabular-nums max-sm:hidden flex items-center" aria-hidden="true">
 		{formatTime(currentTime)} / {formatTime(duration)}
-	</span>
+	</span> -->
+	<button type="button" class="control" onclick={handleReplay}>
+		replay
+	</button>
 	<button type="button" class="control flex items-center" onclick={handleMute} aria-pressed={muted}>
 		{#if muted}
-		<SoundOff />
+		sound on
 		{:else}
-		<SoundOn />
+		sound off
 		{/if}
 	</button>
 	<button type="button" class="control" onclick={handleFullscreen}>
-		<Fullscreen />
+		fullscreen
 	</button>
 </div>
 
@@ -114,10 +122,10 @@
 	@reference '#lib/styles/app.css';
 
 	.control {
-		@apply min-h-11 cursor-pointer px-main leading-tight;
+		@apply cursor-pointer leading-tight text-(--thm) font-normal font-tz text-sm;
 	}
 	button.control:hover {
-		@apply bg-white text-white;
+		@apply  text-white;
 	}
 	.control:focus-visible,
 	.seek:focus-visible {

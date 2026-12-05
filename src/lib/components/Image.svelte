@@ -1,7 +1,7 @@
 <!-- Image.svelte -->
 <script lang="ts">
     import type { imageType } from "#lib/queries/index.js";
-	import VideoPlayer from "#lib/components/VideoPlayer.svelte";
+	import VideoPlayer from "#lib/components/video/VideoPlayer.svelte";
 
 	const defaultObjectPosition = 'center'
 	const focusPattern = /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/

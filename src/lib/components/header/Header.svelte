@@ -44,13 +44,13 @@ let closeMenu = () => {
                   <ul class="flex">
                     {#each locales as locale, i (locale)}
                       {#if i > 0}<li aria-hidden="true">/</li>{/if}
-                      <li>
+                      <li class="font-tz">
                         <a
                           href={resolve(localizeHref(deLocalizeHref(page.url.pathname), { locale }))}
                           hreflang={locale}
                           lang={locale}
                           aria-current={locale === currentLang ? 'true' : undefined}
-                          class:font-bold={locale === currentLang}
+                          class:font-italic={locale === currentLang}
                           data-sveltekit-reload
                         >{locale}</a>
                       </li>

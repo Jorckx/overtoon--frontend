@@ -1,6 +1,6 @@
 <!-- VideoPlayer.svelte -->
 <script lang="ts">
-	import VideoControls from '#lib/components/VideoControls.svelte'
+	import VideoControls from '#lib/components/video/VideoControls.svelte'
 
 	type Props = {
 		src?: string

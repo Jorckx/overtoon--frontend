@@ -10,7 +10,7 @@
     <ArtistTabs/>
 {/snippet}
 {#snippet slide(img)}
-    <Image image={img}/>
+    <Image image={img} controls/>
 {/snippet}
 
 <figure class="col-span-1 h-[calc(100dvh-var(--hh))] relative hidden lg:block">

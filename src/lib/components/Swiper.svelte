@@ -161,7 +161,7 @@ swiper-slide.image-slide :global(video) {
 	display: block;
 }
 .swiper-next, .swiper-prev{
-    @apply p-sm cursor-pointer bg-(--thm) text-(--txt2);
+    @apply p-3 cursor-pointer bg-(--thm) text-(--txt2);
 }
 .swiper-nav{
     @apply absolute right-0 bottom-0 leading-none z-200;
