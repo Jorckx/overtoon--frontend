@@ -89,6 +89,8 @@
 {:else if isVideo}
 	<video
 		src={image?.url}
+		disablepictureinpicture
+		oncontextmenu={(event) => event.preventDefault()}
 		poster={image?.poster ?? undefined}
 		{muted}
 		{autoplay}

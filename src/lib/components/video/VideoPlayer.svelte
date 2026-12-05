@@ -35,6 +35,10 @@
 <div class="player group relative w-fit max-w-full bg-black" bind:this={container}>
 	<video
 		bind:this={video}
+		controlslist="nodownload"
+		disablepictureinpicture
+		disableremoteplayback
+		oncontextmenu={(event) => event.preventDefault()}
 		{src}
 		{muted}
 		{autoplay}
@@ -53,3 +57,10 @@
 	<VideoControls {video} {container} />
 	</div>
 </div>
+
+<style>
+	video {
+		-webkit-touch-callout: none; /* iOS long-press menu */
+		user-select: none;
+	}
+</style>
