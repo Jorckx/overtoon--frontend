@@ -23,7 +23,7 @@ export const pageQuery  = {
     id: true,
     title: true,
   	highlights: {
-      query: "page.highlights.toPages",
+      query: "page.highlights.toPages.shuffle",
       select: {
           title: 'page.title',
           id: true,
@@ -32,7 +32,8 @@ export const pageQuery  = {
           // https://unicode-org.github.io/icu/userguide/format_parse/datetime/#date-field-symbol-table
           startdate: 'page.startdate.toDate("LLLL d y")',
           artists: 'page.artists.toPages',
-          cover: getImages('page.cover.toFiles?.first')
+          cover: getImages('page.cover.toFiles?.first'),
+          random: getImages('page.gallery.toFiles?.shuffle.first'),
         }
     },
     // seo: globalSeoQuery ? globalSeoQuery : null,

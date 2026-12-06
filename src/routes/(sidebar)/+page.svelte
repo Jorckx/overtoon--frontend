@@ -29,7 +29,11 @@ function prev() {
 {/snippet}
 {#snippet slide(hl)}
     <figure class="h-full max-w-dvw">
+        {#if hl.random}
+            <Image image={hl.random} ratio="inherit" />
+        {:else}
         <Image image={hl.cover} ratio="inherit" />
+        {/if}
         <!-- mobile only: on desktop the title is shown next to the swiper nav via `info` -->
         <figcaption class="md:hidden px-sm py-0.5 fixed bottom-sm left-sm bg-white/95 backdrop-blur-sm font-tz">
             <a href="/{hl.id}">{hl.title}</a>
@@ -60,7 +64,7 @@ function prev() {
         </figcaption>
     </figure>
     {/key} -->
-    <Swiper data={page.data.pageData.highlights} {slide} {info} height="100%" nav/>
+    <Swiper data={page.data.pageData.highlights} {slide} {info} height="100%" variant="images" nav/>
 </div>
 <div class="hidden lg:block">
 <Sidebar content={sidebarContent} />
