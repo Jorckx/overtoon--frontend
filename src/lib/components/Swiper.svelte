@@ -172,6 +172,9 @@ swiper-slide.image-slide :global(video) {
     @apply  cursor-pointer text-black;
 }
 .swiper-nav{
-    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-white flex justify-end gap-3 font-tz;
+    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 flex justify-end gap-3 font-tz;
+}
+.swiper-info{
+    @apply text-sm font-marfa font-bold text-black;
 }
 </style>

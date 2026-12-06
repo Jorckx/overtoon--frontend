@@ -38,8 +38,7 @@ function prev() {
 {/snippet}
 {#snippet info(hl)}
     <a href="/{hl.id}">
-        {#if hl.parent}<span class="text-black/35 pr-1">{hl.parent} &rarr;</span>{/if}
-        {hl.title}
+        {#if hl.parent}<span class="text-black/35">{hl.parent}&nbsp;&rarr;&nbsp;</span>{/if}{hl.title}
     </a>
 {/snippet}
 

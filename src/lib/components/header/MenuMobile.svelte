@@ -71,6 +71,6 @@
     }
             /*bg-linear-to-b to-(--thm) from-white;*/
     .menu-item {
-        @apply text-md font-marfa lowercase leading-tight text-right overflow-clip;
+        @apply text-md font-tz lowercase leading-tight text-right overflow-clip;
     }
 </style>
