@@ -17,6 +17,7 @@
       nav?: boolean,
       ratio?: string,
       height?: string,
+      info?: Snippet<[unknown]>,
       variant?: 'cards' | 'images',
 	}
 
@@ -27,6 +28,7 @@
       nav = false,
       ratio,
       height,
+      info,
       variant = 'cards',
     }: Props = $props();
 
@@ -38,6 +40,8 @@
     let swiperEl = $state<SwiperContainer | null>(null);
 
     const count = $derived(data?.length ?? 0);
+    // real index of the active slide (loop-safe), used to resolve the `info` snippet
+    let active = $state(0);
     const slides = $derived.by(() => {
         if (count === 0) return [];
         const repeats = count < minLoopSlides ? Math.ceil(minLoopSlides / count) : 1;
@@ -87,7 +91,8 @@
     style:height={height ? height : '80vh'}
 
 >
-	<swiper-container bind:this={swiperEl} class="swiper h-full w-full max-w-full" init="false">
+	<swiper-container bind:this={swiperEl} class="swiper h-full w-full max-w-full" init="false"
+		onswiperslidechange={(e: CustomEvent) => (active = (e.detail[0].realIndex ?? 0) % count)}>
   		{#each slides as item, i (i)}
       		<swiper-slide
                 class="content-end {variant === 'images' ? 'image-slide' : 'card-slide'}"
@@ -101,6 +106,9 @@
     	<div class="swiper-nav ">
     		<div class="swiper-prev font-black font-tz">&larr;</div>
     		<div class="swiper-next font-black font-tz">&rarr;</div>
+            {#if info}
+                <div class="swiper-info pl-main">{@render info(data[active])}</div>
+            {/if}
     	</div>
 	{/if}
 </div>
@@ -161,9 +169,9 @@ swiper-slide.image-slide :global(video) {
 	display: block;
 }
 .swiper-next, .swiper-prev{
-    @apply  cursor-pointer text-white;
+    @apply  cursor-pointer text-black;
 }
 .swiper-nav{
-    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-transparent flex justify-end gap-3 mix-blend-difference backdrop-grayscale backdrop-contrast-[100];
+    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-white flex justify-end gap-3 font-tz;
 }
 </style>

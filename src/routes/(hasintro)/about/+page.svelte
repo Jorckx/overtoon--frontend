@@ -6,10 +6,10 @@
 	import Image from '#lib/components/Image.svelte';
 </script>
 {#snippet slide(img)}
-    <Image image={img} maxh="75vh"/>
+    <Image image={img} maxh="100%"/>
 {/snippet}
 
-    <div class="h-[75vh] ">
+    <div class="">
         <Swiper data={page.data.pageData?.gallery} variant="images" {slide} params={sliderParams} />
     </div>
     <div class="flex border-t-6 py-main gap-main flex-row pr-(--sidebar-w)">

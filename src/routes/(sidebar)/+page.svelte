@@ -7,6 +7,7 @@ import reveal from "#lib/utils/reveal.js"
 import Image from "#lib/components/Image.svelte"
 import HomeTab from "#lib/components/Sidebar/HomeTab.svelte"
 import Sidebar from "#lib/components/Sidebar/index.svelte"
+import Swiper from '#lib/components/Swiper.svelte';
 
 // 3. state
 const hll = $derived(page.data.pageData?.highlights.length)
@@ -26,13 +27,27 @@ function prev() {
 {#snippet sidebarContent()}
     <HomeTab/>
 {/snippet}
+{#snippet slide(hl)}
+    <figure class="h-full max-w-dvw">
+        <Image image={hl.cover} ratio="inherit" />
+        <!-- mobile only: on desktop the title is shown next to the swiper nav via `info` -->
+        <figcaption class="md:hidden px-sm py-0.5 fixed bottom-sm left-sm bg-white/95 backdrop-blur-sm font-tz">
+            <a href="/{hl.id}">{hl.title}</a>
+        </figcaption>
+    </figure>
+{/snippet}
+{#snippet info(hl)}
+    <a href="/{hl.id}">
+        {#if hl.parent}<span class="text-black/35 pr-1">{hl.parent} &rarr;</span>{/if}
+        {hl.title}
+    </a>
+{/snippet}
 
 <!-- MARKUP -->
 <div class="h-[calc(100dvh-var(--hh))] overflow-clip relative">
-    {#if hll > 1}
+    <!-- {#if hll > 1}
     <div class="absolute left-0 top-0 z-200 text-white bg-blend-difference flex gap-main p-sm text-base">
         <button class=" font-black cursor-pointer" onclick={prev}>&larr;</button>
-        <!-- <span class=" font-black">{nth + 1}/{hll}</span> -->
         <button class=" font-black cursor-pointer" onclick={next}>&rarr;</button>
     </div>
     {/if}
@@ -45,7 +60,8 @@ function prev() {
             </a>
         </figcaption>
     </figure>
-    {/key}
+    {/key} -->
+    <Swiper data={page.data.pageData.highlights} {slide} {info} height="100%" nav/>
 </div>
 <div class="hidden lg:block">
 <Sidebar content={sidebarContent} />
