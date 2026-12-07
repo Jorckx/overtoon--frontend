@@ -9,10 +9,17 @@
     <Image image={img} maxh="100%"/>
 {/snippet}
 
-    <div class="">
-        <Swiper data={page.data.pageData?.gallery} variant="images" {slide} params={sliderParams} />
-    </div>
-    <div class="flex border-t-6 py-main gap-main flex-row pr-(--sidebar-w)">
+<section class="">
+    <Swiper data={page.data.pageData?.gallery} variant="images" {slide} params={sliderParams} />
+</section>
+<section class="border-t-2 py-lg ">
+    <div class="max-w-250 lg:pr-(--sidewar-w-inner)">
         <Blocks />
-        <Blocks />
     </div>
+</section>
+<section class="border-t-2 py-lg">
+    studio's… (foto's?)
+</section>
+<section class="border-t-2 py-lg">
+    contact…
+</section>

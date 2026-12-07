@@ -138,7 +138,7 @@ let closeMenu = () => {
         @apply  duration-300 transition-[background];
     }
     .header-wrapper.scrolled .menu-wrapper {
-        /*@apply   h-fit bg-linear-to-bl  to-white/8 from-white backdrop-blur-[0px];*/
+        /*@apply   h-fit bg-linear-to-bl  to-white/95 from-white backdrop-blur-[0px];*/
         /*bg-linear-to-bl  to-white/85 from-(--thm)*/
     }
     .header-wrapper.scrolled .menu-wrapper .menu{
@@ -147,5 +147,9 @@ let closeMenu = () => {
     }
     .header-wrapper.scrolled :global(.logo-header) {
         @apply lg:border-transparent;
+    }
+
+    li{
+        @apply text-shadow-(--text-shadow-xl);
     }
 </style>

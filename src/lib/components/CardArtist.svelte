@@ -24,7 +24,7 @@
             <ul class="artist-periods">
             {#each item.periods as period, i (i)}
                 <li>
-                    <time>{formatPeriod(period)}</time>
+                    <time class="font-bold">{formatPeriod(period)}</time>
                     {#if period.residencetype}<span class="label">&nbsp;&nbsp;{period.residencetype}</span>{/if}
                 </li>
             {/each}

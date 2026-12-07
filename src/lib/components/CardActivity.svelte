@@ -6,72 +6,42 @@
 
     let {item} = $props()
 </script>
+{#snippet title()}
+    <!-- title + dates -->
+    <h3 class="text-md font-tz text-balance leading-tight">{item.title}</h3>
+    <h2 class="text-md text-black/35 font-tz text-balance leading-tight mb-0">{item.subtitle}</h2>
+    <!-- location -->
+
+{/snippet}
+{#snippet specs()}
+    <!-- Date -->
+    <div class="flex flex-col justify-start">
+    <!-- <p class="font-bold leading-snug text-left">{item.eventtype}</p> -->
+    {#if item.end}
+    <time class="font-marfa font-bold  text-intro text-balance text-black leading-snug">
+        {formatPeriod(item)}
+    </time>
+    {:else if item.start}
+    <time class="font-marfa font-bold  text-intro text-balance text-black leading-snug">
+        {formatDate(item.start, DATE_FORMATS.compact)}
+    </time>
+    {/if}
+    </div>
 
 
-<div class="flex gap-x-main">
+{/snippet}
 
-    <!-- CARD -->
-    <a href={item.id}>
-        <article class="group h-full w-full gap-x-main flex lg:flex-row flex-row justify-between border-t-2">
-            <!-- cover -->
-            <figure class="card-image lg:w-2/8 w-1/2 shrink-0 grow-0 grayscale-100 duration-300 opacity-80 group-hover:opacity-100 group-hover:grayscale-0" style="--fill-w:100%; --fill-h:auto">
-                <Image image={item.cover} ratio="6/5" />
-            </figure>
-            <!-- title + dates -->
-            <header class="lg:w-6/8 w-1/2 lg:py-main py-sm grid lg:grid-cols-[minmax(0,1fr)_25%] lg:pr-main">
-                <div class="mb-lg">
-                    <h3 class="text-md font-tz text-balance leading-tight">{item.title}</h3>
-                    <h2 class="text-md text-black/35 font-tz text-balance leading-tight mb-main">{item.subtitle}</h2>
-                    <p class="label w-fit self-start opacity-35">{item.eventtype}</p>
-                </div>
-                <!-- Date -->
-                <div class="flex flex-col items-end gap-y-main pb-main">
-                    <div class="flex">
-                        {#if item.end}
-                        <time class="font-marfa w-full text-right font-bold text-base text-balance leading-snug text-black">
-                            {formatPeriod(item)}
-                        </time>
-                        {:else if item.start}
-                        <time class="font-marfa w-full text-right font-bold text-base text-balance leading-snug text-black">
-                            {formatDate(item.start, DATE_FORMATS.compact)}
-                        </time>
-                        {/if}
-                    </div>
-                    {#if item.location}
-                    <p class="text-xs text-black/35 text-right font-bold leading-tight">{item.location}</p>
-                    {/if}
-                </div>
-            </header>
-        </article>
-    </a>
-
-    <!-- PROJECTS (hidden on mobile) -->
-    <div class="w-[calc(var(--sidebar-w)-var(--spacing-main)*2)] flex-col shrink-0 lg:flex hidden h-full pt-main border-t-2 opacity-35">
-        <!-- artists -->
-        {#if item.artists.length}
-        <ul>
-            <!-- <li class="font-bold leading-snug w-full text-right mb-main">artists</li> -->
-            {#each item.artists as link, i (i)}
-            <li class="font-bold leading-snug w-full text-right text-xs">
-                <a href={resolve("/" + link.id)} class="text-right">
-                    {link.title}
-                </a>
-            </li>
-            {/each}
-        </ul>
-        {/if}
-
-        <!-- links -->
-        {#if item.links.length}
-        <ul>
-            {#each item.links as link, i (i)}
-            <li class="font-tz leading-snug w-full not-first:border-t border-black/20">
-                <a href={resolve("/" + link.id)} class="flex justify-between gap-x-sm w-full items-center">
-                    {link.label}
-                </a>
-            </li>
-            {/each}
-        </ul>
+<!-- <a href={item.id} class="grid relative grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,calc(var(--sidebar-w)-var(--spacing-main)*2))] gap-x-main w-full"> -->
+<a href={item.id} class="grid items-end mt-0 relative grid-cols-1 max-lg:grid-rows-2 lg:grid-cols-[var(--sidebar-w-inner)_minmax(0,3fr)] gap-x-main w-full">
+    <!-- INFO -->
+    <div class="lg:border-b-2 border-black pb-sm pt-lg flex flex-col gap-0.5 justify-end h-full">
+        {@render specs()}
+        {#if item.location}
+            <p class=" text-black/35 text-base font-marfa font-bold text-balance hyphens-none leading-snug">{item.location}</p>
         {/if}
     </div>
-</div>
+    <div class=" border-b-2 border-black/35 group-hover:border-black duration-300  pb-sm pt-lg flex flex-col">
+        {@render title()}
+    </div>
+    <!-- PROJECTS (hidden on mobile) -->
+</a>

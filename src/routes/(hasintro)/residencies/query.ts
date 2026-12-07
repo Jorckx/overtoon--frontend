@@ -11,6 +11,17 @@ export type pageQueryType = {
     seo: seoQueryType
   }
 };
+
+const resicenyQuery = {
+	query: 'page.children',
+	select: {
+		isListed: true,
+		id: true,
+    title: true,
+    text: 'page.text.inline',
+    periods: true,
+  },
+}
 export const pageQuery  = {
  	query: `page("residencies")`,
   select: {
@@ -18,6 +29,7 @@ export const pageQuery  = {
     intro: 'page.intro.inline',
     images: getImages('page.files'),
     blocks: 'page.blocks.toBlocks',
+    residencies: resicenyQuery,
 		seo: getSeoQuery
  	}
 };

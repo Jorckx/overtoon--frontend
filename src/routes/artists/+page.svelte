@@ -55,9 +55,9 @@
         <!-- filtered grid -->
             <!-- <h1 class="mx-auto font-tz-mono text-intro sticky top-main z-800 my-lg">{selections.years}</h1> -->
         <section class="artists-grid min-h-[200vh]  lg:px-35 mb-lg">
-            <ul class="gap-x-0.5 w-full lg:px-main grid lg:grid-cols-3 grid-cols-2  flex-wrap justify-start items-center-safe">
-            {#each [...filtered, ...filtered,...filtered] as artist, i (i)}
-                <li class="grow-0 h-full grid js:reveal reveal-right" use:reveal={{delay: i * 80, duration: '600ms', opacityDuration: '300ms'}}>
+            <ul class="gap-x-1.5 w-full lg:px-main grid lg:grid-cols-3 grid-cols-2 items-center">
+            {#each filtered as artist, i (i)}
+                <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
                     {@render row(artist)}
                 </li>
             {/each}

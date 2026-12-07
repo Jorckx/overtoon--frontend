@@ -10,7 +10,7 @@
 @utility label {
     @apply
         font-marfa font-normal
-        text-black/35 rounded-xl leading-none lowercase h-fit;
+        text-black/35 leading-none lowercase h-fit;
 }
 
 

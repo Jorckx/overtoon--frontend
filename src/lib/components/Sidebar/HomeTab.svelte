@@ -39,7 +39,7 @@
                     <a href={resolve(resident.id)} class="font-marfa font-black">
                         {resident.title}
                     </a>
-                    <span class="font-marfa text-black/35">
+                    <span class="font-marfa font-bold text-black/35">
                         {formatPeriod(resident.period)}
                     </span>
                 </li>
@@ -62,7 +62,7 @@
                     <li class="font-bold">{newsitems[nth]?.highlightSum}</li>
                 {/if}
                 {#if newsitems[nth].highlightSub}
-                    <li class="text-black/35">{newsitems[nth].highlightSub}</li>
+                    <li class="font-tz text-black/35">{newsitems[nth].highlightSub}</li>
                 {/if}
             </ul>
         {/key}

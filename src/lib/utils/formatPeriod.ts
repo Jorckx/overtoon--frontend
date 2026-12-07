@@ -6,8 +6,8 @@ export function formatPeriod(period) {
     ? (period.end ? formatDate(period.start, DATE_FORMATS.start) : formatDate(period.start, DATE_FORMATS.compact))
     : '';
 	const end = period.end
-		? `${NNBSP}–${NNBSP}${formatDate(period.end, DATE_FORMATS.compact)}`
-		: `${NNBSP}–${NNBSP}...`;
+		? `—${formatDate(period.end, DATE_FORMATS.compact)}`
+		: `—...`;
 
 	return `${start}${end}`.trim();
 }

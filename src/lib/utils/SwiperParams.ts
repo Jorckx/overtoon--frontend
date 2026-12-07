@@ -48,7 +48,7 @@ export const sliderParams: SwiperOptions = {
 // cards
 export const cardParams: SwiperOptions = {
 		slidesPerView: 'auto',
-		spaceBetween: 2,
+		spaceBetween: 6,
 		loop: true,
 		centeredSlides: true,
 		freeMode: {
@@ -71,6 +71,38 @@ export const cardParams: SwiperOptions = {
       enabled: true,
       sensitivity: 0.8,
     },
+		modules: modules,
+		keyboard: {
+			enabled: true,
+			onlyInViewport: false
+		},
+	};
+// cards
+export const homeSwiper: SwiperOptions = {
+		slidesPerView: 'auto',
+		spaceBetween: 2,
+		loop: true,
+		// centeredSlides: true,
+		// freeMode: {
+		// 	enabled: true,
+  //     momentum: false, // no easing after drag/wheel
+		// 	sticky: false,
+		// },
+		grabCursor: false,
+		speed: 0,
+  //   autoplay: {
+  //     delay: 0,
+  //     disableOnInteraction: false,
+  //   },
+		navigation: {
+     	nextEl: ".swiper-next",
+     	prevEl: ".swiper-prev",
+   	},
+		direction: 'horizontal',
+    // mousewheel: {
+    //   enabled: true,
+    //   sensitivity: 0.8,
+    // },
 		modules: modules,
 		keyboard: {
 			enabled: true,

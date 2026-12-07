@@ -152,7 +152,8 @@
 
 	img {
 		opacity: 0;
-		transition: opacity 400ms ease-in-out;
+		transition: opacity 600ms ease-in;
+		transition-delay: 800ms;
 	}
 	img.loaded {
 		opacity: 1;

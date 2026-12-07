@@ -48,7 +48,7 @@
 			type="email"
 			name="EMAIL"
 			class="subscribe-input"
-			placeholder="E-mail adres"
+			placeholder="e-mail adres"
 			required
 			bind:value={email}
 			disabled={status === 'loading'}
@@ -66,7 +66,7 @@
    	@reference '#lib/styles/app.css';
 
     .subscribe {
-        @apply  mr-auto mt-main relative text-black w-full font-marfa;
+        @apply  mr-auto mt-main relative text-black w-full font-marfa font-bold;
 	}
 	.subscribe-message {
 	    @apply mt-1 text-sm text-black/60;

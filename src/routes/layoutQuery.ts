@@ -44,6 +44,16 @@ export const layoutQuery = {
 				url: 'page.url'
 			}
 		},
+    footermenu: {
+      query: 'site.footermenu.toPages',
+			select: {
+				id: true,
+				title: true,
+				isListed: true,
+				modified: "page.modified('c', 'date')",
+				url: 'page.url'
+			}
+		},
 		children: {
 			query: 'site.children',
 			select: {
