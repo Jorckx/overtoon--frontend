@@ -35,15 +35,16 @@
     <div class="sidebar-content">
         <ul>
             {#each visibleResidents as resident (resident.id)}
+                {#if !resident.period.yearonly}
                 <li class="not-last:border-b border-black/5 flex gap-4 justify-between py-0.5">
                     <a href={resolve(resident.id)} class="font-marfa font-black">
                         {resident.title}
                     </a>
                     <span class="font-marfa font-bold text-black/35">
-                        {resident.period.yearonly}
                         {formatPeriod(resident.period)}
                     </span>
                 </li>
+                {/if}
             {/each}
         </ul>
     </div>
