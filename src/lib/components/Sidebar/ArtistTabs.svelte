@@ -7,6 +7,7 @@
 	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import  Image  from '#lib/components/Image.svelte';
+	import Swiper from '../Swiper.svelte';
 
     // 2. state
     let activeTab = $state<string>('text');
@@ -66,12 +67,12 @@
 {/snippet}
 {#snippet periods()}
     <header class="sidebar-header justify-end">
-        <h3>residency</h3>
+        <h3>Overtoon residency</h3>
     </header>
     <div class="sidebar-content mb-0">
         <ul>
             {#each page.data.pageData.periods as period, i (i)}
-                <li class="not-last:border-b border-black/5 font-marfa font-bold flex gap-sm items-center justify-start py-0.5">
+                <li class="not-last:border-b border-black/5 font-marfa font-bold flex gap-sm items-center justify-between py-0.5">
                     {formatPeriod(period)}
                     {#if period.residencetype}<span class="label">{period.residencetype}</span>{/if}
                 </li>
@@ -96,7 +97,7 @@
             class="tab-button lg:hidden {activeTab === 'gallery' ? '' : 'opacity-35'}"
             onclick={() => (activeTab = 'gallery')}
         >
-            images
+            gallery
         </button>
         <!-- sec tab -->
         {#if pg.activities?.length || pg.periods?.length || pg.links?.length || pg.presentations?.length }
@@ -105,7 +106,7 @@
             class="tab-button {activeTab === 'activities' ? '' : 'opacity-35'}"
             onclick={() => (activeTab = 'activities')}
         >
-           more info
+            info & links
         </button>
         {/if}
     </div>
@@ -113,11 +114,11 @@
 
 
 <!-- Markup -->
-<div class="grid grid-rows-[auto_minmax(0,1fr)_auto] flex-col h-full gap-y-main">
+<div class="grid grid-rows-[auto_minmax(0,1fr)_auto] flex-col h-full gap-y-0">
     <!-- headline -->
-    <header>
+    <header class="flex flex-row-reverse justify-between gap-lg items-start border-b-4 lg:border-b-6 pb-sm">
         <a href={resolve(localizeHref('/artists'))} class="tab-back">
-            ← artists
+            ←&nbsp;artists
         </a>
         <h1 class="tab-title">{page.data.pageData?.title}</h1>
     </header>
@@ -126,10 +127,10 @@
     <div class="flex flex-col justify-start">
         <!-- info -->
         {#if activeTab === 'text'}
-        <div class="tab-text">{@html page.data.pageData?.text}</div>
+        <div class="tab-text pt-md">{@html page.data.pageData?.text}</div>
         <!-- activities -->
         {:else if activeTab === 'activities'}
-        <div class="my-main flex flex-col gap-y-main h-full overflow-y-scroll">
+        <div class="my-main pt-md flex flex-col gap-y-md h-full overflow-y-scroll">
             <figure>
                 {@render periods()}
             </figure>
@@ -150,9 +151,17 @@
             {/if}
         </div>
         {:else if activeTab === 'gallery'}
-            <figure class="lg:hidden">
-                <Image image={page.data.pageData?.cover}/>
-            </figure>
+        <div class="lg:hidden overflow-scroll">
+            <ul class="flex flex-col gap-y-main">
+                {#each page.data.pageData?.gallery as img (img.id)}
+                    <li>
+                        <figure>
+                            <Image image={img}/>
+                        </figure>
+                    </li>
+                {/each}
+            </ul>
+        </div>
         {/if}
     </div>
 

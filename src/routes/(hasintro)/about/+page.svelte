@@ -23,3 +23,6 @@
 <section class="border-t-2 py-lg">
     contact…
 </section>
+<section class="border-t-2 py-lg">
+    partners…
+</section>

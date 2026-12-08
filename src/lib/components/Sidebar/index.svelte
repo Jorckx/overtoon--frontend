@@ -48,16 +48,16 @@
     /* SHARED (activity/artists) */
 
     .sidebar :global(.tabs){
-        @apply flex justify-between gap-4 text-sm lg:border-t-6 border-t-4 border-black pt-1 leading-none font-tz;
+        @apply flex justify-between gap-4 text-sm lg:border-t-6 border-t-4 border-black pt-sm leading-none font-tz;
     }
     .sidebar :global(.tab-back){
-        @apply font-tz flex justify-end text-base items-center gap-x-sm leading-tight mb-main;
+        @apply font-tz flex justify-end lg:text-base text-md items-center gap-x-sm leading-tight mb-main;
     }
     .sidebar :global(.tab-button){
-        @apply cursor-pointer text-base font-bold;
+        @apply cursor-pointer lg:text-base text-md font-bold;
     }
     .sidebar :global(.tab-title){
-        @apply font-tz text-lg lg:text-md leading-tight sticky top-0;
+        @apply font-tz text-lg lg:text-md leading-none sticky top-0;
     }
     .sidebar :global(.tab-subtitle){
         @apply font-tz text-base text-black/35 leading-tight mt-1;
