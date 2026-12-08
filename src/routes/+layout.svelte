@@ -28,7 +28,7 @@
 	const OooUp = ['/artists', '/activities'];
     const slideOoo = $derived(OooRight.includes(path))
     const pushOoo = $derived(OooUp.includes(path))
-	let hh = $state(200);
+	let hh = $state(0);
 	let y = $state(0)
 	let w = $state(0)
 
@@ -65,9 +65,10 @@
 
 <!-- SNIPPETS -->
 {#snippet logoheader()}
+    <!-- outside the main header to measure the height globally -->
     <div class="logo-header grid items-center relative" bind:clientHeight={hh}>
         <LogoO active={y > 50} />
-        <Logo duration={3000} interval={10000} hide={y > 50} />
+        <Logo duration={3000} interval={5000} hide={y > 50} />
     </div>
 {/snippet}
 
@@ -86,19 +87,3 @@
 {#if hasFooter.includes(path)}
 	<Footer />
 {/if}
-
-<!-- DATA DEBUG -->
-<!-- {#snippet datarows()}
-	<Datarow data={JSON.stringify(page.data.pageData, null, 2)} sum="page data" />
-	<Datarow data={JSON.stringify(page.data.layoutData, null, 2)} sum="layout data" />
-{/snippet}
-<Datawrapper content={datarows} /> -->
-<style>
-    @reference '#lib/styles/app.css';
-    .logo-header{
-        @apply
-            col-span-1
-            z-100 min-w-0 h-full flex items-start p-main lg:pl-0 lg:ml-main duration-300
-            lg:border-b-6 border-black;
-    }
-</style>

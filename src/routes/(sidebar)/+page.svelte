@@ -1,6 +1,8 @@
 <script lang="ts">
 // 1. internal
 import { page } from '$app/state';
+import { fade } from 'svelte/transition';
+
 // import reveal from "#lib/utils/reveal.js"
 
 // 1. components
@@ -29,15 +31,21 @@ import { homeSwiper } from '#lib/utils/SwiperParams.ts';
     <HomeTab/>
 {/snippet}
 {#snippet slide(hl, text)}
-    <figure class="h-full max-w-dvw flex justify-end">
-        {#if hl.random}
-            <Image image={hl.random} ratio="inherit" />
+    <figure class="group h-full max-w-dvw flex justify-end">
+        {#if hl.page[0].random}
+            <Image image={hl.page[0].random} ratio="inherit" />
         {:else}
-        <Image image={hl.cover} ratio="inherit" />
+        <Image image={hl.page[0].cover} ratio="inherit" />
         {/if}
         <!-- mobile only: on desktop the title is shown next to the swiper nav via `info` -->
-        <figcaption class="md:hidden px-sm py-0.5 fixed bottom-sm left-sm bg-white/95 backdrop-blur-sm font-tz">
-            <a href="/{hl.id}">{text ? text : hl.title}</a>
+        <figcaption class="opacity-0 group-hover:opacity-100 duration-300 px-main py-sm fixed bottom-0 left-0 bg-linear-to-r from-white/95 to-(--thm) backdrop-blur-sm font-tz">
+            {#if text}
+                <p>
+                    {@html text}
+                </p>
+            {:else}
+                {#if hl.page[0].parent}<a href="/{hl.page[0].Id}" class="text-black/35">{hl.page[0].parent}&nbsp;&rarr;&nbsp;</a>{/if}<a href="/{hl.page[0].id}">{hl.page[0].title}</a>
+            {/if}
         </figcaption>
     </figure>
 {/snippet}
@@ -61,13 +69,13 @@ import { homeSwiper } from '#lib/utils/SwiperParams.ts';
     </figure>
 {/snippet}
 {#snippet info(hl)}
-    <a href="/{hl.id}">
-        {#if hl.parent}<span class="text-black/35">{hl.parent}&nbsp;&rarr;&nbsp;</span>{/if}{hl.title}
+    <a href="/{hl.page[0].id}">
+        {#if hl.page[0].parent}<span class="text-black/35">{hl.page[0].parent}&nbsp;&rarr;&nbsp;</span>{/if}{hl.page[0].title}
     </a>
 {/snippet}
 
 <!-- MARKUP -->
-<div class="h-[calc(100dvh-var(--hh))] overflow-scroll relative">
+<div class="h-[calc(100dvh-var(--hh))] overflow-scroll relative bg-black">
     <!-- {#if hll > 1}
     <div class="absolute left-0 top-0 z-200 text-white bg-blend-difference flex gap-main p-sm text-base">
         <button class=" font-black cursor-pointer" onclick={prev}>&larr;</button>
@@ -84,12 +92,17 @@ import { homeSwiper } from '#lib/utils/SwiperParams.ts';
         </figcaption>
     </figure>
     {/key} -->
-    <!-- <Swiper data={page.data.pageData.highlights} {slide} {info} params={homeSwiper} height="100%" variant="images" nav/> -->
     {#if page.data.pageData.highlights.length}
+        <div transition:fade={{ duration: 2000, delay: 300 }} class="h-full">
+
+    <Swiper  data={page.data.pageData.highlights} {slide} {info} params={homeSwiper} height="100%"/>
+        </div>
+    {/if}
+    <!-- {#if page.data.pageData.highlights.length}
     <div class="flex flex-wrap justify-end h-full overflow-clip">
         {@render highlight(page.data.pageData.highlights[0].page[0], page.data.pageData.highlights[0].text)}
     </div>
-    {/if}
+    {/if} -->
 </div>
 <div class="hidden lg:block">
 <Sidebar content={sidebarContent} />

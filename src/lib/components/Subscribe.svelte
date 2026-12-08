@@ -66,7 +66,7 @@
    	@reference '#lib/styles/app.css';
 
     .subscribe {
-        @apply  mr-auto relative text-black w-full font-marfa font-bold;
+        @apply  mr-auto relative text-black w-full font-marfa font-bold max-w-160;
 	}
 	.subscribe-message {
 	    @apply mt-1 text-sm text-black/60;

@@ -23,7 +23,7 @@
         <nav aria-label={m.footer_nav_aria()} class="border-t-6 w-full h-full flex flex-col flex-wrap md:flex-col justify-between items-between gap-y-main">
             <!-- subscribe -->
             <div class=" mr-auto w-full">
-                <p class="font-tz">subscribe to our newsletter</p>
+                <p class="font-tz text-md">subscribe to our newsletter</p>
                 <Subscribe />
             </div>
 

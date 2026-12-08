@@ -8,7 +8,7 @@
     let {item, archive = false} = $props()
 </script>
 
-<figure class="relative bg-linear-to-tl from-(--thm) to-transparent">
+<figure class="relative lg:bg-linear-to-tl from-(--thm) to-transparent">
     <a href={localizeHref(item.id)} class="flex flex-col overflow-clip" >
         <!-- image -->
         <div class="card-image grow-0 min-h-0 overflow-clip" style="--fill-w:auto; --fill-h:100%">
@@ -16,23 +16,17 @@
         </div>
 
         <!-- info -->
-        <div class="flex flex-col gap-main h-full shrink pb-lg w-full">
+        <div class="flex flex-col gap-main h-full shrink pb-md w-full">
             <header class="artist-name" class:archive>
                 <h3>{item.title}</h3>
             </header>
             <ul class="artist-latest">
+                {#each item.periods as period, i (i)}
                 <li>
-                    <time>{formatPeriod(item.periods[0])}</time>
-                    {#if item.periods[0].residencetype}<span class="label">{item.periods[0].residencetype}</span>{/if}
-                </li>
-                {#if item.periods.slice(1).length}
-                {#each item.periods.slice(1) as period, i (i)}
-                <li>
-                    <time class="text-black/35">{formatPeriod(period)}</time>
-                    {#if period.residencetype}<span class="label">{period.residencetype}</span>{/if}
+                    <time class="text-black/{i == 0 ? 100 : 35}">{formatPeriod(period)}</time>
+                    {#if period.residencetype}<span class="text-black/{i == 0 ? 100 : 35}">{period.residencetype}</span>{/if}
                 </li>
                 {/each}
-                {/if}
             </ul>
         </div>
     </a>
@@ -41,7 +35,7 @@
 <style>
    	@reference '#lib/styles/app.css';
     .artist-name {
-        @apply text-left pt-sm px-sm flex flex-col gap-3 border-t-6;
+        @apply text-left pt-sm px-sm flex flex-col gap-3 lg:border-t-6 border-t-4;
     }
     .artist-name > h3{
         @apply text-md font-tz min-w-full text-balance leading-none mb-0;
@@ -51,8 +45,8 @@
     }
     .artist-latest > li {
         @apply
-            px-sm
-            font-marfa text-sm text-balance leading-snug text-black
+            px-sm font-marfa text-sm text-balance leading-snug text-black
+            not-first:border-t border-black/5
             flex gap-2 items-start justify-start;
     }
     .artist-latest > li > time{

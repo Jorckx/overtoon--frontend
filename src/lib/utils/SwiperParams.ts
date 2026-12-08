@@ -57,7 +57,7 @@ export const cardParams: SwiperOptions = {
 			sticky: false,
 		},
 		grabCursor: false,
-		speed: 8000,
+		speed: 20000,
     autoplay: {
       delay: 0,
       disableOnInteraction: false,
@@ -79,21 +79,21 @@ export const cardParams: SwiperOptions = {
 	};
 // cards
 export const homeSwiper: SwiperOptions = {
-		slidesPerView: 'auto',
-		spaceBetween: 2,
+		slidesPerView: 2,
+		spaceBetween: 6,
 		loop: true,
-		// centeredSlides: true,
+		centeredSlides: true,
 		// freeMode: {
 		// 	enabled: true,
   //     momentum: false, // no easing after drag/wheel
 		// 	sticky: false,
 		// },
 		grabCursor: false,
-		speed: 0,
-  //   autoplay: {
-  //     delay: 0,
-  //     disableOnInteraction: false,
-  //   },
+		speed: 20000,
+    autoplay: {
+      delay: 0,
+      disableOnInteraction: false,
+    },
 		navigation: {
      	nextEl: ".swiper-next",
      	prevEl: ".swiper-prev",
@@ -105,7 +105,7 @@ export const homeSwiper: SwiperOptions = {
     // },
 		modules: modules,
 		keyboard: {
-			enabled: true,
+			enabled: false,
 			onlyInViewport: false
 		},
 	};

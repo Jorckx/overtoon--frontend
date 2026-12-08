@@ -85,7 +85,7 @@ let closeMenu = () => {
             {@render logoheader()}
             <!-- MENU mobile -->
             {#if w < 976}
-            <div class="menu-toggle col-start-2 w-[calc(8.5vw+1.83rem)] lg:hidden pr-main">
+            <div class="menu-toggle col-start-2 h-lg lg:hidden flex items-center">
                 {@render mobileToggle()}
             </div>
             <div class="menu-drop row-start-2 col-span-2">
@@ -106,9 +106,17 @@ let closeMenu = () => {
     @reference "#lib/styles/app.css";
     .header-top {
         @apply
-            w-full lg:h-full grid lg:block grid-cols-[1fr_auto] grid-rows-[auto_auto] gap-x-main lg:gap-0 z-400
+            w-full lg:h-full z-400
+            lg:block grid grid-cols-[1fr_auto] grid-rows-[auto_auto] gap-x-main lg:gap-0
             bg-white/95 backdrop-blur-sm border-b-4
             lg:border-none lg:backdrop-blur-none lg:bg-transparent;
+    }
+    /* logo header lives in the root layout for height calc */
+    .header-top :global(.logo-header){
+        @apply
+            col-span-1
+            z-100 min-w-0 h-full flex items-center p-sm duration-300
+            lg:p-main lg:ml-main lg:pl-0 lg:border-b-6 border-black;
     }
     /* the collapse lives in its own grid, so the logo/toggle row never re-lays out.
        0fr -> 1fr is interpolable, 0fr -> auto is not */
