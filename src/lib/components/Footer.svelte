@@ -15,10 +15,10 @@
 </script>
 
 
-<footer class="z-800 relative" style:--thm={page.data.theme || 'var(--color-cyan-400)'}>
+<footer class="bg-linear-to-t from-white  via-(--thm) to-(--thm) z-800 relative" style:--thm={page.data.theme || 'var(--color-cyan-400)'}>
 
     <!-- footer content -->
-    <div class="bg-(--thm) p-main text-black min-h-[30vh] w-full h-full gap-main relative flex">
+    <div class="p-main pt-0 text-black min-h-[30vh] w-full h-full gap-main relative flex">
         <!-- menu -->
         <nav aria-label={m.footer_nav_aria()} class="border-t-6 w-full h-full flex flex-col flex-wrap md:flex-col justify-between items-between gap-y-main">
             <!-- subscribe -->
@@ -60,10 +60,10 @@
 
 <style>
    	@reference '#lib/styles/app.css';
-    footer::before{
+    /*footer::before{
         content: '';
         @apply bg-linear-to-b from-transparent  via-(--thm) to-(--thm)  h-50 w-full block;
-    }
+    }*/
     .nav-prim{
         @apply w-full flex flex-col flex-wrap gap-x-main text-md font-normal lowercase leading-tight font-tz text-left;
     }
