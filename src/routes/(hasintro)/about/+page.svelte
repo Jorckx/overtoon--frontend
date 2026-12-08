@@ -10,11 +10,14 @@
 {/snippet}
 
 <section class="">
-    <Swiper data={page.data.pageData?.gallery} variant="images" {slide} params={sliderParams} />
 </section>
-<section class="border-t-2 py-lg ">
-    <div class="max-w-250 lg:pr-(--sidewar-w-inner)">
+<section class="border-t-2 py-lg lg:flex gap-md">
+    <div class="lg:w-1/2">
         <Blocks />
+    </div>
+    <div class="lg-1/2">
+
+    <Swiper data={page.data.pageData?.gallery} variant="images" {slide} params={sliderParams} />
     </div>
 </section>
 <section class="border-t-2 py-lg">

@@ -9,8 +9,7 @@ export const prerender = false;
 export async function load({ url, locals }) {
   const lang = getLocale();
   const preview = getPreview(url);
-  // const pageId = deLocalizeUrl(url).pathname.replace(/^\/|\/$/g, '');
-  const pageId = deLocalizeUrl(url).pathname;
+  const pageId = deLocalizeUrl(url).pathname.replace(/^\/|\/$/g, '');
 
   // query with preview wrapper to iddentify preview-query (hooks >> cache-control: no-store)
   const pageData: pageQueryType = await useKqlQuery(withPreview(pageQuery, preview), lang);
@@ -19,7 +18,7 @@ export async function load({ url, locals }) {
 
   // Cache-Tag for this page. The hook sends it with the response (hooks.server.ts && app.d.ts).
   locals.cacheTags.add(`page:${pageId}`);
-  console.log(locals.cacheTags)
+  // console.log(locals.cacheTags)
 
   return {
     theme: "var(--color-purple-300)",

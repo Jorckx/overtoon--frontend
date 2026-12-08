@@ -11,7 +11,7 @@
 	import Subscribe from '#lib/components/Subscribe.svelte';
 
     // 3. state
-    const nwsl: number = $derived(page.data.layoutData?.news.length)
+    const nwsl: number = $derived(page.data.pageData?.news.length)
     let nth = $state(0)
     function next() {
         if (!nwsl) return;
@@ -50,7 +50,7 @@
 {/snippet}
 {#snippet updates()}
     <div class="grid">
-        {const newsitems = page.data.layoutData?.news}
+        {const newsitems = page.data.pageData?.news}
         {#key nth}
             <!-- prevent brief stacking of elements by positioning in the same grid-cel -->
             <ul
@@ -78,11 +78,11 @@
 <!-- Markup -->
 <!-- headline -->
 <div class="font-tz">
-    {page.data.layoutData?.headline}
+    {page.data.pageData?.headline}
 </div>
 <!-- sections -->
 <div class="flex flex-col justify-end gap-y-lg">
-    {#if page.data.layoutData?.news.length }
+    {#if page.data.pageData?.news.length }
     <figure class="sidebar-section">
         <header class="sidebar-header flex justify-between">
             {@render updatesNav()}

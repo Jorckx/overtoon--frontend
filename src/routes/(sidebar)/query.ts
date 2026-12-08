@@ -22,6 +22,51 @@ export const pageQuery  = {
   select: {
     id: true,
     title: true,
+		headline: 'page.headline.inline',
+    news: {
+      query: 'page("updates").announcements.toPages',
+      select: {
+        id: true,
+        title: true,
+        category: true,
+        highlightSum: 'page.highlight.toObject.summary.inline',
+        highlightSub: 'page.highlight.toObject.subtitle.inline',
+        highlightEnd: 'page.highlight.toObject.end.toDate',
+				modified: "page.modified('c', 'date')",
+      }
+    },
+    activities: {
+      query: 'page("activities").children.listed',
+      select: {
+        id: true,
+        title: true,
+        artists: {
+          query: 'page.artists.toPages',
+          select: {
+            title: true,
+            id: true,
+          }
+        }
+      }
+    },
+    residents: {
+      query: 'page("artists").children.listed',
+      select: {
+        id: true,
+        title: true,
+        cover: getImages('page.cover.toFile'),
+        periods: {
+          query: 'page.periods.toStructure',
+          select: {
+            start: 'structureItem.start',
+            end: 'structureItem.end',
+            yearonly: 'structureItem.yearonly.toBool',
+            links: true,
+            residencetype: true,
+          }
+        }
+      }
+    },
   	highlights: {
       query: "page.highlights.toStructure.shuffle",
       select: {
