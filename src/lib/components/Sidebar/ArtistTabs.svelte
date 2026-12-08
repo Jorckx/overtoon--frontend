@@ -99,7 +99,7 @@
             images
         </button>
         <!-- sec tab -->
-        {#if pg.activities.length || pg.periods.length || pg.links.length || pg.presentations.length }
+        {#if pg.activities?.length || pg.periods?.length || pg.links?.length || pg.presentations?.length }
         <button type="button" role="tab"
             aria-selected={activeTab === 'activities'}
             class="tab-button {activeTab === 'activities' ? '' : 'opacity-35'}"

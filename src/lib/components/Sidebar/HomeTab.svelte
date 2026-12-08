@@ -30,7 +30,7 @@
 <!-- SNIPPETS -->
 {#snippet residents()}
     <header class="sidebar-header justify-end">
-        <h3>{showingPast ? 'past' : 'current'} residents</h3>
+        <h3>{showingPast ? 'past' : ''} artists in residence</h3>
     </header>
     <div class="sidebar-content">
         <ul>
