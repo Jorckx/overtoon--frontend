@@ -92,17 +92,16 @@ import { homeSwiper } from '#lib/utils/SwiperParams.ts';
         </figcaption>
     </figure>
     {/key} -->
-    {#if page.data.pageData.highlights.length}
-        <div transition:fade={{ duration: 2000, delay: 300 }} class="h-full">
-
-    <Swiper  data={page.data.pageData.highlights} {slide} {info} params={homeSwiper} height="100%"/>
-        </div>
-    {/if}
     <!-- {#if page.data.pageData.highlights.length}
+    <div transition:fade={{ duration: 2000, delay: 300 }} class="h-full">
+        <Swiper  data={page.data.pageData.highlights} {slide} {info} params={homeSwiper} height="100%"/>
+    </div>
+    {/if} -->
+    {#if page.data.pageData.highlights.length}
     <div class="flex flex-wrap justify-end h-full overflow-clip">
         {@render highlight(page.data.pageData.highlights[0].page[0], page.data.pageData.highlights[0].text)}
     </div>
-    {/if} -->
+    {/if}
 </div>
 <div class="hidden lg:block">
 <Sidebar content={sidebarContent} />
