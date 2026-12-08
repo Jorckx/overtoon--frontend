@@ -7,12 +7,10 @@
 	import { cardParams } from '#lib/utils/SwiperParams.js'
 
     // 1. components
-	import CardRow from '#lib/components/CardArtistRow.svelte';
 	import CardArtist from '#lib/components/CardArtist.svelte';
 	import Swiper from '#lib/components/Swiper.svelte';
     import FilterSelect from '#lib/components/FilterSelect.svelte'
-	// import Intro from '#lib/components/Intro.svelte';
-	// import Sidebar from '#lib/components/Sidebar/index.svelte';
+	import Footer from '#lib/components/Footer.svelte';
 
 	// 4. filter
 	artistFilter.set() // first set the artist filter
@@ -24,11 +22,10 @@
 
 <!-- SNIPPETS -->
 {#snippet card(artist)}
-    <CardArtist item={artist}   />
+    <CardArtist item={artist}  />
 {/snippet}
-{#snippet row(artist)}
-    <CardArtist item={artist} ratio="1"  />
-    <!-- <CardRow item={artist} /> -->
+{#snippet cardArchive(artist)}
+    <CardArtist item={artist} archive  />
 {/snippet}
 
 <!-- MARKUP -->
@@ -55,10 +52,10 @@
         <!-- filtered grid -->
             <!-- <h1 class="mx-auto font-tz-mono text-intro sticky top-main z-800 my-lg">{selections.years}</h1> -->
         <section class="artists-grid min-h-[200vh]  lg:px-35 mb-lg">
-            <ul class="gap-x-1.5 w-full lg:px-main grid lg:grid-cols-3 grid-cols-2 items-center">
+            <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
-                    {@render row(artist)}
+                    {@render cardArchive(artist)}
                 </li>
             {/each}
             </ul>

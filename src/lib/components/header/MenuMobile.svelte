@@ -19,7 +19,7 @@
         <ul class="flex">
         {#each locales as locale, i (locale)}
             {#if i > 0}<li class="menu-item" aria-hidden="true">/</li>{/if}
-            <li class="menu-item font-bold">
+            <li class="menu-item">
             <a
                 href={resolve(localizeHref(deLocalizeHref(page.url.pathname), { locale }))}
                 hreflang={locale}
@@ -38,7 +38,7 @@
         <!-- <ul class="pb-main grid grid-rows-2 grid-cols-2 gap-x-8"> -->
         <ul class="block">
         {#each page.data.layoutData?.menu ?? [] as child, i (i)}
-            <li class="menu-item font-bold">
+            <li class="menu-item">
                 <a
                     href={resolve(localizeHref('/' + child.id, { locale: currentLang }))}
                     onclick={onSelect}

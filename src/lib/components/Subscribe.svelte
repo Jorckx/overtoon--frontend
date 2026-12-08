@@ -54,7 +54,7 @@
 			disabled={status === 'loading'}
 		/>
 		<button type="submit" class="subscribe-button" disabled={status === 'loading'}>
-			submit
+			subscribe
 		</button>
 	</form>
 	{#if message}
@@ -66,7 +66,7 @@
    	@reference '#lib/styles/app.css';
 
     .subscribe {
-        @apply  mr-auto mt-main relative text-black w-full font-marfa font-bold;
+        @apply  mr-auto relative text-black w-full font-marfa font-bold;
 	}
 	.subscribe-message {
 	    @apply mt-1 text-sm text-black/60;

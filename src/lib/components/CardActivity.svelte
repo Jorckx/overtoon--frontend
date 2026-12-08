@@ -9,7 +9,7 @@
 {#snippet title()}
     <!-- title + dates -->
     <h3 class="text-md font-tz text-balance leading-tight">{item.title}</h3>
-    <h2 class="text-md text-black/35 font-tz text-balance leading-tight mb-0">{item.subtitle}</h2>
+    <h4 class="text-md text-black/35 font-tz text-balance leading-tight mb-0">{item.subtitle}</h4>
     <!-- location -->
 
 {/snippet}
@@ -18,11 +18,11 @@
     <div class="flex flex-col justify-start">
     <!-- <p class="font-bold leading-snug text-left">{item.eventtype}</p> -->
     {#if item.end}
-    <time class="font-marfa font-bold  text-intro text-balance text-black leading-snug">
+    <time class="font-marfa font-bold text-base text-balance text-black leading-snug">
         {formatPeriod(item)}
     </time>
     {:else if item.start}
-    <time class="font-marfa font-bold  text-intro text-balance text-black leading-snug">
+    <time class="font-marfa font-bold text-base text-balance text-black leading-snug">
         {formatDate(item.start, DATE_FORMATS.compact)}
     </time>
     {/if}

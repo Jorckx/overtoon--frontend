@@ -16,7 +16,7 @@ export function formatDate(
 	if (Number.isNaN(date.getTime())) return '';
 
 	const formatter = new Intl.DateTimeFormat(locale, {
-		timeZone: 'Europe/Brussels',
+		timeZone: 'UTC',
 		...options
 	});
 

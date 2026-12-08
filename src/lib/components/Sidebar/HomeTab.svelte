@@ -98,8 +98,8 @@
     </figure>
     {/if}
     <figure class="sidebar-section">
-        <header class="sidebar-header justify-end">
-            <h3>newsletter</h3>
+        <header class="sidebar-header justify-end mb-main">
+            <h3>subscribe to our newsletter</h3>
         </header>
         <Subscribe />
     </figure>
