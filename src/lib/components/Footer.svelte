@@ -15,7 +15,7 @@
 </script>
 
 
-<footer class=" z-800 relative" style:--thm={page.data.theme || 'var(--color-cyan-400)'}>
+<footer class="z-800 relative" style:--thm={page.data.theme || 'var(--color-cyan-400)'}>
 
     <!-- footer content -->
     <div class="bg-(--thm) p-main text-black min-h-[30vh] w-full h-full gap-main relative flex">
@@ -53,7 +53,7 @@
         </nav>
         <!-- Ooo -->
         <div class="lg:w-(--sidebar-w-inner) border-t-6 shrink-0">
-            <Ooo footer />
+            <!-- <Ooo footer /> -->
         </div>
     </div>
 </footer>

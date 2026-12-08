@@ -23,7 +23,7 @@
 	// 3. STATE
 	const path = $derived(deLocalizeHref(page.url.pathname));
 	const hasFooter = ['/about', '/residencies', '/activities'];
-	const hasOoo = ['/', '/artists'];
+	const hasOoo = ['/', '/artists', '/residencies', '/activities', '/about', '/updates'];
 	const OooRight = ['/artists', '/residencies', '/activities', '/about', '/updates'];
 	const OooUp = ['/artists', '/activities'];
     const slideOoo = $derived(OooRight.includes(path))

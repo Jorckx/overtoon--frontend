@@ -109,7 +109,7 @@
     @reference "#lib/styles/app.css";
     .resonance {
         @apply
-            hidden blur-none left-main z-300 fixed lg:flex justify-end gap-[1.6vmin] items-end
+            hidden blur-none left-main z-900 fixed lg:flex justify-end gap-[1.6vmin] items-end
             lg:right-(--sidebar-w) right-0 pr-main bottom-main pointer-events-none;
         transition: all 0.4s;
         flex: none;
