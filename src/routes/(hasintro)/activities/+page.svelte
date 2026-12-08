@@ -7,7 +7,7 @@
 
     // 1. components
     import FilterButtons from '#lib/components/Filter.svelte'
-    import CardRow from '#lib/components/CardActivity.svelte'
+    import CardActivity from '#lib/components/CardActivity.svelte'
 
     // 3. filter
 	activityFilter.set() // first set the artist filter
@@ -20,7 +20,7 @@
 </script>
 <!-- SNIPPETS -->
 {#snippet row(activity)}
-    <CardRow item={activity} />
+    <CardActivity item={activity} />
 {/snippet}
 
 <!-- MARKUP -->

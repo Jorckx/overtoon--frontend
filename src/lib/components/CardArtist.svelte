@@ -1,7 +1,7 @@
 <script lang="ts">
     import Image from '#lib/components/Image.svelte'
     import { localizeHref } from '#lib/paraglide/runtime.js';
-   	// import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
+   	import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
    	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 
     // height: 'h-full' fills its parent (Swiper slide); pass e.g. 'h-[50vh]' outside a swiper
@@ -23,7 +23,13 @@
             <ul class="artist-latest">
                 {#each item.periods as period, i (i)}
                 <li>
-                    <time class="text-black/{i == 0 ? 100 : 35}">{formatPeriod(period)}</time>
+                    <time class="text-black/{i == 0 ? 100 : 35}">
+                        {#if i === 0}
+                            {formatPeriod(period)}
+                        {:else}
+                            {formatDate(period.start, DATE_FORMATS.year)}
+                        {/if}
+                    </time>
                     {#if period.residencetype}<span class="text-black/{i == 0 ? 100 : 35}">{period.residencetype}</span>{/if}
                 </li>
                 {/each}

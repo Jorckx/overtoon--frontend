@@ -71,15 +71,16 @@
     <div class="sidebar-content mb-0">
         <ul>
             {#each page.data.pageData.periods as period, i (i)}
-                <li class="not-last:border-b border-black/10 font-marfa font-bold flex gap-sm items-center justify-between py-0.5">
+                <li class="not-last:border-b border-black/5 font-marfa font-bold flex gap-sm items-center justify-start py-0.5">
                     {formatPeriod(period)}
-                    {#if period.residencetype}<span class="label opacity-35">{period.residencetype}</span>{/if}
+                    {#if period.residencetype}<span class="label">{period.residencetype}</span>{/if}
                 </li>
             {/each}
         </ul>
     </div>
 {/snippet}
 {#snippet tabs()}
+    {@const pg = page.data.pageData }
     <!-- prim tab -->
     <button type="button" role="tab"
         aria-selected={activeTab === 'text'}
@@ -98,13 +99,13 @@
             images
         </button>
         <!-- sec tab -->
-        {#if page.data.pageData?.activities.length}
+        {#if pg.activities.length || pg.periods.length || pg.links.length || pg.presentations.length }
         <button type="button" role="tab"
             aria-selected={activeTab === 'activities'}
             class="tab-button {activeTab === 'activities' ? '' : 'opacity-35'}"
             onclick={() => (activeTab = 'activities')}
         >
-           projects/links
+           more info
         </button>
         {/if}
     </div>

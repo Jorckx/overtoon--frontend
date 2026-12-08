@@ -4,7 +4,7 @@
     import { page } from '$app/state';
     import { resolve } from '$app/paths';
     import { fade } from 'svelte/transition';
-   	import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
+   	// import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
    	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 
     // 3. components
@@ -35,7 +35,7 @@
     <div class="sidebar-content">
         <ul>
             {#each visibleResidents as resident (resident.id)}
-                <li class="not-last:border-b border-black/10 flex gap-4 justify-between py-0.5">
+                <li class="not-last:border-b border-black/5 flex gap-4 justify-between py-0.5">
                     <a href={resolve(resident.id)} class="font-marfa font-black">
                         {resident.title}
                     </a>
