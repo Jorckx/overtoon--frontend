@@ -9,7 +9,7 @@
     // 2. components
     import Socials from '#lib/components/Socials.svelte'
     import Subscribe from '#lib/components/Subscribe.svelte'
-    import Ooo from '#lib/components/Ooo.svelte'
+    // import Ooo from '#lib/components/Ooo.svelte'
 
     // 3. state
 </script>
@@ -20,7 +20,7 @@
     <!-- footer content -->
     <div class="p-main pt-0 text-black min-h-[30vh] w-full h-full gap-main relative flex">
         <!-- menu -->
-        <nav aria-label={m.footer_nav_aria()} class="border-t-6 w-full h-full flex flex-col flex-wrap md:flex-col justify-between items-between gap-y-main">
+        <nav aria-label={m.footer_nav_aria()} class="lg:border-t-6 border-t-4 w-full h-full flex flex-col flex-wrap md:flex-col justify-between items-between gap-y-main">
             <!-- subscribe -->
             <div class=" mr-auto w-full">
                 <p class="font-tz text-md">subscribe to our newsletter</p>
@@ -52,8 +52,7 @@
             </div>
         </nav>
         <!-- Ooo -->
-        <div class="lg:w-(--sidebar-w-inner) border-t-6 shrink-0">
-            <!-- <Ooo footer /> -->
+        <div class="lg:w-(--sidebar-w-inner) lg:border-t-6 border-t-4 shrink-0">
         </div>
     </div>
 </footer>

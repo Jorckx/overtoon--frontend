@@ -101,6 +101,7 @@
   });
 </script>
 <a
+    data-sveltekit-preload-data="tap"
   href={resolve(localizeHref('/'))}
   class="block w-full min-w-0"
   class:pointer-events-none={hide}

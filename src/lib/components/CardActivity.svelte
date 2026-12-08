@@ -30,7 +30,7 @@
 {/snippet}
 
 <!-- <a href={item.id} class="grid relative grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,calc(var(--sidebar-w)-var(--spacing-main)*2))] gap-x-main w-full"> -->
-<a href={item.id} class="card">
+<a href={item.id} class="card" data-sveltekit-preload-data="tap">
     <!-- INFO -->
     <div class="card-date">
         {@render specs()}

@@ -9,7 +9,7 @@
 </script>
 
 <figure class="relative lg:bg-linear-to-tl from-(--thm) to-transparent">
-    <a href={localizeHref(item.id)} class="flex flex-col overflow-clip" >
+    <a href={localizeHref(item.id)} class="flex flex-col overflow-clip" data-sveltekit-preload-data="tap">
         <!-- image -->
         <div class="card-image grow-0 min-h-0 overflow-clip" style="--fill-w:auto; --fill-h:100%">
             <Image image={item.cover} ratio="8/9" fit="cover"  />

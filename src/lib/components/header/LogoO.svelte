@@ -13,6 +13,7 @@ let { active = false, scale = 2 }: Props = $props();
 </script>
 
 <a
+    data-sveltekit-preload-data="tap"
   href={resolve(localizeHref('/'))}
   class="o absolute top-main"
   class:active

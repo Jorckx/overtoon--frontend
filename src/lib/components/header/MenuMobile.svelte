@@ -21,7 +21,7 @@
             {#if i > 0}<li class="menu-item" aria-hidden="true">/</li>{/if}
             <li class="menu-item">
             <a
-                href={resolve(localizeHref(deLocalizeHref(page.url.pathname), { locale }))}
+                href={localizeHref(deLocalizeHref(page.url.pathname), { locale })}
                 hreflang={locale}
                 lang={locale}
                 onclick={onSelect}
@@ -40,7 +40,7 @@
         {#each page.data.layoutData?.menu ?? [] as child, i (i)}
             <li class="menu-item">
                 <a
-                    href={resolve(localizeHref('/' + child.id, { locale: currentLang }))}
+                    href={localizeHref('/' + child.id, { locale: currentLang })}
                     onclick={onSelect}
                     class:font-normal={path === '/' + child.id}
                 >{child.title}</a>

@@ -11,14 +11,13 @@
 
 <section class="">
 </section>
-<section class="border-t-2 py-lg lg:flex gap-md">
+<section class=" py-lg lg:flex gap-md">
     <div class="lg:w-1/2">
         <Blocks />
     </div>
-    <div class="lg-1/2">
-
-    <Swiper data={page.data.pageData?.gallery} variant="images" {slide} params={sliderParams} />
-    </div>
+    <!-- <div class="lg-1/2">
+        <Swiper data={page.data.pageData?.gallery} variant="images" {slide} params={sliderParams} />
+    </div> -->
 </section>
 <section class="border-t-2 py-lg">
     studio's… (foto's?)

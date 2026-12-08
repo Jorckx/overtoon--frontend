@@ -64,7 +64,8 @@ let closeMenu = () => {
                     {#each page.data.layoutData?.menu ?? [] as child, i (i)}
                         <li class="font-tz lowercase leading-tight text-right">
                             <a
-                                href={resolve(localizeHref('/' + child.id, { locale: currentLang }))}
+                                data-sveltekit-preload-data="tap"
+                                href={localizeHref('/' + child.id, { locale: currentLang })}
                                 class:font-tz-mono={page.url.pathname === '/' + child.id}
                             >{child.title}</a>
                         </li>
