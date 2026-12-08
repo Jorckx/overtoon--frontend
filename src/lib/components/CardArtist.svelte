@@ -1,16 +1,15 @@
 <script lang="ts">
     import Image from '#lib/components/Image.svelte'
     import { localizeHref } from '#lib/paraglide/runtime.js';
-   	import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
+   	// import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
    	import { formatPeriod } from '#lib/utils/formatPeriod.js';
-    import { resolve } from '$app/paths';
 
     // height: 'h-full' fills its parent (Swiper slide); pass e.g. 'h-[50vh]' outside a swiper
     let {item, archive = false} = $props()
 </script>
 
 <figure class="relative bg-linear-to-tl from-(--thm) to-transparent">
-    <a href={resolve(localizeHref(item.id))} class="flex flex-col overflow-clip" >
+    <a href={localizeHref(item.id)} class="flex flex-col overflow-clip" >
         <!-- image -->
         <div class="card-image grow-0 min-h-0 overflow-clip" style="--fill-w:auto; --fill-h:100%">
             <Image image={item.cover} ratio="8/9" fit="cover"  />
