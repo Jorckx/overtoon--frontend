@@ -52,7 +52,14 @@ export const layoutQuery = {
 				modified: "page.modified('c', 'date')",
 				url: 'page.url'
 			}
-		},
+    },
+    social: {
+      query: 'page("about").social.toStructure',
+      select: {
+        platform: true,
+        url: true,
+      }
+    },
 		children: {
 			query: 'site.children',
 			select: {

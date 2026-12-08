@@ -5,7 +5,7 @@
     // 1. internal
    	import { page } from '$app/state';
 	import { localizeHref, deLocalizeHref, locales, getLocale } from '#lib/paraglide/runtime.js';
-	import { resolve } from '$app/paths';
+	// import { resolve } from '$app/paths';
 
     // 1. state
     const path = $derived(deLocalizeHref(page.url.pathname));
@@ -66,8 +66,9 @@
     @reference "#lib/styles/app.css";
     .menu-mobile{
         @apply
-            z-20 w-full h-fit items-end justify-between flex flex-col inset-0 pt-main lg:hidden
-            transition-[visibility] duration-300;
+            z-20 w-full h-fit items-end justify-between flex flex-col inset-0 mt-lg lg:hidden
+            transition-[visibility] duration-300
+            bg-linear-to-b from-white to-(--thm)/90;
     }
             /*bg-linear-to-b to-(--thm) from-white;*/
     .menu-item {

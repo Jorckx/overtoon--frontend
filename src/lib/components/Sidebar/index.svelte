@@ -24,7 +24,7 @@
         @apply border-b-2 flex items-center h-fit leading-snug lowercase mb-0.75;
     }
     .sidebar :global(.sidebar-header > h3){
-        @apply font-bold font-tz;
+        @apply font-tz;
     }
     .sidebar :global(.sidebar-content){
         @apply text-sm font-marfa;
@@ -51,7 +51,7 @@
         @apply flex justify-between gap-4 text-sm lg:border-t-6 border-t-4 border-black pt-sm leading-none font-tz;
     }
     .sidebar :global(.tab-back){
-        @apply font-tz flex justify-end lg:text-base text-md items-center gap-x-sm leading-tight mb-main;
+        @apply font-tz lg:text-base text-md leading-tight flex justify-end mb-sm;
     }
     .sidebar :global(.tab-button){
         @apply cursor-pointer lg:text-base text-md font-bold;
@@ -60,7 +60,7 @@
         @apply font-tz text-lg lg:text-md leading-none sticky top-0;
     }
     .sidebar :global(.tab-subtitle){
-        @apply font-tz text-base text-black/35 leading-tight mt-1;
+        @apply font-tz text-intro text-black/35 leading-tight mt-1;
     }
     .sidebar :global(.tab-text p){
         @apply text-base lg:text-sm;

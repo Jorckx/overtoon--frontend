@@ -105,6 +105,10 @@ let closeMenu = () => {
 </header>
 <style>
     @reference "#lib/styles/app.css";
+    /*.header-wrapper.scrolled::after {
+        content: '';
+        @apply w-full bg-linear-to-b to-transparent via-(--thm)/60 from-(--thm) absolute top-0 left-0 bottom-0 z-[-2];
+    }*/
     .header-top {
         @apply
             w-full lg:h-full z-400
@@ -116,7 +120,7 @@ let closeMenu = () => {
     .header-top :global(.logo-header){
         @apply
             col-span-1
-            z-100 min-w-0 h-full flex items-center p-sm duration-300
+            z-100 min-w-0 h-full flex items-start p-sm duration-300
             lg:p-main lg:ml-main lg:pl-0 lg:border-b-6 border-black;
     }
     /* the collapse lives in its own grid, so the logo/toggle row never re-lays out.

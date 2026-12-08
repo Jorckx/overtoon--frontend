@@ -35,6 +35,7 @@ export function getPageQuery(pageId: string) {
           start: 'structureItem.start',
           end: 'structureItem.end',
           year: 'structureItem.start.toDate("y")',
+          yearonly: true,
           residencetype: true,
         },
       },

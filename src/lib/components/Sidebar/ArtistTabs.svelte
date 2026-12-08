@@ -116,10 +116,8 @@
 <!-- Markup -->
 <div class="grid grid-rows-[auto_minmax(0,1fr)_auto] flex-col h-full gap-y-0">
     <!-- headline -->
-    <header class="flex flex-row-reverse justify-between gap-lg items-start border-b-4 lg:border-b-6 pb-sm">
-        <a href={resolve(localizeHref('/artists'))} class="tab-back">
-            ←&nbsp;artists
-        </a>
+    <header class="border-b-4 lg:border-b-6 pb-sm">
+        <a href={resolve(localizeHref('/artists'))} class="tab-back">←&nbsp;artists</a>
         <h1 class="tab-title">{page.data.pageData?.title}</h1>
     </header>
 

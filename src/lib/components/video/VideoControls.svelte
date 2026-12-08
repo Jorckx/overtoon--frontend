@@ -30,17 +30,17 @@
 
 	let { video, container }: Props = $props()
 
-	let paused = $state(true)
+	// let paused = $state(true)
 	let muted = $state(false)
 	let currentTime = $state(0)
 	let duration = $state(0)
 
-	const progress = $derived(duration ? (currentTime / duration) * 100 : 0)
-	const timeText = $derived(`${formatTime(currentTime)} of ${formatTime(duration)}`)
+	// const progress = $derived(duration ? (currentTime / duration) * 100 : 0)
+	// const timeText = $derived(`${formatTime(currentTime)} of ${formatTime(duration)}`)
 
 	function sync() {
 		if (!video) return
-		paused = video.paused
+		// paused = video.paused
 		muted = video.muted
 		currentTime = video.currentTime
 		duration = video.duration
@@ -56,19 +56,19 @@
 		}
 	})
 
-	function handleToggle() {
-		if (!video) return
-		if (video.paused) video.play()
-		else video.pause()
-	}
+	// function handleToggle() {
+	// 	if (!video) return
+	// 	if (video.paused) video.play()
+	// 	else video.pause()
+	// }
 
 	function handleMute() {
 		if (video) video.muted = !video.muted
 	}
 
-	function handleSeek(event: Event & { currentTarget: HTMLInputElement }) {
-		if (video) video.currentTime = event.currentTarget.valueAsNumber
-	}
+	// function handleSeek(event: Event & { currentTarget: HTMLInputElement }) {
+	// 	if (video) video.currentTime = event.currentTarget.valueAsNumber
+	// }
 
 	function handleFullscreen() {
 		const target = container ?? video

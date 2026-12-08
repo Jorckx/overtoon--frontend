@@ -7,7 +7,6 @@
     import { m } from '#lib/paraglide/messages.js';
 
     // 2. components
-    import Socials from '#lib/components/Socials.svelte'
     import Subscribe from '#lib/components/Subscribe.svelte'
     // import Ooo from '#lib/components/Ooo.svelte'
 
@@ -27,18 +26,30 @@
                 <Subscribe />
             </div>
 
-            <!-- nav -->
-            {#if page.data.layoutData?.footermenu}
-            <ul class="nav-prim">
-                {#each page.data.layoutData?.footermenu ?? [] as child, i (i)}
-                <li><a href={resolve(localizeHref('/' + (child.id === 'home' ? '' : child.id)))}>{child.title}</a></li>
-                {/each}
-            </ul>
-            {/if}
-            <!-- socials -->
-           	<div class="flex justify-center">
-                <Socials platforms={page.data.layoutData?.platforms} />
-           	</div>
+            <div class="flex gap-md justify-start items-end leading-tight">
+                <!-- nav -->
+                {#if page.data.layoutData?.footermenu}
+                <ul class="nav-prim">
+                    {#each page.data.layoutData?.footermenu ?? [] as child, i (i)}
+                    <li><a href={resolve(localizeHref('/' + (child.id === 'home' ? '' : child.id)))}>{child.title}</a></li>
+                    {/each}
+                </ul>
+                {/if}
+                <!-- socials -->
+               	<div class="text-black/35">
+                   	{#each page.data.layoutData?.social as social, i (i)}
+                		<a
+                			href={social.url}
+                			target="_blank"
+                			rel="noopener noreferrer"
+                			class="block font-tz text-md"
+                			aria-label="social {social.platform}"
+                		>
+                		    {social.platform}
+                		</a>
+                	{/each}
+               	</div>
+            </div>
             <!-- sec/ter nav -->
             <div class="flex justify-start gap-main w-full">
                 <ul class="nav-sec">
@@ -51,8 +62,8 @@
             	</ul>
             </div>
         </nav>
-        <!-- Ooo -->
-        <div class="lg:w-(--sidebar-w-inner) lg:border-t-6 border-t-4 shrink-0">
+        <div class="lg:block hidden w-(--sidebar-w-inner) border-t-6 shrink-0">
+        <!-- Ooo drops here -->
         </div>
     </div>
 </footer>
@@ -64,12 +75,12 @@
         @apply bg-linear-to-b from-transparent  via-(--thm) to-(--thm)  h-50 w-full block;
     }*/
     .nav-prim{
-        @apply w-full flex flex-col flex-wrap gap-x-main text-md font-normal lowercase leading-tight font-tz text-left;
+        @apply flex flex-col flex-wrap gap-x-main text-md font-normal lowercase leading-tight font-tz text-left;
     }
     .nav-sec{
-        @apply flex flex-row font-bold justify-center gap-x-main text-sm text-black/30;
+        @apply flex flex-row font-tz justify-center gap-x-main text-sm text-black/30;
     }
     .nav-ter{
-        @apply flex flex-row font-bold justify-center gap-x-main text-sm text-black/30;
+        @apply flex flex-row font-tz justify-center gap-x-main text-sm text-black/30;
     }
 </style>

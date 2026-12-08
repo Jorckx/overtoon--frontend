@@ -109,3 +109,29 @@ export const homeSwiper: SwiperOptions = {
 			onlyInViewport: false
 		},
 	};
+export const aboutSwiper: SwiperOptions = {
+		slidesPerView: 'auto',
+		spaceBetween: 6,
+		loop: true,
+		centeredSlides: true,
+		freeMode: {
+			enabled: true,
+      momentum: false, // no easing after drag/wheel
+			sticky: false,
+		},
+		grabCursor: false,
+		navigation: {
+     	nextEl: ".swiper-next",
+     	prevEl: ".swiper-prev",
+   	},
+		direction: 'horizontal',
+    // mousewheel: {
+    //   enabled: true,
+    //   sensitivity: 0.8,
+    // },
+		modules: modules,
+		keyboard: {
+			enabled: true,
+			onlyInViewport: false
+		},
+	};

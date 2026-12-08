@@ -1,0 +1,51 @@
+<script lang="ts">
+	import Figure from '../Figure.svelte';
+    let {intro, options, bt} = $props()
+</script>
+<!-- SNIPPETS -->
+{#snippet option(opt)}
+    <figure class="w-1/2 min-h-40 border-l-2">
+        <!-- res. name -->
+        <header class="mb-main leading-tight border-b-2 pb-main pr-lg">
+            <!-- fallback to title if it's a page / else > name from the structure-field -->
+            <h4 class="font-tz-mono text-left pl-main text-intro">{opt.name || opt.title}</h4>
+        </header>
+        <!-- body -->
+        <div class="px-main">
+            <!-- text -->
+            <div class="flex flex-col gap-main">
+                <p class="lg:pr-lg font-marfa max-md:text-sm max-lg:font-marfa">{@html opt.text}</p>
+                {#if opt.images}
+                    <Figure image={opt.images[0]}/>
+                {/if}
+            </div>
+            <!-- specs -->
+            {#if opt.specs}
+            <ul class="lg:pr-lg mt-main flex flex-col text-sm">
+                {#each opt.specs as spec, i (i)}
+                <li class="grid grid-cols-[minmax(0,5rem)_minmax(0,1fr)] py-0.5 border-t border-black/10">
+                    <div class="font-bold">{spec.label}:</div><div>{spec.description}</div>
+                </li>
+                {/each}
+            </ul>
+            {/if}
+        </div>
+    </figure>
+
+{/snippet}
+<!-- MARKUP -->
+<div class="border-l-2 w-full pl-main pb-lg {bt ? 'bt' : ''}">
+    <h3 class="lg:w-(--page-w) text-intro font-tz text-pretty">{@html intro}</h3>
+</div>
+<div class="flex max-w-300 flex-wrap max-lg:gap-y-lg grow-0 justify-start items-start">
+    {#each options as opt, i (i)}
+        {@render option(opt)}
+    {/each}
+</div>
+
+<style>
+   	@reference '#lib/styles/app.css';
+    .bt{
+        @apply border-t-2 pt-main;
+    }
+</style>

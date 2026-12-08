@@ -37,7 +37,7 @@
             {#each visibleResidents as resident (resident.id)}
                 {#if !resident.period.yearonly}
                 <li class="not-last:border-b border-black/5 flex gap-4 justify-between py-0.5">
-                    <a href={resolve(resident.id)} class="font-marfa font-black">
+                    <a href={resolve(resident.id)} class="font-marfa font-bold">
                         {resident.title}
                     </a>
                     <span class="font-marfa font-bold text-black/35">
@@ -61,10 +61,10 @@
             >
                 <li class="font-marfa font-bold text-purple-500">{newsitems[nth].category}</li>
                 {#if newsitems[nth].highlightSum}
-                    <li class="font-bold">{newsitems[nth]?.highlightSum}</li>
+                    <li class="font-marfa font-bold ">{newsitems[nth]?.highlightSum}</li>
                 {/if}
                 {#if newsitems[nth].highlightSub}
-                    <li class="font-tz text-black/35">{newsitems[nth].highlightSub}</li>
+                    <li class="font-tz font-bold text-black/35">{newsitems[nth].highlightSub}</li>
                 {/if}
             </ul>
         {/key}
@@ -72,13 +72,13 @@
 {/snippet}
 {#snippet updatesNav()}
     <div class="updates-nav">
-        <button onclick={prev} class="cursor-pointer font-bold">&larr;</button>
-        <button onclick={next} class="cursor-pointer font-bold">&rarr;</button>
+        <button onclick={prev} class="cursor-pointer font-tz">&larr;</button>
+        <button onclick={next} class="cursor-pointer font-tz">&rarr;</button>
     </div>
 {/snippet}
 <!-- Markup -->
 <!-- headline -->
-<div class="font-tz">
+<div class="font-tz text-intro">
     {page.data.pageData?.headline}
 </div>
 <!-- sections -->

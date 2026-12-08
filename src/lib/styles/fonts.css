@@ -1,13 +1,14 @@
 @font-face {
     font-family: "Marfa";
     src: url("../assets/fonts/ABCMarfaUnlicensedTrial-Semibold.otf") format("opentype");
-    font-weight: bold;
+    font-weight: 600;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
     font-family: "Marfa";
-    src: url("../assets/fonts/ABCMarfaUnlicensedTrial-thin.otf") format("opentype");
+    src: url("../assets/fonts/ABCMarfaUnlicensedTrial-Thin.otf") format("opentype");
+    /*src: url("../assets/fonts/ABCMarfa-Regular-Trial.otf") format("opentype");*/
     font-weight: normal;
     font-style: normal;
     font-display: swap;

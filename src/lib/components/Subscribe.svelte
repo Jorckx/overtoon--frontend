@@ -66,16 +66,16 @@
    	@reference '#lib/styles/app.css';
 
     .subscribe {
-        @apply  mr-auto relative text-black w-full font-marfa font-bold max-w-160;
+        @apply  mr-auto relative text-black w-full font-bold max-w-160;
 	}
 	.subscribe-message {
 	    @apply mt-1 text-sm text-black/60;
 	}
 	.subscribe-form {
-	    @apply grid grid-cols-[1fr_auto] gap-x-main items-end;
+	    @apply grid grid-cols-[1fr_auto] gap-x-main items-end ;
 	}
 	input[type='email'] {
-	    @apply leading-loose border-b border-dotted border-b-black/30 text-black/60 text-sm ;
+	    @apply leading-loose border-b border-b-black/30 text-black/60 text-sm font-tz-mono;
 	}
 	input[type='email']:active,
 	input[type='email']:target,
@@ -83,6 +83,6 @@
 	    @apply outline-none text-black border-black/50 bg-transparent ;
 	}
 	.subscribe-button {
-	    @apply text-sm cursor-pointer font-bold;
+	    @apply text-sm cursor-pointer font-bold  font-marfa;
 	}
 </style>

@@ -67,10 +67,8 @@
 <!-- Markup -->
 <div class="grid grid-rows-[auto_minmax(0,1fr)_auto] flex-col h-full gap-y-main">
     <!-- headline -->
-    <header>
-        <a href={resolve(localizeHref('/activities'))} class="flex justify-end text-base font-bold items-center gap-x-sm leading-tight mb-sm">
-            ← activities
-        </a>
+    <header class="border-b-4 lg:border-b-6 pb-sm">
+        <a href={resolve(localizeHref('/activities'))} class="tab-back">←&nbsp;activities</a>
         <h1 class="tab-title">{page.data.pageData?.title}</h1>
         <h2 class="tab-subtitle">{page.data.pageData?.subtitle}</h2>
     </header>
@@ -79,7 +77,9 @@
     <div class="flex flex-col justify-start">
         <!-- info -->
         {#if activeTab === 'text'}
-        <div class="tab-text">{@html page.data.pageData?.text}</div>
+        <div class="tab-text">
+            {@html page.data.pageData?.text}
+        </div>
         <!-- activities -->
         {:else if activeTab === 'details'}
         <div class="my-main flex flex-col gap-y-main h-full overflow-y-scroll">

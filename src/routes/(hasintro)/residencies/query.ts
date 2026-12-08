@@ -20,6 +20,21 @@ const resicenyQuery = {
     title: true,
     text: 'page.text.inline',
     periods: true,
+    opencall: {
+      query: 'page.opencall.toStructure',
+      select: {
+        deadline: 'structureItem.deadline.toDate()',
+        text: true,
+        link: true,
+      }
+    },
+    specs: {
+      query: 'page.specs.toStructure',
+      select: {
+        label: true,
+        description: true,
+      }
+    }
   },
 }
 export const pageQuery  = {

@@ -11,7 +11,7 @@ export type pageQueryType = {
     seo: seoQueryType
   }
 };
-export function getPageQuery(pageId: string) {
+export function getPageQuery() {
   return{
   	query: `page("about")`,
     select: {
@@ -19,7 +19,37 @@ export function getPageQuery(pageId: string) {
       intro: 'page.intro.inline',
       gallery: getImages('page.gallery.toFiles'),
       blocks: 'page.blocks.toBlocks',
-  		seo: getSeoQuery
+      studiointro: 'page.studiointro.inline',
+      seo: getSeoQuery,
+      // contact
+      address: true,
+      email: true,
+      phone: true,
+      vat: true,
+      social: {
+        query: 'page.social.toStructure',
+        select: {
+          platform: true,
+          url: true,
+        }
+      },
+      team: {
+        query: 'page.team.toStructure',
+        select: {
+          name: true,
+          function: true,
+          email: true,
+          image: getImages('structureItem.image.toFile')
+        }
+      },
+      studios: {
+        query: 'page.studios.toStructure',
+        select: {
+          name: true,
+          text: true,
+          images: getImages('structureItem.images.toFiles')
+        }
+      }
   	}
   }
 };
