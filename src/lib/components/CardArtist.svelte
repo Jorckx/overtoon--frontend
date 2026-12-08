@@ -24,7 +24,7 @@
                 {#each item.periods as period, i (i)}
                 <li>
                     <time class="text-black/{i == 0 ? 100 : 35}">
-                        {#if i === 0}
+                        {#if i === 0 && !period.yearonly}
                             {formatPeriod(period)}
                         {:else}
                             {formatDate(period.start, DATE_FORMATS.year)}

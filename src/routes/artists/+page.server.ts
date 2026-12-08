@@ -18,24 +18,23 @@ export async function load({ url, locals }) {
   if (!page) throw error(404, 'Page not found');
 
   // flatten artists with year
-  const artists = (page.artists ?? []).map((artist) => ({
+  const filteredArtists = (page.artists ?? []).map((artist) => ({
     ...artist,
     years: [...new Set((artist.periods ?? []).map((p) => p.year))]
   }));
-  if (!artists) throw error(404, 'artists not found');
+  if (!filteredArtists) throw error(404, 'artists not found');
 
   // current artists
   // const current = (artists ?? []).filter((artist) => artist.current === 'true');
-  function pickRandom(items, limit = 10) {
-    const copy = [...items];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy.slice(0, limit);
-  }
+  // function pickRandom(items, limit = 10) {
+  //   const copy = [...items];
+  //   for (let i = copy.length - 1; i > 0; i--) {
+  //     const j = Math.floor(Math.random() * (i + 1));
+  //     [copy[i], copy[j]] = [copy[j], copy[i]];
+  //   }
+  //   return copy.slice(0, limit);
+  // }
 
-  const randomArtists = pickRandom(artists ?? [], 10);
 
 
   // Cache-Tag for this page. The hook sends it with the response (hooks.server.ts && app.d.ts).
@@ -44,8 +43,7 @@ export async function load({ url, locals }) {
 
   return {
     theme: 'var(--color-pink-300)',
-    artists,
-    randomArtists,
+    filteredArtists,
     pageData,
     isPreview: !!preview,
     metamessage: url.pathname.slice(1)

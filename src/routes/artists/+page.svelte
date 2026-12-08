@@ -15,9 +15,9 @@
 	// 4. filter
 	artistFilter.set() // first set the artist filter
     let selections = artistFilter.get();
-    const filtered = $derived(filterByFields(page.data.artists, selections));
+    const filtered = $derived(filterByFields(page.data.filteredArtists, selections));
     const hasFilter = $derived(selections.years.length > 0);
-    const years = $derived(getFieldValues(page.data.artists ?? [], 'years').reverse()); // newest first
+    const years = $derived(getFieldValues(page.data.filteredArtists ?? [], 'years').reverse()); // newest first
 </script>
 
 <!-- SNIPPETS -->
@@ -46,7 +46,7 @@
         <!-- current -->
         <section class="w-full h-full min-h-0">
             <!-- filtered residents are defined in the root layout load -->
-            <Swiper variant="cards" data={page.data.randomArtists}  height="100%" slide={card} params={cardParams} />
+            <Swiper variant="cards" data={page.data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
         </section>
     {:else}
         <!-- filtered grid -->

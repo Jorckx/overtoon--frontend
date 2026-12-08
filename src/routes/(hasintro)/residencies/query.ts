@@ -27,6 +27,7 @@ export const pageQuery  = {
   select: {
     title: true,
     intro: 'page.intro.inline',
+    intro2: 'page.intro2.inline',
     images: getImages('page.files'),
     blocks: 'page.blocks.toBlocks',
     residencies: resicenyQuery,

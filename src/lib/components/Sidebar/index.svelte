@@ -63,7 +63,7 @@
         @apply font-tz text-base text-black/35 leading-tight mt-1;
     }
     .sidebar :global(.tab-text p){
-        @apply mb-[1em];
+        @apply text-base lg:text-sm;
     }
     .sidebar :global(.tab-text){
          @apply relative font-marfa text-base lg:text-sm h-full overflow-y-scroll pb-8;

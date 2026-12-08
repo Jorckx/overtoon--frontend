@@ -37,7 +37,7 @@
     </fieldset>
 
     <!-- ITEMS -->
-    <section class="mb-xl">
+    <section class="mb-xl js:reveal reveal-bottom" use:reveal={{duration: '400ms', delay: 200, opacityDuration: '300ms'}}>
         <ul class="lg:w-full gap-x-main mx-auto flex flex-row flex-wrap justify-between">
         {#each [...filtered,...filtered,...filtered] as activity, i (i)}
             <li class="group w-full js:reveal" use:reveal={{delay: 100, duration: '0ms', opacityDuration: '600ms', once: false}}>

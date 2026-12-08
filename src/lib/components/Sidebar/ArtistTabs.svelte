@@ -127,7 +127,7 @@
     <div class="flex flex-col justify-start">
         <!-- info -->
         {#if activeTab === 'text'}
-        <div class="tab-text pt-md">{@html page.data.pageData?.text}</div>
+        <div class="tab-text pt-main">{@html page.data.pageData?.text}</div>
         <!-- activities -->
         {:else if activeTab === 'activities'}
         <div class="my-main pt-md flex flex-col gap-y-md h-full overflow-y-scroll">

@@ -19,26 +19,24 @@ const linksQuery = {
   }
 }
 const artistQuery = {
-		query: 'page.children',
-		select: {
-			isListed: true,
-			id: true,
-      title: true,
-      text: 'page.text.inline',
-			modified: "page.modified('c', 'date')",
-      cover: getImages('page.cover.toFile'),
-      links: linksQuery,
-      activities: 'page.publicActivities',
-      periods: {
-        query: 'page.periods.toStructure',
-        select: {
-          start: 'structureItem.start',
-          end: 'structureItem.end',
-          year: 'structureItem.start.toDate("y")',
-          residencetype: true,
-        },
-      },
-  }
+	isListed: true,
+	id: true,
+  title: true,
+  text: 'page.text.inline',
+	modified: "page.modified('c', 'date')",
+  cover: getImages('page.cover.toFile'),
+  links: linksQuery,
+  activities: 'page.publicActivities',
+  periods: {
+    query: 'page.periods.toStructure.sortBy("start", "desc")',
+    select: {
+      start: 'structureItem.start',
+      end: 'structureItem.end',
+      year: 'structureItem.start.toDate("y")',
+      yearonly: 'structureItem.yearonly.toBool',
+      residencetype: true,
+    },
+  },
 }
 export const pageQuery  = {
  	query: `page("artists")`,
@@ -47,7 +45,14 @@ export const pageQuery  = {
     intro: 'page.intro.inline',
     images: getImages('page.files'),
     blocks: 'page.blocks.toBlocks',
-		artists: artistQuery,
+    selection: {
+  		query: 'page.highlight.toPages',
+      select: artistQuery,
+    },
+    artists: {
+  		query: 'page.children',
+      select: artistQuery,
+    },
 		seo: getSeoQuery
  	}
 };

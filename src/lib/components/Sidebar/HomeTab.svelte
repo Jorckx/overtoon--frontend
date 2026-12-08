@@ -40,6 +40,7 @@
                         {resident.title}
                     </a>
                     <span class="font-marfa font-bold text-black/35">
+                        {resident.period.yearonly}
                         {formatPeriod(resident.period)}
                     </span>
                 </li>
