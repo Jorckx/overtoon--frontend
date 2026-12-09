@@ -71,7 +71,7 @@
         @apply mx-auto lg:max-w-300 font-tz;
     }
     .block > :global(p){
-        @apply not-last:mb-[1em] text-base;
+        @apply not-last:mb-[1em] lg:text-base text-intro;
     }
     .block-type-heading {
         @apply  relative py-0  ;

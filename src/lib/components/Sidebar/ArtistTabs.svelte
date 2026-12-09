@@ -7,7 +7,7 @@
 	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import  Image  from '#lib/components/Image.svelte';
-	import Swiper from '../Swiper.svelte';
+	// import Swiper from '../Swiper.svelte';
 
     // 2. state
     let activeTab = $state<string>('text');
@@ -57,7 +57,7 @@
         <ul>
             {#each page.data.pageData.links as link (link.id)}
                 <li class="not-last:border-b border-black/10 flex gap-4 justify-between py-0.5">
-                    <a href={link.id} target="_blank">
+                    <a href={link.id} target="_blank" rel="noopener noreferrer">
                         {link.label}
                     </a>
                 </li>

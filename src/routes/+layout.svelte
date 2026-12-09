@@ -22,7 +22,7 @@
 
 	// 3. STATE
 	const path = $derived(deLocalizeHref(page.url.pathname));
-	const hasFooter = ['/about', '/residencies', '/activities'];
+	const hasFooter = ['/about', '/residencies', '/activities', '/updates'];
 	const hasOoo = ['/', '/artists', '/residencies', '/activities', '/about', '/updates'];
 	const OooRight = ['/artists', '/residencies', '/activities', '/about', '/updates'];
 	const OooUp = ['/artists', '/activities'];
@@ -75,7 +75,7 @@
 <!-- MARKUP -->
 <Header {logoheader} {y} {w} />
 
-<main style:--hh="{hh}px" style:--thm={page.data.theme || 'var(--color-cyan-400)'} class="min-h-[calc(100dvh-var(--hh))] pt-(--hh)">
+<main style:--hh="{hh}px" style:--thm={page.data.theme || 'var(--color-cyan-400)'} class="{hh ? 'loaded' : ''}">
 	{@render children()}
 </main >
 
@@ -87,3 +87,17 @@
 {#if hasFooter.includes(path)}
 	<Footer />
 {/if}
+
+<style>
+   	@reference '#lib/styles/app.css';
+    main {
+        @apply min-h-[calc(100dvh-var(--hh))] pt-(--hh) transition-opacity delay-200 duration-500 opacity-0;
+    }
+    main.loaded{
+        @apply opacity-100;
+    }
+    main::after{
+        content: '';
+        @apply fixed z-[-2] inset-0 bg-linear-to-b from-white to-(--thm);
+    }
+</style>

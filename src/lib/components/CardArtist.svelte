@@ -16,7 +16,7 @@
         </div>
 
         <!-- info -->
-        <div class="flex flex-col gap-main h-full shrink pb-md w-full">
+        <div class="flex flex-col gap-2 lg:gap-sm h-full shrink pb-md w-full">
             <header class="artist-name" class:archive>
                 <h3>{item.title}</h3>
             </header>
@@ -25,7 +25,8 @@
                 <li>
                     <time class="text-black/{i == 0 ? 100 : 35}">
                         {#if i === 0 && !period.yearonly}
-                            {formatPeriod(period)}
+                            <!-- {formatPeriod(period)} -->
+                            {formatDate(period.start, DATE_FORMATS.year)}
                         {:else}
                             {formatDate(period.start, DATE_FORMATS.year)}
                         {/if}
@@ -52,7 +53,7 @@
     .artist-latest > li {
         @apply
             px-sm font-marfa text-sm text-balance leading-snug text-black
-            not-first:border-t border-black/5
+            not-first:border-t  border-black/5
             flex gap-2 items-start justify-start;
     }
     .artist-latest > li > time{

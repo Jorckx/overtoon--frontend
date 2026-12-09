@@ -5,11 +5,20 @@
 <article class="pt-3">
     <!-- intro -->
     <header class="pt-sm text-black bg-linear-to-b to-(--thm) from-transparent px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse  items-start">
-        <h1 class=" lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono text-intro lowercase text-center text-pretty hyphens-none ">{page.data.pageData.title}</h1>
-        <h2 class="lg:pt-lg lg:w-auto w-full font-tz lg:border-b-6 border-b-4 text-intro text-pretty hyphens-none max-w-300 mr-auto pb-main lg:pr-lg">{@html page.data.pageData.intro}</h2>
+        <h1 class="pg-title">{page.data.pageData.title}</h1>
+        <h2 class="pg-intro">{@html page.data.pageData.intro}</h2>
     </header>
     <!-- page -->
     <div class="mx-main">
         {@render children()}
     </div>
 </article>
+<style>
+   	@reference '#lib/styles/app.css';
+    .pg-title {
+        @apply lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
+    }
+    .pg-intro {
+        @apply lg:pt-lg lg:w-full w-full font-tz lg:border-b-6 border-b-4 text-intro text-pretty hyphens-none max-w-300 mr-auto pb-main lg:pr-lg;
+    }
+</style>

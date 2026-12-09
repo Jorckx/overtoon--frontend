@@ -14,11 +14,11 @@ import Sidebar from "#lib/components/Sidebar/index.svelte"
     <HomeTab/>
 {/snippet}
 {#snippet highlight(hl, text)}
-    <figure class="h-full max-w-dvw flex w-full">
+    <figure class="h-full max-w-dvw flex w-full relative">
         {#if hl.random}
             <Image image={hl.random} ratio="inherit" />
         {:else}
-        <Image image={hl.cover} ratio="inherit" maxh="100%" fit="contain" />
+        <Image image={hl.cover} ratio="inherit" maxh="100%" fit="cover" />
         {/if}
         <!-- mobile only: on desktop the title is shown next to the swiper nav via `info` -->
         <figcaption class="max-lg:w-full px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 font-tz">
@@ -35,14 +35,14 @@ import Sidebar from "#lib/components/Sidebar/index.svelte"
 
 
 <!-- MARKUP -->
-<div class="h-[calc(100dvh-var(--hh))] flex flex-col overflow-scroll relative bg-transparent">
+<div class="h-[calc(100dvh-var(--hh))] grid grid-rows-[auto_minmax(0,1fr)] lg:grid-rows-1 overflow-clip relative bg-transparent">
     <!-- mobile topper -->
-    <h1 class="lg:hidden grow pt-md p-main text-md leading-tight font-tz bg-linear-to-b from-white to-(--thm)/50">
+    <h1 class="lg:hidden grow border-b-2 pt-md p-main text-md leading-tight font-tz bg-linear-to-b from-white to-(--thm)/50">
         {page.data.pageData?.headline}
     </h1>
     <!-- highlight -->
     {#if page.data.pageData.highlights.length}
-    <div class="flex flex-wrap justify-end h-full shrink overflow-clip relative">
+    <div class="flex flex-wrap justify-end h-full shrink overflow-clip ">
         {@render highlight(page.data.pageData.highlights[0].page[0], page.data.pageData.highlights[0].text)}
     </div>
     {/if}

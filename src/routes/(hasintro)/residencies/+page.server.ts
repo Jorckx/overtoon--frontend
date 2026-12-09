@@ -22,6 +22,7 @@ export async function load({ url, locals }) {
 
   return {
     theme: "var(--color-purple-300)",
+    // theme: "#FF8369",
     pageData,
     isPreview: !!preview,
     metamessage: url.pathname.slice(1)

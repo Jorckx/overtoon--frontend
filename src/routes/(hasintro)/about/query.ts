@@ -42,6 +42,19 @@ export function getPageQuery() {
           image: getImages('structureItem.image.toFile')
         }
       },
+      partners: {
+        query: 'page.partners.toStructure',
+        select: {
+          label: true,
+          logo: {
+            query: 'structureItem.logo.toStructure',
+            select: {
+              logo: getImages('structureItem.logo.toFile'),
+              link: true,
+            }
+          },
+        }
+      },
       studios: {
         query: 'page.studios.toStructure',
         select: {

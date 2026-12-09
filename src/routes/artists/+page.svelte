@@ -50,7 +50,7 @@
         </section>
     {:else}
         <!-- filtered grid -->
-            <!-- <h1 class="mx-auto font-tz-mono text-intro sticky top-main z-800 my-lg">{selections.years}</h1> -->
+        <h1 class="ft-title">{selections.years}</h1>
         <section class="artists-grid min-h-[200vh]  lg:px-35 mb-lg">
             <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
@@ -62,3 +62,13 @@
         </section>
     {/if}
 </article>
+<style>
+   	@reference '#lib/styles/app.css';
+    .ft-title {
+        @apply
+        font-tz-mono text-md sticky top-0 z-800 mt-md border-b-0
+        mx-auto py-main w-(--sidebar-w-inner)
+        /*bg-linear-to-b from-transparent to-(--thm)*/
+        text-center;
+    }
+</style>

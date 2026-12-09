@@ -75,10 +75,7 @@ REF.: https://tailwindcss.com/docs/theme#default-theme-variable-reference
 body {
     @apply font-marfa min-h-dvh text-base font-normal;
 }
-main::after{
-    content: '';
-    @apply fixed z-[-2] inset-0 bg-linear-to-b from-white to-(--thm);
-}
+
 
 /* No visible scrollbars anywhere, scrolling still works */
 * {
