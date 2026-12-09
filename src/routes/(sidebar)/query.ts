@@ -72,7 +72,7 @@ export const pageQuery  = {
   	highlights: {
       query: "page.highlights.toStructure.shuffle",
       select: {
-        text: 'structureItem.text',
+        text: 'structureItem.text.resolvePermalinks',
         page: {
           query: 'structureItem.page.toPages',
           select: {

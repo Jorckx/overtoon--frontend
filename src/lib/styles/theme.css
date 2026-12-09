@@ -63,6 +63,7 @@ REF.: https://tailwindcss.com/docs/theme#default-theme-variable-reference
     --sidebar-w: clamp(360px, 28vw, 500px);
     --sidebar-w-inner:calc(var(--sidebar-w) - calc(var(--spacing-main)*2));
     --page-w: calc(100% - var(--sidebar-w-inner));
+    --page-w-inner: calc(var(--page-w) - calc(var(--spacing-main)));
     --interface-cols: minmax(0, 1fr) var(--sidebar-w);
     --grid-wrapper-rows: auto minmax(0, 1fr);
 

@@ -36,12 +36,12 @@
 <style>
    	@reference '#lib/styles/app.css';
     .card {
-        @apply grid items-end mt-0 relative grid-cols-1 max-lg:grid-rows-2 lg:grid-cols-[var(--sidebar-w-inner)_minmax(0,3fr)] gap-x-main w-full;
+        @apply grid items-end mt-0 relative grid-cols-1 max-lg:grid-rows-[auto_minmax(0,1fr)] lg:grid-cols-[var(--sidebar-w-inner)_minmax(0,3fr)] gap-x-main w-full;
     }
     .card-date {
-        @apply lg:border-b-2 border-black pb-sm pt-md flex flex-col gap-0.5 justify-end h-full;
+        @apply lg:border-b-2 border-black pb-sm pt-md h-full flex items-end max-lg:justify-end;
     }
     .card-info {
-        @apply border-b-2 border-black group-hover:border-black/50 duration-300  pb-sm pt-lg flex flex-col;
+        @apply border-b-2 border-black group-hover:border-black/50 duration-300  pb-sm lg:mt-lg flex flex-col;
     }
 </style>

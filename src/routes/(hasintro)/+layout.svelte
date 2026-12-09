@@ -16,12 +16,12 @@
 <style>
    	@reference '#lib/styles/app.css';
     .pg-introwrapper {
-        @apply pt-sm text-black bg-linear-to-b to-(--thm) from-transparent px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse items-start;
+        @apply  pt-sm text-black bg-linear-to-b to-(--thm) from-transparent px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse items-start;
     }
     .pg-title {
-        @apply lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
+        @apply lg:fixed top-(--hh-plus) lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
     }
     .pg-intro {
-        @apply lg:pt-lg lg:w-full w-full font-tz lg:border-b-6 border-b-4 text-intro text-pretty hyphens-none max-w-300 mr-auto pb-main lg:pr-lg;
+        @apply lg:pt-lg lg:w-(--page-w-inner) w-full font-tz lg:border-b-6 border-b-4 text-intro text-pretty hyphens-none max-w-300 mr-auto pb-main lg:pr-lg;
     }
 </style>

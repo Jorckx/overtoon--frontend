@@ -4,9 +4,9 @@
 </script>
 <!-- SNIPPETS -->
 {#snippet option(opt)}
-    <figure class="w-1/2 min-h-40 border-l-2">
+    <figure class="lg:w-1/2  border-l-2 not-first:pt-lg">
         <!-- res. name -->
-        <header class="mb-main leading-tight border-b-2 pb-main pr-lg">
+        <header class="mb-main leading-tight border-b-2 pb-main pr-lg ">
             <!-- fallback to title if it's a page / else > name from the structure-field -->
             <h4 class="font-tz-mono text-left pl-main text-intro">{opt.name || opt.title}</h4>
         </header>
@@ -37,7 +37,7 @@
 <div class="border-l-2 w-full pl-main pb-lg {bt ? 'bt' : ''}">
     <h3 class="lg:w-(--page-w) text-intro font-tz text-pretty">{@html intro}</h3>
 </div>
-<div class="flex max-w-300 flex-wrap max-lg:gap-y-lg grow-0 justify-start items-start">
+<div class="flex max-w-300 flex-wrap  grow-0 justify-start items-start">
     {#each options as opt, i (i)}
         {@render option(opt)}
     {/each}

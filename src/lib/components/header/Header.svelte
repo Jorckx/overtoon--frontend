@@ -156,7 +156,7 @@ let closeMenu = () => {
     }
     .header-wrapper.scrolled .menu-wrapper .menu{
         /*@apply border-b-6 pb-main ;*/
-        @apply border-transparent ;
+        /*@apply border-transparent ;*/
     }
     .header-wrapper.scrolled :global(.logo-header) {
         @apply lg:border-transparent;
