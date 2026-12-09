@@ -23,8 +23,8 @@
             {#if opt.specs}
             <ul class="lg:pr-lg mt-main flex flex-col text-sm">
                 {#each opt.specs as spec, i (i)}
-                <li class="grid grid-cols-[minmax(0,5rem)_minmax(0,1fr)] py-0.5 border-t border-black/10">
-                    <div class="font-bold">{spec.label}:</div><div>{spec.description}</div>
+                <li class="text-xs py-0.5 border-t border-black/10">
+                    <div class="inline mr-sm font-bold after:content-[':'] break-keep">{spec.label}</div><div class="inline">{spec.description}</div>
                 </li>
                 {/each}
             </ul>
