@@ -3,10 +3,11 @@
     // 1. internal
     import { page } from '$app/state';
     import { resolve } from '$app/paths';
-   	// import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
+   	import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
 	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import  Image  from '#lib/components/Image.svelte';
+	// import { formatDate } from '#lib/utils/formatDate.ts';
 	// import Swiper from '../Swiper.svelte';
 
     // 2. state
@@ -73,7 +74,11 @@
         <ul>
             {#each page.data.pageData.periods as period, i (i)}
                 <li class="not-last:border-b border-black/5 font-marfa font-bold flex gap-sm items-center justify-between py-0.5">
+                    {#if period.yearonly}
+                    {formatDate(period.start, DATE_FORMATS.year)}
+                    {:else}
                     {formatPeriod(period)}
+                    {/if}
                     {#if period.residencetype}<span class="label">{period.residencetype}</span>{/if}
                 </li>
             {/each}
