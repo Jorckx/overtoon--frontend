@@ -29,6 +29,8 @@ export const pageQuery  = {
         id: true,
         title: true,
         category: true,
+        isListed: true,
+        link: 'page.highlight.toObject.link',
         highlightSum: 'page.highlight.toObject.summary.inline',
         highlightSub: 'page.highlight.toObject.subtitle.inline',
         highlightEnd: 'page.highlight.toObject.end.toDate',

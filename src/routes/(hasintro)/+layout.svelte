@@ -4,7 +4,7 @@
 </script>
 <article class="pt-3">
     <!-- intro -->
-    <header class="pt-sm text-black bg-linear-to-b to-(--thm) from-transparent px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse  items-start">
+    <header class="pg-introwrapper">
         <h1 class="pg-title">{page.data.pageData.title}</h1>
         <h2 class="pg-intro">{@html page.data.pageData.intro}</h2>
     </header>
@@ -15,6 +15,9 @@
 </article>
 <style>
    	@reference '#lib/styles/app.css';
+    .pg-introwrapper {
+        @apply pt-sm text-black bg-linear-to-b to-(--thm) from-transparent px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse items-start;
+    }
     .pg-title {
         @apply lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
     }

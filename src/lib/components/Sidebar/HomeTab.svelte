@@ -54,19 +54,33 @@
         {const newsitems = page.data.pageData?.news}
         {#key nth}
             <!-- prevent brief stacking of elements by positioning in the same grid-cel -->
-            <ul
-                class="col-start-1 row-start-1"
-                in:fade={{ duration: 100, delay: 100 }}
-                out:fade={{ duration: 100 }}
+            <svelte:element
+              this={
+                newsitems[nth].isListed
+                  ? 'a'
+                  : (newsitems[nth].link ? 'a' : 'div')
+              }
+              href={newsitems[nth].link
+                ? newsitems[nth].link
+                : newsitems[nth].isListed ? newsitems[nth].id : undefined
+              }
+              target={newsitems[nth].link ? '_blank' : undefined}
+              class="col-start-1 row-start-1"
             >
-                <li class="font-marfa font-bold text-purple-500">{newsitems[nth].category}</li>
-                {#if newsitems[nth].highlightSum}
-                    <li class="font-marfa font-bold ">{newsitems[nth]?.highlightSum}</li>
-                {/if}
-                {#if newsitems[nth].highlightSub}
-                    <li class="font-tz font-bold text-black/35">{newsitems[nth].highlightSub}</li>
-                {/if}
-            </ul>
+                <ul
+                    class="col-start-1 row-start-1"
+                    in:fade={{ duration: 100, delay: 100 }}
+                    out:fade={{ duration: 100 }}
+                >
+                    <li class="font-marfa font-bold text-purple-500">{newsitems[nth].category}</li>
+                    {#if newsitems[nth].highlightSum}
+                        <li class="font-marfa font-bold ">{newsitems[nth]?.highlightSum}</li>
+                    {/if}
+                    {#if newsitems[nth].highlightSub}
+                        <li class="font-tz font-bold text-black/35">{newsitems[nth].highlightSub}</li>
+                    {/if}
+                </ul>
+            </svelte:element>
         {/key}
     </div>
 {/snippet}

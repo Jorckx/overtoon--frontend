@@ -12,8 +12,8 @@ export type pageQueryType = {
   }
 };
 const updatesQuery = {
-	query: 'page.children',
-	select: {
+  query: 'page.children.listed',
+  select: {
 		isListed: true,
 		id: true,
     title: true,
