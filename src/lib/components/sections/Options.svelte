@@ -4,7 +4,7 @@
 </script>
 <!-- SNIPPETS -->
 {#snippet option(opt)}
-    <figure class="lg:w-1/2  border-l-2 not-first:pt-lg">
+    <figure class="lg:w-1/2 border-l-2 not-first:max-lg:pt-lg">
         <!-- res. name -->
         <header class="mb-main leading-tight border-b-2 pb-main pr-lg ">
             <!-- fallback to title if it's a page / else > name from the structure-field -->
