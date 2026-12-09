@@ -21,7 +21,7 @@ import Sidebar from "#lib/components/Sidebar/index.svelte"
         <Image image={hl.cover} ratio="inherit" maxh="100%" fit="cover" />
         {/if}
         <!-- mobile only: on desktop the title is shown next to the swiper nav via `info` -->
-        <figcaption class="max-lg:w-full px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 font-tz">
+        <figcaption class="max-lg:w-full text-intro lg:text-base px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 font-tz">
             {#if text}
                 <p>
                     {@html text}

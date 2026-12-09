@@ -51,14 +51,15 @@
                	</div>
             </div>
             <!-- sec/ter nav -->
-            <div class="flex justify-start gap-main w-full">
+            <div class="flex flex-col lg:flex-row justify-start items-start gap-x-main gp-y-sm w-full">
                 <ul class="nav-sec">
-            		<li>&copy; {new Date().getFullYear()} overtoon</li>
+            		<li>&copy; {new Date().getFullYear()} Overtoon</li>
                     <li><a href="/sitemap.xml" data-sveltekit-reload>sitemap</a></li>
-                    <li><button onclick={consent.show} class="cookietoggle">Cookie-instellingen</button></li>
+                    <li><a href="/privacy-policy" data-sveltekit-reload>Privacy policy</a></li>
+                    <li><button onclick={consent.show} class="cookietoggle">cookie-instellingen</button></li>
                 </ul>
             	<ul class="nav-ter">
-            		<li>Webdesign: <a href="https://studiodier.com" target="_blank">Studio Dier</a></li>
+            		<li>webdesign by <a href="https://studiodier.com" target="_blank">Studio Jore Dierckx</a></li>
             	</ul>
             </div>
         </nav>
@@ -78,9 +79,9 @@
         @apply flex flex-col flex-wrap gap-x-main text-md font-normal lowercase leading-tight font-tz text-left;
     }
     .nav-sec{
-        @apply flex flex-row font-tz justify-center gap-x-main text-sm text-black/30;
+        @apply flex flex-col lg:flex-row font-tz justify-center gap-x-main text-sm text-black/30;
     }
     .nav-ter{
-        @apply flex flex-row font-tz justify-center gap-x-main text-sm text-black/30;
+        @apply flex flex-row flex-wrap font-tz justify-center gap-x-main text-sm text-black/30;
     }
 </style>

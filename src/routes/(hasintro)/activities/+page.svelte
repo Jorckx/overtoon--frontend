@@ -7,7 +7,7 @@
 
     // 1. components
     import FilterButtons from '#lib/components/Filter.svelte'
-    import CardActivity from '#lib/components/CardActivity.svelte'
+    import CardActivity from '#lib/components/Card/Activity.svelte'
 
     // 3. filter
 	activityFilter.set() // first set the artist filter

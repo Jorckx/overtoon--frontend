@@ -4,7 +4,7 @@
     import reveal from "#lib/utils/reveal.js"
 
     // 1. components
-    import CardUpdate from '#lib/components/CardUpdate.svelte'
+    import CardUpdate from '#lib/components/Card/Update.svelte'
 
 </script>
 <!-- SNIPPETS -->

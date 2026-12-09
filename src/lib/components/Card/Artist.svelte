@@ -6,6 +6,29 @@
 
     // height: 'h-full' fills its parent (Swiper slide); pass e.g. 'h-[50vh]' outside a swiper
     let {item, archive = false} = $props()
+
+    // One row per year. The first period is written out fully; later periods
+    // in an already-shown year merge their residency types into that row.
+    type Row = { label: string; types: string[] };
+    const rows = $derived.by(() => {
+        const byYear = new Map<string, Row>();
+        const out: Row[] = [];
+        (item.periods ?? []).forEach((period, i) => {
+            const year = period.start ? formatDate(period.start, DATE_FORMATS.year) : '';
+            let row: Row | undefined = year ? byYear.get(year) : undefined;
+            if (!row) {
+                if (i > 0 && !year) return;
+                row = { label: i === 0 && !period.yearonly ? formatPeriod(period) : year, types: [] };
+                out.push(row);
+                if (year) byYear.set(year, row);
+                if (i === 0 && period.end) byYear.set(formatDate(period.end, DATE_FORMATS.year), row);
+            }
+            if (period.residencetype && !row.types.includes(period.residencetype)) {
+                row.types.push(period.residencetype);
+            }
+        });
+        return out;
+    });
 </script>
 
 <figure class="relative lg:bg-linear-to-tl from-(--thm) to-transparent">
@@ -21,17 +44,10 @@
                 <h3>{item.title}</h3>
             </header>
             <ul class="artist-latest">
-                {#each item.periods as period, i (i)}
-                <li>
-                    <time class="text-black/{i == 0 ? 100 : 35}">
-                        {#if i === 0 && !period.yearonly}
-                            <!-- {formatPeriod(period)} -->
-                            {formatDate(period.start, DATE_FORMATS.year)}
-                        {:else}
-                            {formatDate(period.start, DATE_FORMATS.year)}
-                        {/if}
-                    </time>
-                    {#if period.residencetype}<span class="text-black/{i == 0 ? 100 : 35}">{period.residencetype}</span>{/if}
+                {#each rows as row, i (i)}
+                <li class:dim={i > 0}>
+                    {#if row.label}<time>{row.label}</time>{/if}
+                    {#if row.types.length}<span>{row.types.join(', ')}</span>{/if}
                 </li>
                 {/each}
             </ul>
@@ -55,6 +71,9 @@
             px-sm font-marfa text-sm text-balance leading-snug text-black
             not-first:border-t  border-black/5
             flex gap-2 items-start justify-start;
+    }
+    .artist-latest > li.dim {
+        @apply text-black/35;
     }
     .artist-latest > li > time{
         @apply font-bold;

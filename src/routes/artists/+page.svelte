@@ -7,7 +7,7 @@
 	import { cardParams } from '#lib/utils/SwiperParams.js'
 
     // 1. components
-	import CardArtist from '#lib/components/CardArtist.svelte';
+	import CardArtist from '#lib/components/Card/Artist.svelte';
 	import Swiper from '#lib/components/Swiper.svelte';
     import FilterSelect from '#lib/components/FilterSelect.svelte'
 	import Footer from '#lib/components/Footer.svelte';
