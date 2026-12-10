@@ -1,16 +1,14 @@
 import { getImages, getSeoQuery, type seoQueryType, type imageType  } from '#lib/queries/index.js';
 
 export type pageQueryType = {
-  isErrorPage: true,
-  result?: {
-    id: string;
-    title: string;
-    text?: string,
-    images?: imageType;
-    cover?: imageType;
-    blocks?: string;
-    seo: seoQueryType
-  }
+  id: string;
+  title: string;
+  text?: string,
+  images?: imageType;
+  cover: imageType;
+  artists: artistType[];
+  blocks?: string;
+  seo: seoQueryType
 };
 export function getPageQuery(pageId: string) {
   return{
@@ -40,6 +38,7 @@ export function getPageQuery(pageId: string) {
         select: {
           start: 'structureItem.start',
           end: 'structureItem.end',
+          yearonly: true,
           year: 'structureItem.start.toDate("y")',
           links: true
         },

@@ -1,6 +1,8 @@
 <script lang="ts">
     // 1. internal
-    import { page } from '$app/state';
+   	import type { PageProps } from './$types';
+    let { data }: PageProps = $props();
+
 	import reveal from "#lib/utils/reveal.js"
     import { filterByFields, getFieldValues } from '#lib/utils/filter/fieldFilter.js';
     import { artistFilter } from '#lib/utils/filter/filterContext.svelte.js';
@@ -10,21 +12,21 @@
 	import CardArtist from '#lib/components/Card/Artist.svelte';
 	import Swiper from '#lib/components/Swiper.svelte';
     import FilterSelect from '#lib/components/FilterSelect.svelte'
-	import Footer from '#lib/components/Footer.svelte';
+	// import Footer from '#lib/components/Footer.svelte';
 
 	// 4. filter
 	artistFilter.set() // first set the artist filter
     let selections = artistFilter.get();
-    const filtered = $derived(filterByFields(page.data.filteredArtists, selections));
+    const filtered = $derived(filterByFields(data.filteredArtists, selections));
     const hasFilter = $derived(selections.years.length > 0);
-    const years = $derived(getFieldValues(page.data.filteredArtists ?? [], 'years').reverse()); // newest first
+    const years = $derived(getFieldValues(data.filteredArtists ?? [], 'years').reverse()); // newest first
 </script>
 
 <!-- SNIPPETS -->
-{#snippet card(artist)}
+{#snippet card(artist: artistType)}
     <CardArtist item={artist}  />
 {/snippet}
-{#snippet cardArchive(artist)}
+{#snippet cardArchive(artist: artistType)}
     <CardArtist item={artist} archive  />
 {/snippet}
 
@@ -46,7 +48,7 @@
         <!-- current -->
         <section class="w-full h-full min-h-0">
             <!-- filtered residents are defined in the root layout load -->
-            <Swiper variant="cards" data={page.data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
+            <Swiper variant="cards" data={data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
         </section>
     {:else}
         <!-- filtered grid -->
@@ -62,7 +64,7 @@
         </section>
     {/if}
 </article>
-<style>
+<style lang="postcss">
    	@reference '#lib/styles/app.css';
     .ft-title {
         @apply

@@ -88,7 +88,7 @@
 	<Footer />
 {/if}
 
-<style>
+<style lang="postcss">
    	@reference '#lib/styles/app.css';
     main {
         @apply min-h-[calc(100dvh-var(--hh))] pt-(--hh) transition-opacity delay-200 duration-500 opacity-0;

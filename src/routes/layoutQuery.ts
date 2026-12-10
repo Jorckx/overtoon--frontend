@@ -1,8 +1,8 @@
-import { getImages, globalSeoQuery, type seoQueryType, type imageType   } from '#lib/queries/index.js';
+import { globalSeoQuery, type seoQueryType  } from '#lib/queries/index.js';
 
 export type layoutQueryType = {
-  isErrorPage: true;
-  result?: {
+  // isErrorPage: true;
+  // result?: {
     id: string;
     title: string;
     headline?: string,
@@ -22,17 +22,13 @@ export type layoutQueryType = {
       url: string,
     }[];
     seo: seoQueryType,
-  }
+  // }
 };
 
 export const layoutQuery = {
 	query: 'site',
 	select: {
     title: true,
-		// translatable UI strings (site.yml → Interface tab)
-		ui: 'site.ui.toObject',
-		// description: true,
-		// maintenance: 'site.maintenance',
     menu: {
       query: 'site.menu.toPages',
 			select: {

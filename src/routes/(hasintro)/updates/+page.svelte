@@ -8,7 +8,7 @@
 
 </script>
 <!-- SNIPPETS -->
-{#snippet row(activity)}
+{#snippet row(activity: activityType)}
     <CardUpdate item={activity} />
 {/snippet}
 

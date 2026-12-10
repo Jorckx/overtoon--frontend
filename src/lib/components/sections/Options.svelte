@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Figure from '../Figure.svelte';
-    let {intro, options, bt} = $props()
+    let {intro, options, bt = false} = $props()
 </script>
 <!-- SNIPPETS -->
 {#snippet option(opt)}
@@ -43,7 +43,7 @@
     {/each}
 </div>
 
-<style>
+<style lang="postcss">
    	@reference '#lib/styles/app.css';
     .bt{
         @apply border-t-2 pt-main;

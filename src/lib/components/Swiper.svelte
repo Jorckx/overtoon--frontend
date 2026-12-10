@@ -1,4 +1,4 @@
-<script lang="ts">
+<script lang="ts" generics="T">
     // 1. internal
     import type { Snippet } from 'svelte';
     import type { SwiperOptions } from 'swiper/types';
@@ -7,17 +7,16 @@
     // register once in the root layout:
     // import { register } from 'swiper/element/bundle';
 	// register();
-
-	import Arrow from '#lib/components/icon/Arrow.svelte'
+	// import Arrow from '#lib/components/icon/Arrow.svelte'
 
 	interface Props {
-  	  data: unknown[],
+	  data: T[] | undefined,
+      slide: Snippet<[T]>,
+      info?: Snippet<[T]>,
       params?: null | SwiperOptions,
-      slide: Snippet<[unknown]>;
       nav?: boolean,
       ratio?: string,
       height?: string,
-      info?: Snippet<[unknown]>,
       variant?: 'cards' | 'images',
 	}
 
@@ -66,7 +65,7 @@
 
 </script>
 
-
+{#if data}
 {#if count === 1}
     <div class="single-image flex items-end justify-center" style:height={height ?? '60dvh'}>
         {@render slide(data[0])}
@@ -112,6 +111,7 @@
     	</div>
 	{/if}
 </div>
+{/if}
 {/if}
 
 <style>

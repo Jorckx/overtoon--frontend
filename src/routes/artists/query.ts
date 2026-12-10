@@ -1,17 +1,17 @@
-import { getImages, getSeoQuery, type seoQueryType, type imageType  } from '#lib/queries/index.js';
+// global custom types are managed in >> ./ambient.d.ts
+import { getImages, getSeoQuery, type seoQueryType, type imageType } from '#lib/queries/index.js';
 
 export type pageQueryType = {
-  isErrorPage: true,
-  result?: {
-    id: string;
-    title: string;
-    intro?: string,
-    images?: imageType;
-    blocks?: string;
-    seo: seoQueryType
-  }
+  id: string;
+  title: string;
+  intro?: string,
+  images?: imageType;
+  blocks?: string;
+  selection?: artistType[]
+  artists?: artistType[],
+  seo: seoQueryType
 };
-const linksQuery = {
+const linksQuery  = {
   query: 'page.links.toStructure',
   select: {
     link: true,

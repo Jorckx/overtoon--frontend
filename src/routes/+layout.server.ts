@@ -6,7 +6,7 @@ import { dev } from '$app/env';
 import { error } from '@sveltejs/kit';
 
 import { useKqlQuery, getPreview, withPreview } from '#lib/utils/useKirby.js';
-import { getLocale, deLocalizeUrl } from '#lib/paraglide/runtime.js';
+import { getLocale } from '#lib/paraglide/runtime.js';
 import { layoutQuery, type layoutQueryType } from './layoutQuery.js';
 
 export const prerender = false;
@@ -24,8 +24,8 @@ export async function load({ url, locals }) {
 
   // query with preview wrapper to iddentify preview-query (hooks >> cache-control: no-store)
   const layoutData: layoutQueryType = await useKqlQuery(withPreview(layoutQuery, preview), lang);
-  const page = layoutData?.result ?? layoutData;
-  if (!page) throw error(404, 'Page not found…');
+  // const page = layoutData?.result ?? layoutData;
+  if (!layoutData) throw error(404, 'Page not found…');
 
 
 

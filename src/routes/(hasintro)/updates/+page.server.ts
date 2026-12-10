@@ -13,16 +13,8 @@ export async function load({ url, locals }) {
 
   // query with preview wrapper to iddentify preview-query (hooks >> cache-control: no-store)
   const pageData: pageQueryType = await useKqlQuery(withPreview(pageQuery, preview), lang);
-  const page = pageData?.result ?? pageData;
-  if (!page) throw error(404, 'Page not found');
-
-  // flatten activities with eventtype
-  const activities = (page.activities ?? []).map((activity) => ({
-    ...activity,
-    // year: activity.year ? [activity.year] : [],
-    eventtype: activity.eventtype ? [activity.eventtype] : [],
-  }));
-  if (!activities) throw error(404, 'artists not found');
+  // const page = pageData?.result ?? pageData;
+  if (!pageData) throw error(404, 'Page not found');
 
   // Cache-Tag for this page. The hook sends it with the response (hooks.server.ts && app.d.ts).
   locals.cacheTags.add(`page:${pageId}`);
@@ -30,7 +22,6 @@ export async function load({ url, locals }) {
 
   return {
     theme: "var(--color-gray-300)",
-    activities,
     pageData,
     isPreview: !!preview,
     metamessage: url.pathname.slice(1)

@@ -6,6 +6,7 @@
     <!-- intro -->
     <header class="pg-introwrapper">
         <h1 class="pg-title">{page.data.pageData.title}</h1>
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from Kirby -->
         <h2 class="pg-intro">{@html page.data.pageData.intro}</h2>
     </header>
     <!-- page -->
@@ -13,7 +14,7 @@
         {@render children()}
     </div>
 </article>
-<style>
+<style lang="postcss">
    	@reference '#lib/styles/app.css';
     .pg-introwrapper {
         @apply  pt-sm text-black bg-linear-to-b to-(--thm) from-transparent px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse items-start;

@@ -1,16 +1,17 @@
 import { getImages, getSeoQuery, type seoQueryType, type imageType  } from '#lib/queries/index.js';
 
 export type pageQueryType = {
-  isErrorPage: true,
-  result?: {
+  // isErrorPage: true,
+  // result?: {
     id: string;
     title: string;
     text?: string,
     images?: imageType;
+    gallery?: imageType[];
     cover?: imageType;
     blocks?: string;
     seo: seoQueryType
-  }
+  // }
 };
 export function getPageQuery(pageId: string) {
   return{
@@ -18,7 +19,6 @@ export function getPageQuery(pageId: string) {
     select: {
       title: true,
       text: 'page.text',
-      images: getImages('page.files'),
       cover: getImages('page.cover.toFile'),
       gallery: getImages('page.gallery.toFiles'),
       activities: 'page.publicActivities',

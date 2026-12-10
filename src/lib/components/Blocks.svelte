@@ -62,7 +62,7 @@
     </div>
 {/if}
 
-<style>
+<style lang="postcss">
    	@reference '#lib/styles/app.css';
     .block {
         @apply block;

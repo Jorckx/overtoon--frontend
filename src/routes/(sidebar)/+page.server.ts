@@ -15,12 +15,12 @@ export async function load({ url, locals }) {
 
   // query with preview wrapper to iddentify preview-query (hooks >> cache-control: no-store)
   const pageData: pageQueryType = await useKqlQuery(withPreview(pageQuery, preview), lang);
-  const page = pageData?.result ?? pageData;
-  if (!page) throw error(404, 'Page not found…');
+  // const page = pageData?.result ?? pageData;
+  if (!pageData) throw error(404, 'Page not found…');
 
   // residents + residentmode
   const activitiesByArtist = new Map<string, { id: string; title: string }[]>();
-  for (const activity of page.activities) {
+  for (const activity of pageData.activities) {
     for (const artist of activity.artists ?? []) {
       const list = activitiesByArtist.get(artist.id) ?? [];
       list.push({ id: activity.id, title: activity.title });
@@ -28,7 +28,7 @@ export async function load({ url, locals }) {
     }
   }
   const { residents, mode: residentsMode } = splitResidents(
-    (page.residents ?? []).map((resident) => ({
+    (pageData.residents ?? []).map((resident) => ({
       ...resident,
       activities: activitiesByArtist.get(resident.id) ?? [],
     })),

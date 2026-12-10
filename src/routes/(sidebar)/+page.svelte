@@ -1,6 +1,9 @@
 <script lang="ts">
 // 1. internal
 import { page } from '$app/state';
+import type { pageChildrenType } from './query.ts';
+import { localizeHref } from '#lib/paraglide/runtime.js';
+import { resolve } from '$app/paths';
 
 // 1. components
 import Image from "#lib/components/Image.svelte"
@@ -13,7 +16,7 @@ import Sidebar from "#lib/components/Sidebar/index.svelte"
 {#snippet sidebarContent()}
     <HomeTab/>
 {/snippet}
-{#snippet highlight(hl, text)}
+{#snippet highlight(hl: pageChildrenType, text: string)}
     <figure class="h-full max-w-dvw flex w-full relative">
         {#if hl.random}
             <Image image={hl.random} ratio="inherit" />
@@ -24,10 +27,12 @@ import Sidebar from "#lib/components/Sidebar/index.svelte"
         <figcaption class="max-lg:w-full text-intro lg:text-base px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 font-tz">
             {#if text}
                 <p>
+                    <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from Kirby -->
                     {@html text}
                 </p>
             {:else}
-                {#if hl.parent}<a href="/{hl.parentId}" class="text-black/35">{hl.parent}&nbsp;&rarr;&nbsp;</a>{/if}<a href="/{hl.id}">{hl.title}</a>
+            {#if hl.parent}
+                <a href={resolve(localizeHref(`/${hl.parentId}`))} class="text-black/35">{hl.parent}&nbsp;&rarr;&nbsp;</a>{/if}<a href={resolve(localizeHref(`/${hl.id}`))}>{hl.title}</a>
             {/if}
         </figcaption>
     </figure>

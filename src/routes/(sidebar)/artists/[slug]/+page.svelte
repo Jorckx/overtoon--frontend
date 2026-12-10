@@ -1,5 +1,8 @@
 <script lang="ts">
-    import { page } from '$app/state';
+   	import type { PageProps } from './$types';
+   	import type { imageType } from '#lib/queries/index.ts';
+    let { data }: PageProps = $props();
+
 	import Image from '#lib/components/Image.svelte';
 	import Sidebar from '#lib/components/Sidebar/index.svelte';
 	import ArtistTabs from '#lib/components/Sidebar/ArtistTabs.svelte';
@@ -9,13 +12,13 @@
 {#snippet sidebarContent()}
     <ArtistTabs/>
 {/snippet}
-{#snippet slide(img)}
+{#snippet slide(img: imageType)}
     <Image image={img} controls/>
 {/snippet}
 
 <figure class="col-span-1 h-[calc(100dvh-var(--hh))] relative hidden lg:block">
-{#if page.data.pageData?.gallery.length}
-    <Swiper data={page.data.pageData?.gallery} variant="images" {slide} height="100%"/>
+{#if data.pageData?.gallery?.length}
+    <Swiper data={data.pageData?.gallery} variant="images" {slide} height="100%"/>
 <!-- <ul class="h-full overflow-scroll flex flex-col">
     {#each page.data.pageData?.gallery as img, i (i)}
         <div class="w-2/3">
@@ -24,7 +27,7 @@
     {/each}
 </ul> -->
 {:else}
-    <Image image={page.data.pageData?.cover}/>
+    <Image image={data.pageData?.cover}/>
 {/if}
 </figure>
 <Sidebar content={sidebarContent} />
