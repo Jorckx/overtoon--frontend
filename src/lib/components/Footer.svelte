@@ -22,7 +22,7 @@
         <nav aria-label={m.footer_nav_aria()} class="lg:border-t-6 border-t-4 w-full h-full flex flex-col flex-wrap md:flex-col justify-between items-between gap-y-main">
             <!-- subscribe -->
             <div class=" mr-auto w-full">
-                <p class="font-tz text-md">subscribe to our newsletter</p>
+                <p class="font-tz text-md">{m.subscribe_footer_text()}</p>
                 <Subscribe />
             </div>
 
@@ -54,7 +54,7 @@
             <div class="flex flex-col lg:flex-row justify-start items-start gap-x-main gp-y-sm w-full">
                 <ul class="nav-sec">
             		<li>&copy; {new Date().getFullYear()} Overtoon</li>
-                    <li><a href="/sitemap.xml" data-sveltekit-reload>sitemap</a></li>
+                    <li><a href={resolve("/sitemap.xml")} data-sveltekit-reload>sitemap</a></li>
                     <li><a href="/privacy-policy" data-sveltekit-reload>Privacy policy</a></li>
                     <li><button onclick={consent.show} class="cookietoggle">cookie-instellingen</button></li>
                 </ul>

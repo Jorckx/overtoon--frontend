@@ -4,6 +4,14 @@
 
 	"nav_aria": "Main",
 	"footer_nav_aria": "Footer",
-	"lang_aria": "Languages"
+	"lang_aria": "Languages",
+
+  "selecten": "selection",
+  "filter_by_year": "filter by year",
+
+  "subscribe": "subscribe",
+  "subscribe_footer_text": "subscribe to our newsletter",
+  "tab_artists": "residents",
+  "recent": "recent"
 
 }

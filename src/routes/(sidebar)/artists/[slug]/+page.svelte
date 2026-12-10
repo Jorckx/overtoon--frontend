@@ -1,6 +1,6 @@
 <script lang="ts">
-   	import type { PageProps } from './$types';
    	import type { imageType } from '#lib/queries/index.ts';
+   	import type { PageProps } from './$types';
     let { data }: PageProps = $props();
 
 	import Image from '#lib/components/Image.svelte';

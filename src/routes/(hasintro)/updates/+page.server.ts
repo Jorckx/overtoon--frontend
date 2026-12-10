@@ -21,7 +21,6 @@ export async function load({ url, locals }) {
   // console.log(locals.cacheTags)
 
   return {
-    theme: "var(--color-gray-300)",
     pageData,
     isPreview: !!preview,
     metamessage: url.pathname.slice(1)

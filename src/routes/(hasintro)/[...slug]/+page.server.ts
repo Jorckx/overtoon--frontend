@@ -13,8 +13,8 @@ export async function load({ url, locals }) {
 
   // query with preview wrapper to iddentify preview-query (hooks >> cache-control: no-store)
   const pageData: pageQueryType = await useKqlQuery(withPreview(getPageQuery(pageId), preview), lang);
-  const page = pageData?.result ?? pageData;
-  if (!page) throw error(404, 'Page not found');
+  // const page = pageData?.result ?? pageData;
+  if (!pageData) throw error(404, 'Page not found');
 
   // Cache-Tag for this page. The hook sends it with the response (hooks.server.ts && app.d.ts).
   locals.cacheTags.add(`page:${pageId}`);

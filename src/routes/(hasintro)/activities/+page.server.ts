@@ -13,11 +13,11 @@ export async function load({ url, locals }) {
 
   // query with preview wrapper to iddentify preview-query (hooks >> cache-control: no-store)
   const pageData: pageQueryType = await useKqlQuery(withPreview(pageQuery, preview), lang);
-  const page = pageData?.result ?? pageData;
-  if (!page) throw error(404, 'Page not found');
+  // const page = pageData?.result ?? pageData;
+  if (!pageData) throw error(404, 'Page not found');
 
   // flatten activities with eventtype
-  const activities = (page.activities ?? []).map((activity) => ({
+  const activities = (pageData.activities ?? []).map((activity) => ({
     ...activity,
     // year: activity.year ? [activity.year] : [],
     eventtype: activity.eventtype ? [activity.eventtype] : [],
@@ -29,7 +29,6 @@ export async function load({ url, locals }) {
   // console.log(locals.cacheTags)
 
   return {
-    theme: "var(--color-green-300)",
     activities,
     pageData,
     isPreview: !!preview,

@@ -12,14 +12,12 @@
     // 3. filter
 	activityFilter.set() // first set the artist filter
     let selections = activityFilter.get();
-    const filtered = $derived(filterByFields(page.data.activities, selections));
-    // const hasFilter = $derived(selections.years.length > 0);
-    // const years = $derived(getFieldValues(page.data.activities ?? [], 'year').reverse()); // newest first
-    const eventtype = $derived(getFieldValues(page.data.activities ?? [], 'eventtype').reverse()); // newest first
-
+    const activities = $derived((page.data.activities ?? []) as activityType[]);
+    const filtered = $derived(filterByFields(activities, selections));
+    const eventtype = $derived(getFieldValues(activities, 'eventtype').reverse());
 </script>
 <!-- SNIPPETS -->
-{#snippet row(activity)}
+{#snippet row(activity: activityType)}
     <CardActivity item={activity} />
 {/snippet}
 

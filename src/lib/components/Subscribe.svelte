@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { m } from "#lib/paraglide/messages.js";
+
 	let email = $state('');
 	let status = $state<'idle' | 'loading' | 'success' | 'error'>('idle');
 	let message = $state('');
@@ -54,7 +56,7 @@
 			disabled={status === 'loading'}
 		/>
 		<button type="submit" class="subscribe-button" disabled={status === 'loading'}>
-			subscribe
+			{m.subscribe()}
 		</button>
 	</form>
 	{#if message}

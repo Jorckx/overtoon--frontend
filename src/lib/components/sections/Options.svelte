@@ -34,10 +34,12 @@
 
 {/snippet}
 <!-- MARKUP -->
+{#if intro}
 <div class="border-l-2 w-full pl-main pb-lg {bt ? 'bt' : ''}">
     <h3 class="lg:w-(--page-w) text-intro font-tz text-pretty">{@html intro}</h3>
 </div>
-<div class="flex max-w-300 flex-wrap  grow-0 justify-start items-start">
+{/if}
+<div class="flex max-w-300 flex-wrap  grow-0 justify-start items-start" class:mt-main={!intro}>
     {#each options as opt, i (i)}
         {@render option(opt)}
     {/each}

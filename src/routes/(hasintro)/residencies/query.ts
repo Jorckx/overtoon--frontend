@@ -1,18 +1,17 @@
 import { getImages, getSeoQuery, type seoQueryType, type imageType  } from '#lib/queries/index.js';
 
 export type pageQueryType = {
-  isErrorPage: true,
-  result?: {
-    id: string;
-    title: string;
-    intro?: string,
-    images?: imageType;
-    blocks?: string;
-    seo: seoQueryType
-  }
+  id: string;
+  title: string;
+  intro?: string,
+  intro2?: string,
+  images?: imageType;
+  blocks?: string;
+  residencies?: residenceType[],
+  seo: seoQueryType
 };
 
-const resicenyQuery = {
+const residenciesQuery = {
 	query: 'page.children',
 	select: {
 		isListed: true,
@@ -45,7 +44,7 @@ export const pageQuery  = {
     intro2: 'page.intro2.inline',
     images: getImages('page.files'),
     blocks: 'page.blocks.toBlocks',
-    residencies: resicenyQuery,
+    residencies: residenciesQuery,
 		seo: getSeoQuery
  	}
 };

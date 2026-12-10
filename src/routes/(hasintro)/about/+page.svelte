@@ -18,7 +18,7 @@
             <ul class="font-tz flex gap-md">
                 {#each partner.logo as pt, i (i)}
                 <li class="h-12">
-                    <a href={pt.link} target="_blank" rel="noopener noreferrer">
+                    <a href={pt.link} rel="external nofollow noopener noreferrer" target="_blank">
                     <Image image={pt.logo}/>
                     </a>
                 </li>
@@ -35,7 +35,7 @@
         <h3 class="font-tz-mono text-intro">team</h3>
         <ul class="font-tz">
             {#each data.pageData?.team as member, i (i)}
-            <li><a href={member.email}>{member.name}</a>, <span class="text-black">{member.function}</span></li>
+            <li><a href="mailto:{member.email}">{member.name}</a>, <span class="text-black">{member.function}</span></li>
             {/each}
         </ul>
     </div>
@@ -50,25 +50,29 @@
         </ul>
     </div>
     <!-- online -->
+    {#if data.pageData?.social.length}
     <div class="flex flex-col gap-main">
         <h3 class="font-tz-mono text-intro">online</h3>
         <ul class="font-tz">
             {#each data.pageData?.social as social, i (i)}
-                <li><a href={social.url} target="_blank">{social.platform}</a></li>
+                <li><a href={social.url} rel="external nofollow noopener noreferrer" target="_blank">{social.platform}</a></li>
             {/each}
         </ul>
     </div>
+    {/if}
 </div>
 {/snippet}
 
 
 <!-- MARKUP -->
 <!-- blocks & gallery -->
-<section class="my-md lg:mr-main flex flex-col lg:flex-row justify-end items-start gap-md js:reveal reveal-bottom" use:reveal={{duration: '300ms', delay: 80, opacityDuration: '300ms'}}>
-    <div class=" lg:w-1/3 h-fit lg:border-l-2 lg:pl-main">
+<section class="my-md lg:mr-main flex flex-col lg:flex-row items-start gap-md js:reveal reveal-bottom {data.pageData?.gallery?.length ? 'justify-end' : 'justify-end'}" use:reveal={{duration: '300ms', delay: 80, opacityDuration: '300ms'}}>
+    <div class="h-fit lg:border-l-2 lg:pl-main {data.pageData?.gallery?.length ? 'lg:w-1/3' : 'lg:w-(--page-w) lg:pb-main border-b-2 lg:pr-(--sidebar-w-inner)'}">
         <Blocks />
     </div>
-    <Figure image={data.pageData?.gallery[0]} maxh="60vh" />
+    {#if data.pageData?.gallery?.length}
+        <Figure image={data.pageData?.gallery[0]} maxh="60vh" />
+    {/if}
 </section>
 
 <!-- studio's -->

@@ -16,12 +16,12 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   const pageId = deLocalizeUrl(url).pathname;
 
   // query with preview wrapper to iddentify preview-query (hooks >> cache-control: no-store)
-  const page = await useKqlQuery<pageQueryType>(withPreview(pageQuery, preview), lang);
+  const pageData: pageQueryType = await useKqlQuery<pageQueryType>(withPreview(pageQuery, preview), lang);
   // const page = response?.result ?? response;
-  if (!page) throw error(404, 'Page not found');
+  if (!pageData) throw error(404, 'Page not found');
 
   // flatten artists with year
-  const filteredArtists = (page.artists ?? []).map((artist) => ({
+  const filteredArtists = (pageData.artists ?? []).map((artist) => ({
     ...artist,
     years: [...new Set((artist.periods ?? []).map((p) => p.year))]
   }));
@@ -43,9 +43,9 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   console.log(locals.cacheTags)
 
   return {
-    theme: 'var(--color-pink-300)',
+    theme: 'var(--color-cyan-300)',
     filteredArtists,
-    pageData: page,
+    pageData,
     isPreview: !!preview,
     metamessage: url.pathname.slice(1)
   };

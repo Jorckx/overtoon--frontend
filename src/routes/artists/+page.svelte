@@ -5,7 +5,8 @@
 
 	import reveal from "#lib/utils/reveal.js"
     import { filterByFields, getFieldValues } from '#lib/utils/filter/fieldFilter.js';
-    import { artistFilter } from '#lib/utils/filter/filterContext.svelte.js';
+    import { page } from '$app/state';
+    import { goto } from '$app/navigation';
 	import { cardParams } from '#lib/utils/SwiperParams.js'
 
     // 1. components
@@ -14,12 +15,19 @@
     import FilterSelect from '#lib/components/FilterSelect.svelte'
 	// import Footer from '#lib/components/Footer.svelte';
 
-	// 4. filter
-	artistFilter.set() // first set the artist filter
-    let selections = artistFilter.get();
-    const filtered = $derived(filterByFields(data.filteredArtists, selections));
-    const hasFilter = $derived(selections.years.length > 0);
+	// 4. filter: the URL (?year=2024) is the source of truth
+    const selected = $derived(page.url.searchParams.getAll('year'));
+    const filtered = $derived(filterByFields(data.filteredArtists, { years: selected }));
+    const hasFilter = $derived(selected.length > 0);
     const years = $derived(getFieldValues(data.filteredArtists ?? [], 'years').reverse()); // newest first
+
+    // keeps other params (e.g. the Kirby preview token)
+    function setYears(years: string[]) {
+        const url = new URL(page.url);
+        url.searchParams.delete('year');
+        years.forEach((year) => url.searchParams.append('year', year));
+        goto(url, { reset: false }); // keep scroll position and focus
+    }
 </script>
 
 <!-- SNIPPETS -->
@@ -40,7 +48,7 @@
             allLabel="selection"
             options={years}
             single
-            bind:selected={selections.years}
+            bind:selected={() => selected, setYears}
         />
     </fieldset>
 
@@ -52,8 +60,8 @@
         </section>
     {:else}
         <!-- filtered grid -->
-        <h1 class="ft-title">{selections.years}</h1>
-        <section class="artists-grid min-h-[200vh]  lg:px-35 mb-lg">
+        <h1 class="ft-title">{selected.join(', ')}</h1>
+        <section class="artists-grid min-h-dvh  lg:px-35 mb-lg">
             <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>

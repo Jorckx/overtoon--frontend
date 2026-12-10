@@ -6,12 +6,23 @@
    	import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
 	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
+    import { afterNavigate } from '$app/navigation';
 	import  Image  from '#lib/components/Image.svelte';
 	// import { formatDate } from '#lib/utils/formatDate.ts';
 	// import Swiper from '../Swiper.svelte';
 
     // 2. state
     let activeTab = $state<string>('text');
+
+    // 3. nav back
+    // default for direct visits / reloads / arriving from elsewhere
+    let backHref = $state(resolve(localizeHref('/artists')));
+
+    afterNavigate(({ from }) => {
+        if (from?.route.id === '/artists') {
+            backHref = from.url.pathname + from.url.search;
+        }
+    });
 </script>
 
 <!-- SNIPPETS -->
@@ -122,7 +133,7 @@
 <div class="grid grid-rows-[auto_minmax(0,1fr)_auto] flex-col h-full gap-y-0">
     <!-- headline -->
     <header class="border-b-4 lg:border-b-6 pb-sm">
-        <a href={resolve(localizeHref('/artists'))} class="tab-back">←&nbsp;artists</a>
+        <a href={backHref} class="tab-back">←&nbsp;artists</a>
         <h1 class="tab-title">{page.data.pageData?.title}</h1>
     </header>
 

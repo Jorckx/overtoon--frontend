@@ -1,25 +1,23 @@
 import { getImages, getSeoQuery, type seoQueryType, type imageType  } from '#lib/queries/index.js';
 
 export type pageQueryType = {
-  isErrorPage: true,
-  result?: {
-    id: string;
-    title: string;
-    intro?: string,
-    images?: imageType;
-    blocks?: string;
-    seo: seoQueryType
-  }
+  id: string;
+  title: string;
+  intro?: string,
+  images?: imageType;
+  blocks?: string;
+  activities: activityType[],
+  seo: seoQueryType
 };
-// const linksQuery = {
-//   query: 'page.links.toStructure',
-//   select: {
-//     link: true,
-//     label: true,
-//   }
-// }
-const artistQuery = {
-		query: 'page.children',
+const linksQuery = {
+  query: 'page.links.toStructure',
+  select: {
+    link: true,
+    label: true,
+  }
+}
+const artistsQuery = {
+		query: 'page.artists.toPages',
 		select: {
 			isListed: true,
 			id: true,
@@ -42,20 +40,8 @@ const activityQuery = {
 		start: true,
 		end: true,
     cover: getImages('page.cover.toFile'),
-    artists: {
-      query: 'page.artists.toPages',
-      select: {
-        title: true,
-        id: true,
-      }
-    },
-    links: {
-      query: 'page.links.toStructure',
-      select: {
-        id: 'structureItem.link.toPage ? structureItem.link.toPage.id : structureItem.link',
-        label: true,
-      },
-    },
+    artists: artistsQuery,
+    links: linksQuery,
   },
 }
 

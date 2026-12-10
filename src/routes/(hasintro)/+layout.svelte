@@ -4,10 +4,12 @@
 </script>
 <article class="pt-3">
     <!-- intro -->
-    <header class="pg-introwrapper">
+    <header class="pg-introwrapper" class:hasintro={page.data.pageData.intro}>
         <h1 class="pg-title">{page.data.pageData.title}</h1>
-        <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from Kirby -->
-        <h2 class="pg-intro">{@html page.data.pageData.intro}</h2>
+        {#if page.data.pageData.intro}
+            <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from Kirby -->
+            <h2 class="pg-intro">{@html page.data.pageData.intro}</h2>
+        {/if}
     </header>
     <!-- page -->
     <div class="mx-main">
@@ -17,7 +19,10 @@
 <style lang="postcss">
    	@reference '#lib/styles/app.css';
     .pg-introwrapper {
-        @apply  pt-sm text-black bg-linear-to-b to-(--thm) from-transparent px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse items-start;
+        @apply pt-sm mb-lg text-black px-main lg:gap-main gap-main flex flex-col lg:flex-row-reverse items-start;
+    }
+    .pg-introwrapper.hasintro {
+        @apply mb-0 bg-linear-to-b to-(--thm) from-transparent;
     }
     .pg-title {
         @apply lg:fixed top-(--hh-plus) lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;

@@ -4,11 +4,13 @@
     import { page } from '$app/state';
     import { resolve } from '$app/paths';
     import { fade } from 'svelte/transition';
-   	// import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
+   	import { formatDate, DATE_FORMATS } from '#lib/utils/formatDate.js';
    	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 
     // 3. components
 	import Subscribe from '#lib/components/Subscribe.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+
 
     // 3. state
     const nwsl: number = $derived(page.data.pageData?.news.length)
@@ -22,7 +24,7 @@
         nth = (nth - 1 + nwsl) % nwsl;
     }
 
-    // 4. residents (current/past split is done in +layout.server.ts)
+    // 4. residents (current/past split is done in /(sidebar)/+page.server.ts)
     const visibleResidents = $derived(page.data.residents ?? []);
     const showingPast = $derived(page.data.residentsMode === 'past');
 </script>
@@ -30,22 +32,29 @@
 <!-- SNIPPETS -->
 {#snippet residents()}
     <header class="sidebar-header justify-end">
-        <h3>{showingPast ? 'past' : ''} artists in residence</h3>
+        <h3>{showingPast ? m.recent() : ''} {m.tab_artists()}</h3>
     </header>
     <div class="sidebar-content">
         <ul>
-            {#each visibleResidents as resident (resident.id)}
-                {#if !resident.period.yearonly}
-                <li class="not-last:border-b border-black/5 flex gap-4 justify-between py-0.5">
+            {#each visibleResidents as resident, i (resident.id)}
+                <li class="not-last:border-b border-black/5 flex gap-4 justify-between py-0.5"
+                    style:opacity={showingPast ? 1 - i * 0.15 : null}
+                >
                     <a href={resolve(resident.id)} class="font-marfa font-bold">
                         {resident.title}
                     </a>
                     <span class="font-marfa font-bold text-black/35">
-                        {formatPeriod(resident.period)}
+                        {#if !resident.period.yearonly}
+                            {formatPeriod(resident.period)}
+                        {:else}
+                            {formatDate(resident.period.start, DATE_FORMATS.year)}
+                        {/if}
                     </span>
                 </li>
-                {/if}
             {/each}
+            {#if showingPast}
+            <li>…</li>
+            {/if}
         </ul>
     </div>
 {/snippet}
@@ -115,7 +124,7 @@
     {/if}
     <figure class="sidebar-section">
         <header class="sidebar-header justify-end mb-main">
-            <h3>subscribe to our newsletter</h3>
+            <h3>{m.subscribe_footer_text()}</h3>
         </header>
         <Subscribe />
     </figure>

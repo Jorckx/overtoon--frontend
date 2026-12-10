@@ -4,5 +4,13 @@
 
 	"nav_aria": "Main",
 	"footer_nav_aria": "Footer",
-	"lang_aria": "Languages"
+	"lang_aria": "Languages",
+
+ "selecten": "selectie",
+  "filter_by_year": "filter op jaartal",
+
+  "subscribe": "inschrijven",
+  "subscribe_footer_text": "schrijf je in op onze nieuwsbrief",
+  "tab_artists": "residenten",
+  "recent": "recente"
 }
