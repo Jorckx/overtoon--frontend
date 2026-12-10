@@ -13,6 +13,7 @@
 	import CardArtist from '#lib/components/Card/Artist.svelte';
 	import Swiper from '#lib/components/Swiper.svelte';
     import FilterSelect from '#lib/components/FilterSelect.svelte'
+	import { resolve } from '$app/paths';
 	// import Footer from '#lib/components/Footer.svelte';
 
 	// 4. filter: the URL (?year=2024) is the source of truth
@@ -28,6 +29,7 @@
         years.forEach((year) => url.searchParams.append('year', year));
         goto(url, { reset: false }); // keep scroll position and focus
     }
+    let tth = $state(0)
 </script>
 
 <!-- SNIPPETS -->
@@ -40,7 +42,7 @@
 
 <!-- MARKUP -->
 
-<article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}">
+<article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="{tth}px">
     <!-- filter -->
     <fieldset class="m-0 flex justify-center mx-main fixed border-t-2 bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-200">
         <FilterSelect
@@ -59,9 +61,10 @@
             <Swiper variant="cards" data={data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
         </section>
     {:else}
-        <!-- filtered grid -->
-        <h1 class="ft-title">{selected.join(', ')}</h1>
-        <section class="artists-grid min-h-dvh  lg:px-35 mb-lg">
+        <!-- filter title -->
+        <h1 class="ft-title" bind:clientHeight={tth}>residents {selected.join(', ')}</h1>
+        <!-- filter years -->
+        <section class="artists-grid ">
             <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
@@ -76,9 +79,13 @@
    	@reference '#lib/styles/app.css';
     .ft-title {
         @apply
-        font-tz-mono text-md sticky top-0 z-800 mt-md border-b-0
-        mx-auto py-main w-(--sidebar-w-inner)
+        lg:fixed  lg:top-(--hh) right-main lg:w-(--sidebar-w-inner) w-full border-b-6
+        font-tz-mono text-intro  z-800 max-lg:mt-md
+        mx-auto py-main
         /*bg-linear-to-b from-transparent to-(--thm)*/
         text-center;
+    }
+    .artists-grid {
+        @apply min-h-dvh lg:px-35 mb-lg lg:mt-[calc(var(--tth))] mt-md;
     }
 </style>
