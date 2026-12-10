@@ -3,7 +3,7 @@
     import type { imageType } from '#lib/queries/index.js';
 	import Figure from '#lib/components/Figure.svelte';
 	import Swiper from '#lib/components/Swiper.svelte';
-	import reveal from '#lib/utils/reveal.js';
+	// import reveal from '#lib/utils/reveal.js';
 </script>
 <!-- SNIPPETS -->
 {#snippet image(image: imageType)}
@@ -16,21 +16,20 @@
         {#each blocks as block, i (i)}
             <div class="block block-type-{block.type}" >
                 {#if block.type === 'heading'}
-                    {#if block.content.level === 'h2'}
-                        <h2 class="flex flex-wrap justify-start">
-                            {@html block.content.text}
-                        </h2>
-                    {:else}
-                        <h3>{@html block.content.text}</h3>
-                    {/if}
+                    <svelte:element this={block.content.level || 'h3'} class="flex flex-wrap justify-start">
+                        <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from Kirby -->
+                        {@html block.content.text}
+                    </svelte:element>
                 {/if}
                 {#if block.type === 'text'}
                     <!-- Text is not inlined and must be wrapped in p elm!! -->
+                    <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from Kirby -->
                     {@html block.content.text}
                 {/if}
                 {#if block.type === 'quote'}
                 <blockquote class="lg:max-w-150 my-main p-main mr-auto flex flex-col">
                     <p class="text-md font-black">{block.content.text}</p>
+                    <!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted content from Kirby -->
                     <footer>{@html block.content.citation}</footer>
                 </blockquote>
                 {/if}
@@ -86,11 +85,9 @@
     .block-type-heading > *{
         @apply text-lg font-black not-last:mb-[1em];
     }
-    .block-type-heading > h2{
-        @apply lg:text-lg text-lg text-center max-w-3/5 leading-none pb-main lg:pt-md pt-main;
-    }
-    .block-type-heading > h3{
-        @apply text-intro;
+    .block-type-heading > h3,
+    .block-type-heading > h4{
+        @apply lg:text-intro text-md max-w-3/5 leading-none pb-main not-first:lg:pt-md;
     }
     .block-type-video, .block-type-gallery, .block-type-image {
         @apply my-md;
