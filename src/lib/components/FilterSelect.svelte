@@ -13,7 +13,7 @@
   let { options, selected = $bindable([]), label, allLabel, hideAll, single = false }: Props = $props();
 
   const selectClass = 'text-main lowercase font-normal leading-normal px-sm cursor-pointer bg-transparent border-none focus-visible:outline-none focus-visible:underline';
-  const optionClass = [selectClass, 'w-auto py-1 text-black/35 aria-pressed:text-black text-intro font-marfa! font-bold!'];
+  const optionClass = [selectClass, 'w-auto py-1 text-black/35 hover:text-black aria-pressed:text-black text-intro font-marfa! font-bold!'];
   const isEmpty = $derived(selected.length === 0);
 
   let open = $state(false);
@@ -66,7 +66,7 @@
       <div transition:slide={{ duration: 500 }}>
         <ul
           aria-label={label}
-          class="max-h-[50dvh] pb-main pt-main overflow-y-auto overscroll-contain flex flex-row justify-center flex-wrap gap-x-1 gap-y-2 leading-none border-t-2"
+          class="bg-(--thm) max-h-[50dvh] pb-main pt-main overflow-y-auto overscroll-contain flex flex-row justify-center flex-wrap gap-x-1 gap-y-2 leading-none border-t-2"
         >
           {#if !hideAll}
             <li>
@@ -97,6 +97,6 @@
     @apply font-tz;
   }
   .open{
-      @apply shadow-2xl;
+      @apply shadow-2xl shadow-white/25;
   }
 </style>
