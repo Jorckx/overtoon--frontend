@@ -44,10 +44,10 @@
 
 <article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="{tth}px">
     <!-- filter -->
-    <fieldset class="m-0 flex justify-center mx-main fixed border-t-2 bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-200">
+    <fieldset class="m-0 flex justify-center mx-main fixed  border-t-2 bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000">
         <FilterSelect
             label="filter by year"
-            allLabel="selection"
+            allLabel="selected"
             options={years}
             single
             bind:selected={() => selected, setYears}
@@ -55,6 +55,7 @@
     </fieldset>
 
     {#if !hasFilter}
+        <!-- <h1 class="ft-title" bind:clientHeight={tth}>residents selection</h1> -->
         <!-- current -->
         <section class="w-full h-full min-h-0">
             <!-- filtered residents are defined in the root layout load -->
@@ -73,6 +74,9 @@
             {/each}
             </ul>
         </section>
+        <!-- <section class="w-full h-full min-h-0">
+            <Swiper variant="cards" data={filtered}  height="100%" slide={card} params={cardParams} />
+        </section> -->
     {/if}
 </article>
 <style lang="postcss">

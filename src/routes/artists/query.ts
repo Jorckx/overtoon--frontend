@@ -46,7 +46,7 @@ export const pageQuery  = {
     images: getImages('page.files'),
     blocks: 'page.blocks.toBlocks',
     selection: {
-  		query: 'page.highlight.toPages',
+  		query: 'page.highlight.toPages.shuffle',
       select: artistQuery,
     },
     artists: {

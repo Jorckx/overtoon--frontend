@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { slide } from 'svelte/transition';
+
   type Props = {
     options: string[];
     selected?: string[];
@@ -10,56 +12,91 @@
 
   let { options, selected = $bindable([]), label, allLabel, hideAll, single = false }: Props = $props();
 
-  const selectClass = 'lowercase font-bold leading-normal px-lg cursor-pointer bg-transparent border-none focus-visible:outline-none';
+  const selectClass = 'text-main lowercase font-normal leading-normal px-sm cursor-pointer bg-transparent border-none focus-visible:outline-none focus-visible:underline';
+  const optionClass = [selectClass, 'w-auto py-1 text-black/35 aria-pressed:text-black text-intro font-marfa! font-bold!'];
   const isEmpty = $derived(selected.length === 0);
+
+  let open = $state(false);
+  let root = $state<HTMLElement>();
+  let trigger = $state<HTMLButtonElement>();
+
+  const close = () => {
+    open = false;
+    trigger?.focus();
+  };
+
+  const pick = (option: string) => {
+    if (single) {
+      selected = [option];
+      close();
+    } else {
+      selected = selected.includes(option) ? selected.filter((o) => o !== option) : [...selected, option];
+    }
+  };
 
   const handleReset = () => {
     selected = [];
+    close();
   };
 </script>
 
+<svelte:window
+  onclick={(e) => {
+    if (open && !root?.contains(e.target as Node)) open = false;
+  }}
+  onkeydown={(e) => {
+    if (open && e.key === 'Escape') close();
+  }}
+/>
+
 {#if options.length > 1}
-  {#if !hideAll}
-    <!-- reset -->
-    <button type="button" class={[selectClass, 'border-r-2']} style:border-right="solid 2px" aria-pressed={isEmpty} onclick={handleReset}>
-      {allLabel}
-    </button>
-    <!-- select -->
-    <label class="flex justify-center py-sm">
-      <span class="sr-only">{label}</span>
-      {#if single}
-        <select
-          class={[selectClass, isEmpty && 'text-black/35']}
-          value={selected[0] ?? ''}
-          onchange={(e) => {
-            const v = e.currentTarget.value;
-            selected = v ? [v] : [];
-          }}
+  <div bind:this={root} class={["w-full flex flex-col", open ? 'open' : '']}>
+      <!-- toggle -->
+      <button
+        bind:this={trigger}
+        type="button"
+        class={[selectClass, 'w-full justify-center flex py-sm']}
+        aria-expanded={open}
+        onclick={() => (open = !open)}
+      >
+        {open ? '↓' : '↑'}&nbsp;filter{isEmpty ? ' residents by year' : `: ${selected.join(', ')}`}
+      </button>
+    <!-- list: expands the banner upwards -->
+    {#if open}
+      <div transition:slide={{ duration: 500 }}>
+        <ul
+          aria-label={label}
+          class="max-h-[50dvh] pb-main pt-main overflow-y-auto overscroll-contain flex flex-row justify-center flex-wrap gap-x-1 gap-y-2 leading-none border-t-2"
         >
-          <option value="" disabled>{label}</option>
+          {#if !hideAll}
+            <li>
+              <button type="button" class={optionClass} aria-pressed={isEmpty} onclick={handleReset}>
+                {allLabel}
+              </button>
+            </li>
+          {/if}
           {#each options as option (option)}
-            <option value={option}>{option}</option>
+            <li>
+              <button type="button" class={optionClass} aria-pressed={selected.includes(option)} onclick={() => pick(option)}>
+                {option}
+              </button>
+            </li>
           {/each}
-        </select>
-      {:else}
-        <select class={[selectClass, isEmpty && 'text-black/35']} multiple size={Math.min(options.length, 6)} bind:value={selected}>
-          {#each options as option (option)}
-            <option value={option}>{option}</option>
-          {/each}
-        </select>
-      {/if}
-    </label>
-  {/if}
+        </ul>
+      </div>
+    {/if}
+
+
+  </div>
 {/if}
 
-<style>
+<style lang="postcss">
   @reference '#lib/styles/app.css';
 
   * {
     @apply font-tz;
   }
-
-  option {
-    color: inherit;
+  .open{
+      @apply shadow-2xl;
   }
 </style>
