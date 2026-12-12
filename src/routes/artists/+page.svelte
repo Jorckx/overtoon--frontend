@@ -13,6 +13,7 @@
 	import CardArtist from '#lib/components/Card/Artist.svelte';
 	import Swiper from '#lib/components/Swiper.svelte';
     import FilterSelect from '#lib/components/FilterSelect.svelte'
+    import Search from '#lib/components/Search.svelte'
 	import { resolve } from '$app/paths';
 	// import Footer from '#lib/components/Footer.svelte';
 
@@ -49,6 +50,9 @@
 {#snippet card(artist: artistType)}
     <CardArtist item={artist}  />
 {/snippet}
+{#snippet searchField()}
+    <Search bind:value={() => query, setQuery} label="search residents" />
+{/snippet}
 {#snippet cardArchive(artist: artistType)}
     <CardArtist item={artist} archive  />
 {/snippet}
@@ -66,9 +70,8 @@
                 options={years}
                 single
                 bind:selected={() => selected, setYears}
-                bind:search={() => query, setQuery}
                 bind:open={filterOpen}
-                searchLabel="search artists"
+                aside={searchField}
             />
             </fieldset>
         </div>
