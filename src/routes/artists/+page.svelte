@@ -108,12 +108,7 @@
 <style lang="postcss">
    	@reference '#lib/styles/app.css';
     .ft-title {
-        @apply
-        lg:fixed  lg:top-(--hh) right-main lg:w-(--sidebar-w-inner) w-full border-b-6
-        font-tz-mono lg:text-intro text-md  z-800 max-lg:mt-md
-        mx-auto py-main
-        /*bg-linear-to-b from-transparent to-(--thm)*/
-        text-center;
+        @apply lg:fixed top-(--hh-plus) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
     }
     .artists-grid {
         @apply min-h-dvh lg:px-35 mb-lg lg:mt-[calc(var(--tth))] mt-md;

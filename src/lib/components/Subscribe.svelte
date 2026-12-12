@@ -50,7 +50,7 @@
 			type="email"
 			name="EMAIL"
 			class="subscribe-input"
-			placeholder="e-mail adres"
+			placeholder={m.subscribe_mail()}
 			required
 			bind:value={email}
 			disabled={status === 'loading'}
@@ -64,9 +64,8 @@
 	{/if}
 </div>
 
-<style>
+<style lang="postcss">
    	@reference '#lib/styles/app.css';
-
     .subscribe {
         @apply  mr-auto relative text-black w-full font-bold max-w-160;
 	}
