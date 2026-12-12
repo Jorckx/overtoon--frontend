@@ -81,7 +81,7 @@
       <button
         bind:this={trigger}
         type="button"
-        class={[selectClass, 'w-full font-tz justify-center flex py-sm text-md lg:text-intro']}
+        class={[selectClass, 'w-full font-tz justify-center flex py-sm text-intro']}
         aria-expanded={open}
         onclick={() => (open = !open)}
       >
