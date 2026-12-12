@@ -18,8 +18,14 @@
 
 	// 4. filter: the URL (?year=2024) is the source of truth
     const selected = $derived(page.url.searchParams.getAll('year'));
-    const filtered = $derived(filterByFields(data.filteredArtists, { years: selected }));
-    const hasFilter = $derived(selected.length > 0);
+    const query = $derived(page.url.searchParams.get('q') ?? '');
+    // case- and accent-insensitive name match
+    const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const filtered = $derived(
+        filterByFields(data.filteredArtists, { years: selected })
+            .filter((artist) => norm(artist.title).includes(norm(query.trim())))
+    );
+    const hasFilter = $derived(selected.length > 0 || query.trim() !== '');
     const years = $derived(getFieldValues(data.filteredArtists ?? [], 'years').reverse()); // newest first
 
     // keeps other params (e.g. the Kirby preview token)
@@ -29,7 +35,14 @@
         years.forEach((year) => url.searchParams.append('year', year));
         goto(url, { reset: false }); // keep scroll position and focus
     }
+    function setQuery(q: string) {
+        const url = new URL(page.url);
+        if (q.trim()) url.searchParams.set('q', q.trim());
+        else url.searchParams.delete('q');
+        goto(url, { replace: true, reset: false }); // typing shouldn't fill the history
+    }
     let tth = $state(0)
+    let filterOpen = $state(false); // dims the content while the filter is open
 </script>
 
 <!-- SNIPPETS -->
@@ -44,28 +57,31 @@
 
 <article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="{tth}px">
     <!-- filter -->
-    <fieldset class="m-0 flex justify-center mx-main fixed  border-t-2 bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000">
+    <fieldset class="m-0 flex justify-center px-0 fixed  border-t-2 bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000">
         <FilterSelect
             label="filter by year"
             allLabel="selected"
             options={years}
             single
             bind:selected={() => selected, setYears}
+            bind:search={() => query, setQuery}
+            bind:open={filterOpen}
+            searchLabel="search artists"
         />
     </fieldset>
 
     {#if !hasFilter}
         <h1 class="ft-title" bind:clientHeight={tth}>selected</h1>
         <!-- current -->
-        <section class="w-full h-full min-h-0">
+        <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-35']}>
             <!-- filtered residents are defined in the root layout load -->
             <Swiper variant="cards" data={data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
         </section>
     {:else}
         <!-- filter title -->
-        <h1 class="ft-title" bind:clientHeight={tth}>residents {selected.join(', ')}</h1>
+        <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
         <!-- filter years -->
-        <section class="artists-grid ">
+        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-35']}>
             <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
@@ -73,6 +89,9 @@
                 </li>
             {/each}
             </ul>
+            {#if !filtered.length}
+                <p class="text-center font-marfa font-bold text-intro text-black/35 py-main">no residents found</p>
+            {/if}
         </section>
         <!-- <section class="w-full h-full min-h-0">
             <Swiper variant="cards" data={filtered}  height="100%" slide={card} params={cardParams} />
@@ -84,7 +103,7 @@
     .ft-title {
         @apply
         lg:fixed  lg:top-(--hh) right-main lg:w-(--sidebar-w-inner) w-full border-b-6
-        font-tz-mono text-intro  z-800 max-lg:mt-md
+        font-tz-mono lg:text-intro text-md  z-800 max-lg:mt-md
         mx-auto py-main
         /*bg-linear-to-b from-transparent to-(--thm)*/
         text-center;
