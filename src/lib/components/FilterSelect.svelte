@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { slide } from 'svelte/transition';
+  import { slide, fade } from 'svelte/transition';
 
   type Props = {
     options: string[];
@@ -63,20 +63,20 @@
       </button>
     <!-- list: expands the banner upwards -->
     {#if open}
-      <div transition:slide={{ duration: 500 }}>
+      <div transition:slide={{ duration: 400 }}>
         <ul
           aria-label={label}
           class="bg-(--thm) max-h-[50dvh] pb-main pt-main overflow-y-auto overscroll-contain flex flex-row justify-center flex-wrap gap-x-1 gap-y-2 leading-none border-t-2"
         >
           {#if !hideAll}
-            <li>
+            <li in:fade|global={{ duration: 200 }}>
               <button type="button" class={optionClass} aria-pressed={isEmpty} onclick={handleReset}>
                 {allLabel}
               </button>
             </li>
           {/if}
-          {#each options as option (option)}
-            <li>
+          {#each options as option, i (option)}
+            <li in:fade|global={{ duration: 200, delay: 50 * i }}>
               <button type="button" class={optionClass} aria-pressed={selected.includes(option)} onclick={() => pick(option)}>
                 {option}
               </button>

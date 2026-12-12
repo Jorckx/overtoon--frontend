@@ -55,7 +55,7 @@
     </fieldset>
 
     {#if !hasFilter}
-        <!-- <h1 class="ft-title" bind:clientHeight={tth}>residents selection</h1> -->
+        <h1 class="ft-title" bind:clientHeight={tth}>selected</h1>
         <!-- current -->
         <section class="w-full h-full min-h-0">
             <!-- filtered residents are defined in the root layout load -->
