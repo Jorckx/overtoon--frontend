@@ -57,23 +57,27 @@
 
 <article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="{tth}px">
     <!-- filter -->
-    <fieldset class="m-0 flex justify-center px-0 fixed  border-t-2 bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000">
-        <FilterSelect
-            label="filter by year"
-            allLabel="selected"
-            options={years}
-            single
-            bind:selected={() => selected, setYears}
-            bind:search={() => query, setQuery}
-            bind:open={filterOpen}
-            searchLabel="search artists"
-        />
-    </fieldset>
+    <div class="fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000">
+        <div class="px-main">
+            <fieldset class={["flex justify-center", filterOpen ? 'lg:border-t-6 border-t-4' : 'border-t-2']}>
+            <FilterSelect
+                label="filter by year"
+                allLabel="selected"
+                options={years}
+                single
+                bind:selected={() => selected, setYears}
+                bind:search={() => query, setQuery}
+                bind:open={filterOpen}
+                searchLabel="search artists"
+            />
+            </fieldset>
+        </div>
+    </div>
 
     {#if !hasFilter}
         <h1 class="ft-title" bind:clientHeight={tth}>selected</h1>
         <!-- current -->
-        <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-35']}>
+        <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-50']}>
             <!-- filtered residents are defined in the root layout load -->
             <Swiper variant="cards" data={data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
         </section>
@@ -81,7 +85,7 @@
         <!-- filter title -->
         <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
         <!-- filter years -->
-        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-35']}>
+        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-50']}>
             <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>

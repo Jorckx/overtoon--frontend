@@ -93,7 +93,7 @@
       <div transition:slide={{ duration: 400 }}>
         <ul
           aria-label={label}
-          class="bg-(--thm) max-h-[50dvh] py-md overflow-y-auto overscroll-contain flex flex-row justify-center flex-wrap gap-x-1 gap-y-0 leading-none border-t-2"
+          class=" max-h-[50dvh] py-md overflow-y-auto overscroll-contain flex flex-row justify-center flex-wrap gap-x-1 gap-y-0 leading-none border-t-2"
         >
           {#if !hideAll}
             <li in:fade|global={{ duration: 200 }}>
@@ -112,7 +112,7 @@
         </ul>
         <!-- SEARCH -->
         {#if search !== undefined}
-          <div class="border-t-2 px-sm justify-center py-sm bg-(--thm)">
+          <div class="border-t-2 px-sm justify-center py-sm">
             <input
               type="search"
               bind:value={draft}
