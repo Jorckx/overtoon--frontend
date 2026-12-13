@@ -58,7 +58,7 @@
 <style>
    	@reference '#lib/styles/app.css';
     .artist-name {
-        @apply text-left pt-sm px-sm flex flex-col gap-3 lg:border-t-6 border-t-4;
+        @apply text-left pt-sm lg:px-sm flex flex-col gap-3 lg:border-t-6 border-t-4;
     }
     .artist-name > h3{
         @apply text-md font-tz min-w-full text-balance leading-none mb-0;
@@ -66,9 +66,12 @@
     .artist-name.archive > h3{
         @apply text-intro;
     }
+    .artist-name.archive > li{
+        @apply text-xs;
+    }
     .artist-latest > li {
         @apply
-            px-sm font-marfa text-sm text-balance leading-snug text-black
+            lg:px-sm font-marfa text-sm text-balance leading-snug text-black
             not-first:border-t  border-black/5
             flex gap-2 items-start justify-start;
     }

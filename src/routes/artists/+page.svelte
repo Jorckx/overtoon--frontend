@@ -90,7 +90,7 @@
         <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
         <!-- filter years -->
         <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-50']}>
-            <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 grid-cols-2 items-center">
+            <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
                     {@render cardArchive(artist)}
@@ -112,6 +112,6 @@
         @apply lg:fixed top-(--hh-plus) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
     }
     .artists-grid {
-        @apply min-h-dvh lg:px-35 mb-lg lg:mt-[calc(var(--tth))] mt-md;
+        @apply min-h-dvh lg:mx-30 mb-lg lg:mt-[calc(var(--tth))] mt-md;
     }
 </style>
