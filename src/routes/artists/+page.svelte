@@ -14,7 +14,7 @@
 	import Swiper from '#lib/components/Swiper.svelte';
     import FilterSelect from '#lib/components/FilterSelect.svelte'
     import Search from '#lib/components/Search.svelte'
-	import { resolve } from '$app/paths';
+	// import { resolve } from '$app/paths';
 	// import Footer from '#lib/components/Footer.svelte';
 
 	// 4. filter: the URL (?year=2024) is the source of truth
@@ -63,7 +63,8 @@
     <!-- filter -->
     <div class="fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000">
         <div class="px-main">
-            <fieldset class={["flex justify-center", filterOpen ? 'lg:border-t-6 border-t-4' : 'border-t-2']}>
+            <!-- <fieldset class={["flex justify-center", filterOpen ? 'lg:border-t-0 border-t-0' : 'border-t-none']}> -->
+            <fieldset class="flex justify-center">
             <FilterSelect
                 label="filter by year"
                 allLabel="selected"
@@ -80,7 +81,7 @@
     {#if !hasFilter}
         <h1 class="ft-title" bind:clientHeight={tth}>selected</h1>
         <!-- current -->
-        <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-50']}>
+        <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-80']}>
             <!-- filtered residents are defined in the root layout load -->
             <Swiper variant="cards" data={data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
         </section>

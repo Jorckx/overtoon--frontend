@@ -17,7 +17,7 @@
 
   let { options, selected = $bindable([]), label, allLabel, hideAll, single = false, aside, open = $bindable(false) }: Props = $props();
 
-  const selectClass = 'text-main lowercase font-normal leading-normal px-sm cursor-pointer bg-transparent border-none focus-visible:outline-none focus-visible:underline';
+  const selectClass = 'text-main lowercase font-normal leading-normal px-sm cursor-pointer bg-transparent  focus-visible:outline-none focus-visible:underline';
   const optionClass = [selectClass, 'w-auto text-black/35 hover:text-black aria-pressed:text-black text-intro font-marfa! font-bold!'];
   const isEmpty = $derived(selected.length === 0);
 
@@ -56,18 +56,18 @@
 {#if options.length > 1}
   <div bind:this={root} class={["w-full flex flex-col", open ? 'open' : '']}>
       <!-- toggle + aside (e.g. search) side by side -->
-      <div class="flex">
+      <div class="flex gap-main lg:grid lg:grid-cols-[minmax(0,1fr)_var(--sidebar-w-inner)]">
         <button
           bind:this={trigger}
           type="button"
-          class={[selectClass, 'flex-1 font-tz justify-center flex py-sm text-intro']}
+          class={[selectClass, 'border-t-2 flex-1 font-tz justify-center flex py-sm text-intro', open ? 'lg:border-t-6 border-t-4' : '']}
           aria-expanded={open}
           onclick={() => (open = !open)}
         >
           {open ? '↓' : '↑'}&nbsp;filter by year
         </button>
         {#if aside}
-          <div class="flex-1 border-l-2">{@render aside()}</div>
+        <div class={['flex-1 border-l-0 border-t-2', open ? 'lg:border-t-6 border-t-4' : '']}>{@render aside()}</div>
         {/if}
       </div>
     <!-- list: expands the banner upwards -->
