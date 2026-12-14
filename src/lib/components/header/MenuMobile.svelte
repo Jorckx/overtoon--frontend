@@ -55,7 +55,7 @@
 <!-- MARKUP -->
 <div class="menu-mobile" style:--thm="var(--color-cyan-400)">
     <!-- inner -->
-    <div class="menu-mobile-inner p-main w-full h-full flex flex-col justify-end">
+    <div class="menu-mobile-inner pb-md w-full h-full flex flex-col justify-end">
         {@render menu()}
     </div>
 </div>

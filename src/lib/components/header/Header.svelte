@@ -26,7 +26,7 @@ let closeMenu = () => {
 {#snippet mobileToggle()}
     <button onclick={() => toggleMenu = !toggleMenu} aria-label="Menu" aria-expanded={toggleMenu} class="touch-manipulation relative inset-0 grid h-full items-start cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" class="size-full">
-            <g stroke="black" stroke-width="5" stroke-linecap="butt" fill="none">
+            <g stroke="black" stroke-width="6" stroke-linecap="butt" fill="none">
                 <line x1="0" y1="5" x2="80" y2="5"/>
                 <line x1="0" y1="22.5" x2="80" y2="22.5"/>
                 <line x1="0" y1="40" x2="80" y2="40"/>
@@ -86,7 +86,7 @@ let closeMenu = () => {
             {@render logoheader()}
             <!-- MENU mobile -->
             {#if w < 976}
-            <div class="menu-toggle col-start-2 h-auto lg:hidden flex items-center p-sm">
+            <div class="menu-toggle col-start-2 h-auto lg:hidden flex items-center py-sm">
                 {@render mobileToggle()}
             </div>
             <div class="menu-drop row-start-2 col-span-2">
@@ -112,16 +112,19 @@ let closeMenu = () => {
     .header-top {
         @apply
             w-full lg:h-full z-400
-            lg:block grid grid-cols-[minmax(0,1fr)_3rem] grid-rows-[auto_auto] gap-x-main lg:gap-0
-            bg-white/95 backdrop-blur-sm border-b-4
+            lg:block grid grid-cols-[minmax(0,1fr)_2rem] grid-rows-[auto_auto] gap-x-md lg:gap-0
+            bg-white/95 backdrop-blur-sm
             lg:border-none lg:backdrop-blur-none lg:bg-transparent;
     }
     /* logo header lives in the root layout for height calc */
+    .header-wrapper > :global(*){
+        @apply max-lg:border-b-4;
+    }
     .header-top :global(.logo-header){
         @apply
             col-span-1
-            z-100 min-w-0 h-full flex items-start p-sm duration-300
-            lg:p-main lg:ml-main lg:pl-0 lg:border-b-6 border-black;
+            z-100 min-w-0 h-full flex items-start py-main duration-300
+            lg:p-main lg:ml-main lg:py-main lg:border-b-6  border-black;
     }
     /* the collapse lives in its own grid, so the logo/toggle row never re-lays out.
        0fr -> 1fr is interpolable, 0fr -> auto is not */
@@ -137,7 +140,7 @@ let closeMenu = () => {
     .header-wrapper{
         @apply
             w-full grid lg:grid-cols-(--interface-cols) grid-rows-1
-            duration-200 transition-all;
+            duration-200 transition-all px-main lg:px-0 bg-white lg:bg-transparent;
     }
     .menu {
          @apply h-full transition-[border] duration-200 border-b-6;
