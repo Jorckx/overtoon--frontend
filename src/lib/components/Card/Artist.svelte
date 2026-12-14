@@ -5,7 +5,7 @@
    	import { formatPeriod } from '#lib/utils/formatPeriod.js';
 
     // height: 'h-full' fills its parent (Swiper slide); pass e.g. 'h-[50vh]' outside a swiper
-    let {item, archive = false} = $props()
+    let {item, archive = false, ratio = "8/9"} = $props()
 
     // One row per year. The first period is written out fully; later periods
     // in an already-shown year merge their residency types into that row.
@@ -31,16 +31,16 @@
     });
 </script>
 
-<figure class="relative lg:bg-linear-to-tl from-(--thm) to-transparent">
+<figure class="relative lg:bg-linear-to-l from-(--thm) to-transparent" class:archive>
     <a href={localizeHref(item.id)} class="flex flex-col overflow-clip" data-sveltekit-preload-data="tap">
         <!-- image -->
         <div class="card-image grow-0 min-h-0 overflow-clip" style="--fill-w:auto; --fill-h:100%">
-            <Image image={item.cover} ratio="8/9" fit="cover"  />
+            <Image image={item.cover} ratio={ratio} fit="cover"  />
         </div>
 
         <!-- info -->
         <div class="flex flex-col gap-2 lg:gap-sm h-full shrink pb-md w-full">
-            <header class="artist-name" class:archive>
+            <header class="artist-name">
                 <h3>{item.title}</h3>
             </header>
             <ul class="artist-latest">
@@ -63,12 +63,17 @@
     .artist-name > h3{
         @apply text-md font-tz min-w-full text-balance leading-none mb-0;
     }
-    .artist-name.archive > h3{
-        @apply text-intro;
+    figure.archive .artist-name > h3{
+        @apply text-base leading-tight;
     }
-    .artist-name.archive > li{
-        @apply text-xs;
+    figure.archive .artist-name,
+    figure.archive .artist-latest li {
+        @apply  px-0;
     }
+    /*figure.archive .artist-latest > li{
+        @apply text-base;
+    }*/
+    /*.artist-name.archive > li{*/
     .artist-latest > li {
         @apply
             lg:px-sm font-marfa text-sm text-balance leading-snug text-black

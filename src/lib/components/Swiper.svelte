@@ -13,6 +13,7 @@
 	  data: T[] | undefined,
       slide: Snippet<[T]>,
       info?: Snippet<[T]>,
+      infoString?: string,
       params?: null | SwiperOptions,
       nav?: boolean,
       ratio?: string,
@@ -28,6 +29,7 @@
       ratio,
       height,
       info,
+      infoString,
       variant = 'cards',
     }: Props = $props();
 
@@ -90,6 +92,17 @@
     style:height={height ? height : '80vh'}
 
 >
+    {#if (nav || variant === 'images') && count > 1}
+    	<div class="swiper-nav" class:swiper-nav-cards={variant === "cards"}>
+    		<div class="swiper-prev font-black font-tz">&larr;</div>
+    		<div class="swiper-next font-black font-tz">&rarr;</div>
+            {#if info}
+                <div class="swiper-info">{@render info(data[active])}</div>
+            {:else if infoString}
+                <div class="swiper-info">{infoString}</div>
+            {/if}
+    	</div>
+	{/if}
 	<swiper-container bind:this={swiperEl} class="swiper h-full w-full max-w-full" init="false"
 		onswiperslidechange={(e: CustomEvent) => (active = (e.detail[0].realIndex ?? 0) % count)}>
   		{#each slides as item, i (i)}
@@ -101,15 +114,6 @@
       		</swiper-slide>
   		{/each}
 	</swiper-container>
-    {#if (nav || variant === 'images') && count > 1}
-    	<div class="swiper-nav ">
-    		<div class="swiper-prev font-black font-tz">&larr;</div>
-    		<div class="swiper-next font-black font-tz">&rarr;</div>
-            {#if info}
-                <div class="swiper-info pl-main">{@render info(data[active])}</div>
-            {/if}
-    	</div>
-	{/if}
 </div>
 {/if}
 {/if}
@@ -169,12 +173,18 @@ swiper-slide.image-slide :global(video) {
 	display: block;
 }
 .swiper-next, .swiper-prev{
-    @apply  cursor-pointer text-black;
+    @apply  cursor-pointer selection:bg-transparent;
 }
 .swiper-nav{
     @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 flex justify-end gap-3 font-tz;
 }
+.swiper-nav.swiper-nav-cards {
+    @apply from-transparent flex items-center px-0 pt-0 to-transparent relative border-b-0 top-0 justify-start bottom-auto w-full text-intro;
+}
+.swiper-nav.swiper-nav-cards .swiper-info {
+    @apply text-intro font-tz-mono font-normal;
+}
 .swiper-info{
-    @apply text-sm font-marfa font-bold text-black;
+    @apply text-sm pl-main font-marfa font-bold text-black;
 }
 </style>

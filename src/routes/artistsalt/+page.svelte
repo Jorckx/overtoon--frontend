@@ -1,0 +1,155 @@
+<script lang="ts">
+    // 1. internal
+   	import type { PageProps } from './$types';
+    let { data }: PageProps = $props();
+
+	import reveal from "#lib/utils/reveal.js"
+    import { filterByFields, getFieldValues } from '#lib/utils/filter/fieldFilter.js';
+    import { page } from '$app/state';
+    import { goto } from '$app/navigation';
+	import { cardParams, cardParamsArchive } from '#lib/utils/SwiperParams.js'
+
+    // 1. components
+	import CardArtist from '#lib/components/Card/Artist.svelte';
+	import Swiper from '#lib/components/Swiper.svelte';
+    import FilterSelect from '#lib/components/FilterSelect.svelte'
+    import Search from '#lib/components/Search.svelte'
+	// import { resolve } from '$app/paths';
+	// import Footer from '#lib/components/Footer.svelte';
+
+	// 4. filter: the URL (?year=2024) is the source of truth
+    const selected = $derived(page.url.searchParams.getAll('year'));
+    const query = $derived(page.url.searchParams.get('q') ?? '');
+    // case- and accent-insensitive name match
+    const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const filtered = $derived(
+        filterByFields(data.filteredArtists, { years: selected })
+            .filter((artist) => norm(artist.title).includes(norm(query.trim())))
+    );
+    const hasFilter = $derived(selected.length > 0 || query.trim() !== '');
+    const years = $derived(getFieldValues(data.filteredArtists ?? [], 'years').reverse()); // newest first
+
+    // unfiltered view: one block per year, newest first
+    const byYear = $derived(
+        years
+            .map((year) => ({ year, artists: filtered.filter((artist) => artist.years.includes(year)) }))
+            .filter((group) => group.artists.length)
+    );
+
+    // keeps other params (e.g. the Kirby preview token)
+    function setYears(years: string[]) {
+        const url = new URL(page.url);
+        url.searchParams.delete('year');
+        years.forEach((year) => url.searchParams.append('year', year));
+        goto(url, { reset: false }); // keep scroll position and focus
+    }
+    function setQuery(q: string) {
+        const url = new URL(page.url);
+        if (q.trim()) url.searchParams.set('q', q.trim());
+        else url.searchParams.delete('q');
+        goto(url, { replace: true, reset: false }); // typing shouldn't fill the history
+    }
+    let tth = $state(0)
+    let filterOpen = $state(false); // dims the content while the filter is open
+</script>
+
+<!-- SNIPPETS -->
+{#snippet card(artist: artistType)}
+    <CardArtist item={artist} ratio="1" archive />
+{/snippet}
+{#snippet cardArchive(artist: artistType)}
+    <CardArtist item={artist} archive ratio="1" />
+{/snippet}
+{#snippet searchField()}
+    <Search bind:value={() => query, setQuery} label="search residents" />
+{/snippet}
+
+<!-- MARKUP -->
+
+<article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="{tth}px">
+    <!-- filter -->
+    <div class={["filter-wrapper", filterOpen ? 'open' : '']}>
+        <div class="px-main">
+            <!-- <fieldset class={["flex justify-center", filterOpen ? 'lg:border-t-0 border-t-0' : 'border-t-none']}> -->
+            <fieldset class="flex justify-center">
+            <FilterSelect
+                label="filter by year"
+                allLabel="show all"
+                options={years}
+                single
+                bind:selected={() => selected, setYears}
+                bind:open={filterOpen}
+                aside={searchField}
+            />
+            </fieldset>
+        </div>
+    </div>
+
+    <section class="lg:pt-(--tth)">
+
+    {#if !hasFilter}
+        <h1 class="ft-title" bind:clientHeight={tth}>Artists</h1>
+        <!-- current -->
+        <div class={['artists-selection relative w-full h-full px-main min-h-0 transition-opacity duration-400', filterOpen && 'opacity-85']} style:--card-w="25%">
+            <!-- filtered residents are defined in the root layout load -->
+            <Swiper infoString="selection of our residents" variant="cards" nav={true} data={data.pageData?.selection}  height="80%" slide={card} params={cardParamsArchive} />
+        </div>
+        <!-- each year -->
+        {#each byYear as group (group.year)}
+        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
+            <h2 class="year-title">{group.year}</h2>
+            <ul class="lg:gap-x-1.5 gap-x-1 w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
+            {#each group.artists as artist, i (artist.id)}
+                <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 50, duration: '600ms', opacityDuration: '600ms'}}>
+                    {@render cardArchive(artist)}
+                </li>
+            {/each}
+            </ul>
+        </section>
+        {:else}
+            <p class="text-center font-marfa font-bold text-intro text-black/35 py-main">no residents found</p>
+        {/each}
+    {:else}
+        <!-- filter title -->
+        <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
+        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
+            <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
+            {#each filtered as artist, i (i)}
+                <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
+                    {@render cardArchive(artist)}
+                </li>
+            {/each}
+            </ul>
+            {#if !filtered.length}
+                <p class="text-center font-marfa font-bold text-intro text-black/35 py-main">no residents found</p>
+            {/if}
+        </section>
+
+    {/if}
+    </section>
+</article>
+<style lang="postcss">
+   	@reference '#lib/styles/app.css';
+    .ft-title {
+        @apply lg:fixed lg:top-(--hh) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
+    }
+    .artists-grid {
+        @apply lg:w-(--page-w-inner) mb-lg mt-md p-main;
+    }
+    .selected-title {
+        @apply py-main lg:w-(--page-w-inner) border-b-0 font-tz-mono lg:text-intro max-lg:text-center text-md leading-none;
+    }
+    .year-title {
+        @apply py-main border-b-6 font-tz-mono lg:text-intro text-md leading-none max-lg:text-center;
+    }
+    .filter-wrapper{
+        @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;
+    }
+    .filter-wrapper.open{
+        @apply from-(--thm)/85 via-white/85 to-(--thm)/85 backdrop-blur-xs;
+    }
+    .artists-selection{
+        @apply lg:block hidden;
+        /*@apply after:content-[''] after:bg-linear-to-l after:from-white to-transparent after:absolute after:w-1/4 after:right-0 after:top-0 after:h-full after:z-100;*/
+    }
+</style>
