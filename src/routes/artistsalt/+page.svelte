@@ -55,7 +55,7 @@
 
 <!-- SNIPPETS -->
 {#snippet card(artist: artistType)}
-    <CardArtist item={artist} ratio="1" archive />
+    <CardArtist item={artist} ratio="1" />
 {/snippet}
 {#snippet cardArchive(artist: artistType)}
     <CardArtist item={artist} archive ratio="1" />
@@ -66,7 +66,7 @@
 
 <!-- MARKUP -->
 
-<article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="{tth}px">
+<article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="calc({tth}px + 6px)">
     <!-- filter -->
     <div class={["filter-wrapper", filterOpen ? 'open' : '']}>
         <div class="px-main">
@@ -85,7 +85,7 @@
         </div>
     </div>
 
-    <section class="lg:pt-(--tth)">
+    <section class="">
 
     {#if !hasFilter}
         <h1 class="ft-title" bind:clientHeight={tth}>Artists</h1>
@@ -134,13 +134,10 @@
         @apply lg:fixed lg:top-(--hh) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
     }
     .artists-grid {
-        @apply lg:w-(--page-w-inner) mb-lg mt-md p-main;
-    }
-    .selected-title {
-        @apply py-main lg:w-(--page-w-inner) border-b-0 font-tz-mono lg:text-intro max-lg:text-center text-md leading-none;
+        @apply lg:w-(--page-w-inner) mt-md p-main;
     }
     .year-title {
-        @apply py-main border-b-6 font-tz-mono lg:text-intro text-md leading-none max-lg:text-center;
+        @apply py-sm border-b-6 font-tz-mono lg:text-intro text-md leading-none text-center;
     }
     .filter-wrapper{
         @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;

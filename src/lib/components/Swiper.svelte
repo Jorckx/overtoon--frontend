@@ -16,6 +16,7 @@
       infoString?: string,
       params?: null | SwiperOptions,
       nav?: boolean,
+      hascount?: boolean,
       ratio?: string,
       height?: string,
       variant?: 'cards' | 'images',
@@ -26,6 +27,7 @@
       params = defaultParams,
       slide,
       nav = false,
+      hascount,
       ratio,
       height,
       info,
@@ -94,8 +96,11 @@
 >
     {#if (nav || variant === 'images') && count > 1}
     	<div class="swiper-nav" class:swiper-nav-cards={variant === "cards"}>
-    		<div class="swiper-prev font-black font-tz">&larr;</div>
-    		<div class="swiper-next font-black font-tz">&rarr;</div>
+    		<div class="swiper-prev font-normal font-tz">&larr;</div>
+            {#if hascount}
+            <div class="swiper-count text-base leading-none font-bold font-tz-mono">{active}/{count}</div>
+            {/if}
+    		<div class="swiper-next font-normal font-tz">&rarr;</div>
             {#if info}
                 <div class="swiper-info">{@render info(data[active])}</div>
             {:else if infoString}
@@ -176,15 +181,15 @@ swiper-slide.image-slide :global(video) {
     @apply  cursor-pointer selection:bg-transparent;
 }
 .swiper-nav{
-    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 flex justify-end gap-3 font-tz;
+    @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 flex items-center justify-end gap-3 font-tz;
 }
 .swiper-nav.swiper-nav-cards {
-    @apply from-transparent flex items-center px-0 pt-0 to-transparent relative border-b-0 top-0 justify-start bottom-auto w-full text-intro;
+    @apply from-transparent flex items-center leading-none px-0  mb-1.5 min-h-(--tth) w-(--page-w-inner) to-transparent relative border-b-6 top-0 justify-start bottom-auto text-intro;
 }
 .swiper-nav.swiper-nav-cards .swiper-info {
     @apply text-intro font-tz-mono font-normal;
 }
 .swiper-info{
-    @apply text-sm pl-main font-marfa font-bold text-black;
+    @apply text-sm pl-sm font-marfa font-bold text-black;
 }
 </style>

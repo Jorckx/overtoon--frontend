@@ -58,7 +58,7 @@
 <style>
    	@reference '#lib/styles/app.css';
     .artist-name {
-        @apply text-left pt-sm lg:px-sm flex flex-col gap-3 lg:border-t-6 border-t-4;
+        @apply text-left pt-sm lg:px-sm flex flex-col gap-3 lg:border-t-2 border-t-2;
     }
     .artist-name > h3{
         @apply text-md font-tz min-w-full text-balance leading-none mb-0;
