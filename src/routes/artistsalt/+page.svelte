@@ -85,14 +85,14 @@
         </div>
     </div>
 
-    <section class="">
+    <div>
 
     {#if !hasFilter}
         <h1 class="ft-title" bind:clientHeight={tth}>Artists</h1>
         <!-- current -->
         <div class={['artists-selection relative w-full h-full px-main min-h-0 transition-opacity duration-400', filterOpen && 'opacity-85']} style:--card-w="25%">
             <!-- filtered residents are defined in the root layout load -->
-            <Swiper infoString="selection of our residents" variant="cards" nav={true} data={data.pageData?.selection}  height="80%" slide={card} params={cardParamsArchive} />
+            <Swiper infoString="selection of our residents" variant="cards" nav={true} data={data.pageData?.selection}  height="75%" slide={card} params={cardParamsArchive} />
         </div>
         <!-- each year -->
         {#each byYear as group (group.year)}
@@ -113,7 +113,7 @@
         <!-- filter title -->
         <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
         <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
-            <ul class="lg:gap-x-0 gap-x-main w-full lg:px-main grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
+            <ul class="lg:gap-x-0 gap-x-main w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
                     {@render cardArchive(artist)}
@@ -126,7 +126,7 @@
         </section>
 
     {/if}
-    </section>
+    </div>
 </article>
 <style lang="postcss">
    	@reference '#lib/styles/app.css';
@@ -134,7 +134,7 @@
         @apply lg:fixed lg:top-(--hh) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
     }
     .artists-grid {
-        @apply lg:w-(--page-w-inner) mt-md p-main;
+        @apply lg:w-(--page-w-inner) mt-(--tth) px-main;
     }
     .year-title {
         @apply py-sm border-b-0 font-tz-mono lg:text-intro text-md leading-none text-left;
