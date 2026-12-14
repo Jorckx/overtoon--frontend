@@ -98,7 +98,7 @@
         {#each byYear as group (group.year)}
         <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <h2 class="year-title">{group.year}</h2>
-            <ul class="lg:gap-x-1.5 gap-x-1 w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
+            <ul class="lg:gap-x-0 gap-x-main w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
             {#each group.artists as artist, i (artist.id)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 50, duration: '600ms', opacityDuration: '600ms'}}>
                     {@render cardArchive(artist)}
@@ -113,7 +113,7 @@
         <!-- filter title -->
         <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
         <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
-            <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
+            <ul class="lg:gap-x-0 gap-x-main w-full lg:px-main grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
                     {@render cardArchive(artist)}
@@ -137,7 +137,7 @@
         @apply lg:w-(--page-w-inner) mt-md p-main;
     }
     .year-title {
-        @apply py-sm border-b-6 font-tz-mono lg:text-intro text-md leading-none text-center;
+        @apply py-sm border-b-0 font-tz-mono lg:text-intro text-md leading-none text-left;
     }
     .filter-wrapper{
         @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;

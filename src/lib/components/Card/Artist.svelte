@@ -31,7 +31,7 @@
     });
 </script>
 
-<figure class="relative lg:bg-linear-to-l from-(--thm) to-transparent" class:archive>
+<figure class="card-wrapper" class:archive>
     <a href={localizeHref(item.id)} class="flex flex-col overflow-clip" data-sveltekit-preload-data="tap">
         <!-- image -->
         <div class="card-image grow-0 min-h-0 overflow-clip" style="--fill-w:auto; --fill-h:100%">
@@ -39,7 +39,7 @@
         </div>
 
         <!-- info -->
-        <div class="flex flex-col gap-2 lg:gap-sm h-full shrink pb-md w-full">
+        <div class="card-info">
             <header class="artist-name">
                 <h3>{item.title}</h3>
             </header>
@@ -57,23 +57,16 @@
 
 <style>
    	@reference '#lib/styles/app.css';
+    .card-wrapper {
+        @apply relative lg:bg-linear-to-l from-(--thm) to-transparent;
+    }
     .artist-name {
-        @apply text-left pt-sm lg:px-sm flex flex-col gap-3 lg:border-t-2 border-t-2;
+        @apply text-left pt-sm lg:px-sm flex flex-col gap-3 lg:border-t-6 border-t-4;
     }
     .artist-name > h3{
         @apply text-md font-tz min-w-full text-balance leading-none mb-0;
     }
-    figure.archive .artist-name > h3{
-        @apply text-base leading-tight;
-    }
-    figure.archive .artist-name,
-    figure.archive .artist-latest li {
-        @apply  px-0;
-    }
-    /*figure.archive .artist-latest > li{
-        @apply text-base;
-    }*/
-    /*.artist-name.archive > li{*/
+
     .artist-latest > li {
         @apply
             lg:px-sm font-marfa text-sm text-balance leading-snug text-black
@@ -85,5 +78,20 @@
     }
     .artist-latest > li > time{
         @apply font-bold;
+    }
+    .card-info {
+        @apply flex flex-col gap-2 lg:gap-sm h-full shrink pb-md w-full;
+    }
+
+    /* archive */
+    .card-wrapper.archive .card-info > *{
+        @apply px-sm!;
+    }
+    .card-wrapper.archive .artist-name > h3{
+        @apply text-base leading-tight;
+    }
+    .card-wrapper.archive .artist-name,
+    .card-wrapper.archive .artist-latest li {
+        @apply  px-0;
     }
 </style>
