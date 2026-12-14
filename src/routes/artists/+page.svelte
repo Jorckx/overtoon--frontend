@@ -61,7 +61,7 @@
 
 <article class="w-full min-w-0 grid grid-cols-1 p-main lg:p-0 {hasFilter ? '' : 'md:h-[calc(100dvh-var(--hh))] md:grid-rows-[minmax(0,1fr)]'}" style:--tth="{tth}px">
     <!-- filter -->
-    <div class="fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000">
+    <div class={["filter-wrapper", filterOpen ? 'open' : '']}>
         <div class="px-main">
             <!-- <fieldset class={["flex justify-center", filterOpen ? 'lg:border-t-0 border-t-0' : 'border-t-none']}> -->
             <fieldset class="flex justify-center">
@@ -81,7 +81,7 @@
     {#if !hasFilter}
         <h1 class="ft-title" bind:clientHeight={tth}>selected</h1>
         <!-- current -->
-        <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-80']}>
+        <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <!-- filtered residents are defined in the root layout load -->
             <Swiper variant="cards" data={data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
         </section>
@@ -89,7 +89,7 @@
         <!-- filter title -->
         <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
         <!-- filter years -->
-        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-50']}>
+        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
@@ -113,5 +113,11 @@
     }
     .artists-grid {
         @apply min-h-dvh lg:mx-30 mb-lg lg:mt-[calc(var(--tth))] mt-md;
+    }
+    .filter-wrapper{
+        @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;
+    }
+    .filter-wrapper.open{
+        @apply from-(--thm)/85 via-white/85 to-(--thm)/85 backdrop-blur-xs;
     }
 </style>
