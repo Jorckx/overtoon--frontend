@@ -44,18 +44,24 @@
     );
 
 
+    // always scroll to the top after a filter/search change; reset: false keeps focus so typing isn't interrupted
+    async function navigate(url: URL, replace = false) {
+        await goto(url, { replace, reset: false });
+        window.scrollTo({ top: 0 });
+    }
+
     // keeps other params (e.g. the Kirby preview token)
     function setYears(years: string[]) {
         const url = new URL(page.url.href);
         url.searchParams.delete('year');
         years.forEach((year) => url.searchParams.append('year', year));
-        goto(url, { reset: false }); // keep scroll position and focus
+        navigate(url);
     }
     function setQuery(q: string) {
         const url = new URL(page.url.href);
         if (q.trim()) url.searchParams.set('q', q.trim());
         else url.searchParams.delete('q');
-        goto(url, { replace: true, reset: false }); // typing shouldn't fill the history
+        navigate(url, true); // typing shouldn't fill the history
     }
     let tth = $state(0)
     let filterOpen = $state(false); // dims the content while the filter is open
@@ -64,7 +70,7 @@
       const url = new URL(page.url.href);
       url.searchParams.delete('year');
       url.searchParams.delete('q');
-      goto(url, { reset: false });
+      navigate(url);
       filterOpen = false;
     };
 </script>
@@ -127,7 +133,7 @@
         {/each}
     {:else}
         <!-- filter title -->
-        <button class="ft-title cursor-pointer text-[blue]" on:click={handleReset} bind:clientHeight={tth}>artists: {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</button>
+        <button class="ft-title cursor-pointer text-[blue]" onclick={handleReset} bind:clientHeight={tth}>artists: {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</button>
         <section class={['artists-grid pt-md transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <ul class="lg:gap-x-0 gap-x-main w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
