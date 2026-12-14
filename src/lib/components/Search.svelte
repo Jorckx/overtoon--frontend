@@ -30,5 +30,5 @@
   aria-label={label}
   autocomplete="off"
   onkeydown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-  class="w-full h-full bg-transparent font-tz text-center text-intro leading-none py-sm focus-visible:outline-none placeholder:text-black"
+  class="w-full h-full bg-transparent font-tz text-center text-intro leading-none py-sm focus-visible:outline-none placeholder:text-black/35"
 />
