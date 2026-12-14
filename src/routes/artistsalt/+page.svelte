@@ -25,7 +25,7 @@
     });
 
 	// 4. filter: the URL (?year=2024) is the source of truth
-    const selected = $derived(page.url.searchParams.getAll('year'));
+    let selected = $derived(page.url.searchParams.getAll('year'));
     const query = $derived(page.url.searchParams.get('q') ?? '');
     // case- and accent-insensitive name match
     const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -43,6 +43,7 @@
             .filter((group) => group.artists.length)
     );
 
+
     // keeps other params (e.g. the Kirby preview token)
     function setYears(years: string[]) {
         const url = new URL(page.url.href);
@@ -58,6 +59,14 @@
     }
     let tth = $state(0)
     let filterOpen = $state(false); // dims the content while the filter is open
+
+    const handleReset = () => {
+      const url = new URL(page.url.href);
+      url.searchParams.delete('year');
+      url.searchParams.delete('q');
+      goto(url, { reset: false });
+      filterOpen = false;
+    };
 </script>
 
 <!-- SNIPPETS -->
@@ -105,7 +114,7 @@
         {#each byYear as group (group.year)}
         <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <h2 class="year-title">{group.year}</h2>
-            <ul class="lg:gap-x-0 gap-x-0.5 w-full grid grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] items-center">
+            <ul class="lg:gap-x-0 gap-x-main w-full grid grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] items-center">
             {#each group.artists as artist, i (artist.id)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 50, duration: '600ms', opacityDuration: '600ms'}}>
                     {@render cardArchive(artist)}
@@ -118,8 +127,8 @@
         {/each}
     {:else}
         <!-- filter title -->
-        <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
-        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
+        <button class="ft-title cursor-pointer text-[blue]" on:click={handleReset} bind:clientHeight={tth}>artists: {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</button>
+        <section class={['artists-grid pt-md transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <ul class="lg:gap-x-0 gap-x-main w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
             {#each filtered as artist, i (i)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
@@ -145,7 +154,7 @@
         @apply lg:w-(--page-w-inner) lg:mt-md first-of-type:mt-md lg:px-main;
     }
     .year-title {
-        @apply py-sm border-b-0 font-tz-mono lg:text-intro text-md leading-none text-left border-b-6;
+        @apply py-sm font-tz-mono lg:text-intro text-md leading-none text-left lg:border-b-6;
     }
     .filter-wrapper{
         @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;
