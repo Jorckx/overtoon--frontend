@@ -84,7 +84,7 @@
     }
 
     .artist-latest span{
-        @apply hidden lg:block font-normal;
+        @apply  font-normal;
     }
     .artist-latest > li {
         @apply
