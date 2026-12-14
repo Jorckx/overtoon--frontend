@@ -136,6 +136,7 @@ swiper-slide {
 	display: flex;
 	overflow: visible;
 	align-items: flex-end;
+	@apply duration-200!;
 }
 /* Cards: the slide takes the swiper height, the card fills it (h-full) and its
    width follows the content (image ratio), which slidesPerView 'auto' measures. */
@@ -192,4 +193,7 @@ swiper-slide.image-slide :global(video) {
 .swiper-info{
     @apply text-sm pl-sm font-marfa font-bold text-black;
 }
+/*:global(.swiper-slide-active){
+    @apply w-1/3!;
+}*/
 </style>

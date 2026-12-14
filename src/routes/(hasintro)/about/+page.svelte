@@ -15,11 +15,11 @@
         {#each data.pageData?.partners as partner, i (i)}
         <div class="flex flex-col gap-md">
             <h3 class="font-tz-mono text-intro">{partner.label}</h3>
-            <ul class="font-tz flex gap-md">
+            <ul class="font-tz flex flex-wrap gap-md">
                 {#each partner.logo as pt, i (i)}
-                <li class="h-12">
-                    <a href={pt.link} rel="external nofollow noopener noreferrer" target="_blank">
-                    <Image image={pt.logo}/>
+                <li class="h-10 w-fit">
+                    <a href={pt.link} rel="external nofollow noopener noreferrer" target="_blank" class="block h-10">
+                    <Image image={pt.logo} fit="contain" />
                     </a>
                 </li>
                 {/each}
@@ -67,7 +67,7 @@
 <!-- MARKUP -->
 <!-- blocks & gallery -->
 <section class="my-md lg:mr-main flex flex-col lg:flex-row items-start gap-md js:reveal reveal-bottom {data.pageData?.gallery?.length ? 'justify-end' : 'justify-end'}" use:reveal={{duration: '300ms', delay: 80, opacityDuration: '300ms'}}>
-    <div class="h-fit lg:border-l-2 lg:pl-main {data.pageData?.gallery?.length ? 'lg:w-1/3' : 'lg:w-(--page-w) pb-main border-b-2 lg:pr-(--sidebar-w-inner)'}">
+    <div class="h-fit lg:border-l-2 lg:pl-main {data.pageData?.gallery?.length ? 'lg:w-1/3' : 'lg:w-(--page-w) pb-main border-b-2 lg:pr-[clamp(0px,var(--sidebar-w-inner),250px)]'}">
         <Blocks />
     </div>
     {#if data.pageData?.gallery?.length}
