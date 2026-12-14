@@ -184,7 +184,7 @@ swiper-slide.image-slide :global(video) {
     @apply px-4 py-3 absolute left-0 bottom-0 leading-none z-200 bg-linear-to-r from-white to-(--thm)/90 flex items-center justify-end gap-3 font-tz;
 }
 .swiper-nav.swiper-nav-cards {
-    @apply from-transparent flex items-center leading-none px-0  mb-1.5 min-h-(--tth) w-(--page-w-inner) to-transparent relative border-b-6 top-0 justify-start bottom-auto text-intro;
+    @apply from-transparent flex items-center leading-none px-0 mt-1.5  mb-0 min-h-(--tth) w-(--page-w-inner) to-transparent relative border-b-0 top-0 justify-start bottom-auto text-intro;
 }
 .swiper-nav.swiper-nav-cards .swiper-info {
     @apply text-intro font-tz-mono font-normal;
