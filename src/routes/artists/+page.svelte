@@ -5,6 +5,7 @@
 
 	import reveal from "#lib/utils/reveal.js"
     import { filterByFields, getFieldValues } from '#lib/utils/filter/fieldFilter.js';
+    import { shuffle } from '#lib/utils/shuffle.js';
     import { page } from '$app/state';
     import { goto } from '$app/navigation';
 	import { cardParams } from '#lib/utils/SwiperParams.js'
@@ -18,6 +19,12 @@
 	// import Footer from '#lib/components/Footer.svelte';
 
 	// 4. filter: the URL (?year=2024) is the source of truth
+    // Cloudflare/Kirby cache the server-side shuffle, so reshuffle in the browser on every load
+    let selection = $derived(data.pageData?.selection);
+    $effect(() => {
+        selection = shuffle(data.pageData?.selection ?? []);
+    });
+
     const selected = $derived(page.url.searchParams.getAll('year'));
     const query = $derived(page.url.searchParams.get('q') ?? '');
     // case- and accent-insensitive name match
@@ -31,13 +38,13 @@
 
     // keeps other params (e.g. the Kirby preview token)
     function setYears(years: string[]) {
-        const url = new URL(page.url);
+        const url = new URL(page.url.href);
         url.searchParams.delete('year');
         years.forEach((year) => url.searchParams.append('year', year));
         goto(url, { reset: false }); // keep scroll position and focus
     }
     function setQuery(q: string) {
-        const url = new URL(page.url);
+        const url = new URL(page.url.href);
         if (q.trim()) url.searchParams.set('q', q.trim());
         else url.searchParams.delete('q');
         goto(url, { replace: true, reset: false }); // typing shouldn't fill the history
@@ -83,7 +90,7 @@
         <!-- current -->
         <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <!-- filtered residents are defined in the root layout load -->
-            <Swiper variant="cards" data={data.pageData?.selection}  height="100%" slide={card} params={cardParams} />
+            <Swiper variant="cards" data={selection}  height="100%" slide={card} params={cardParams} />
         </section>
     {:else}
         <!-- filter title -->

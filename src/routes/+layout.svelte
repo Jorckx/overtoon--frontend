@@ -23,9 +23,9 @@
 	// 3. STATE
 	const path = $derived(deLocalizeHref(page.url.pathname));
 	const hasFooter = ['/about', '/residencies', '/activities', '/updates'];
-	const hasOoo = ['/', '/artists', '/residencies', '/activities', '/about', '/updates'];
-	const OooRight = ['/artists', '/residencies', '/activities', '/about', '/updates'];
-	const OooUp = ['/artists']; // add '/activities' if it has the filter
+	const hasOoo = ['/', '/artists', '/artistsalt',  '/residencies', '/activities', '/about', '/updates'];
+	const OooRight = ['/artists', '/artistsalt', '/residencies', '/activities', '/about', '/updates'];
+	const OooUp = ['/artists', '/artistsalt' ]; // add '/activities' if it has the filter
     const slideOoo = $derived(OooRight.includes(path))
     const pushOoo = $derived(OooUp.includes(path))
 	let hh = $state(0);

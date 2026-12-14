@@ -44,12 +44,28 @@
                 <h3>{item.title}</h3>
             </header>
             <ul class="artist-latest">
-                {#each rows as row, i (i)}
-                <li class:dim={i > 0}>
+                {#each rows.slice(0, 5) as row, i (i)}
+                    <li class:dim={i > 0} class="dim-{i}">
                     {#if row.label}<time>{row.label}</time>{/if}
                     {#if row.types.length}<span>{row.types.join(', ')}</span>{/if}
                 </li>
                 {/each}
+                <!-- <li>
+                    {#if rows[0]?.label}<time>{rows[0].label}</time>{/if}
+                    {#if rows[0]?.types.length}<span>{rows[0].types.join(', ')}</span>{/if}
+                </li>
+                <li class="opacity-35" class:hasdate={rows[1]}>
+                    {#if rows[1]?.label}<time>{rows[1].label}</time>{/if}
+                    {#if rows[1]?.types.length}<span>{rows[1].types.join(', ')}</span>{/if}
+                </li>
+                <li class="opacity-15" class:hasdate={rows[2]}>
+                    {#if rows[2]?.label}<time>{rows[2].label}</time>{/if}
+                    {#if rows[2]?.types.length}<span>{rows[2].types.join(', ')}</span>{/if}
+                </li>
+                <li class="opacity-5" class:hasdate={rows[3]}>
+                    {#if rows[3]?.label}<time>{rows[3].label}</time>{/if}
+                    {#if rows[3]?.types.length}<span>{rows[3].types.join(', ')}</span>{/if}
+                </li> -->
             </ul>
         </div>
     </a>
@@ -58,40 +74,58 @@
 <style>
    	@reference '#lib/styles/app.css';
     .card-wrapper {
-        @apply relative lg:bg-linear-to-l from-(--thm) to-transparent;
+        @apply relative lg:bg-linear-to-l from-(--thm) to-transparent pb-md;
     }
     .artist-name {
         @apply text-left pt-sm lg:px-sm flex flex-col gap-3 lg:border-t-6 border-t-4;
     }
     .artist-name > h3{
-        @apply text-md font-tz min-w-full text-balance leading-none mb-0;
+        @apply text-md font-tz min-w-full text-balance leading-none mb-sm;
     }
 
+    .artist-latest span{
+        @apply hidden lg:block font-normal;
+    }
     .artist-latest > li {
         @apply
-            lg:px-sm font-marfa text-sm text-balance leading-snug text-black
-            not-first:border-t  border-black/5
-            flex gap-2 items-start justify-start;
+            lg:px-sm min-h-[1.5em] font-marfa font-bold text-sm text-balance leading-snug text-black
+            not-first:border-t border-black/5
+            flex flex-wrap gap-2 items-start justify-start;
     }
+    /*.artist-latest > li.hasdate {
+        @apply not-first:border-t border-black/5;
+    }*/
     .artist-latest > li.dim {
         @apply text-black/35;
     }
-    .artist-latest > li > time{
+    .artist-latest > li.dim-3 {
+        @apply text-black/22;
+    }
+    .artist-latest > li.dim-4 {
+        @apply text-black/12;
+    }
+    .artist-latest > li.dim-4 {
+        @apply after:content-['…'] w-full grow shrink-0 font-normal;
+    }
+    /*.artist-latest > li > time{
         @apply font-bold;
     }
     .card-info {
         @apply flex flex-col gap-2 lg:gap-sm h-full shrink pb-md w-full;
-    }
+    }*/
 
     /* archive */
     .card-wrapper.archive .card-info > *{
-        @apply px-sm!;
+        @apply lg:px-sm!;
     }
     .card-wrapper.archive .artist-name > h3{
-        @apply text-base leading-tight;
+        @apply lg:text-base text-intro leading-tight;
     }
     .card-wrapper.archive .artist-name,
     .card-wrapper.archive .artist-latest li {
-        @apply  px-0;
+        @apply px-0;
+    }
+    .card-wrapper.archive .artist-latest li {
+        @apply text-xs lg:text-sm;
     }
 </style>

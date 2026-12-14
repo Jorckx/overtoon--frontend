@@ -25,7 +25,7 @@
         @apply mb-0 bg-linear-to-b to-(--thm) from-transparent;
     }
     .pg-title {
-        @apply lg:fixed top-(--hh-plus) lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
+        @apply lg:fixed top-(--hh-plus) lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 pb-main font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none max-lg:leading-tight;
     }
     .pg-intro {
         @apply lg:pt-lg lg:w-(--page-w-inner) w-full font-tz lg:border-b-6 border-b-4 text-intro text-pretty hyphens-none max-w-300 mr-auto pb-main lg:pr-lg;

@@ -77,9 +77,9 @@ export const cardParams: SwiperOptions = {
 			onlyInViewport: false
 		},
 	};
-export const cardParamsArchive: SwiperOptions = {
+export const cardParamsAlt: SwiperOptions = {
 		slidesPerView: 'auto',
-		spaceBetween: 6,
+		spaceBetween: 16,
 		loop: true,
 		centeredSlides: false,
 		freeMode: {

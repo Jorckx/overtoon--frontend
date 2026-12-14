@@ -5,9 +5,10 @@
 
 	import reveal from "#lib/utils/reveal.js"
     import { filterByFields, getFieldValues } from '#lib/utils/filter/fieldFilter.js';
+    import { shuffle } from '#lib/utils/shuffle.js';
     import { page } from '$app/state';
     import { goto } from '$app/navigation';
-	import { cardParams, cardParamsArchive } from '#lib/utils/SwiperParams.js'
+	import { cardParams, cardParamsAlt } from '#lib/utils/SwiperParams.js'
 
     // 1. components
 	import CardArtist from '#lib/components/Card/Artist.svelte';
@@ -16,6 +17,12 @@
     import Search from '#lib/components/Search.svelte'
 	// import { resolve } from '$app/paths';
 	// import Footer from '#lib/components/Footer.svelte';
+
+	// Cloudflare/Kirby cache the server-side shuffle, so reshuffle in the browser on every load
+    let selection = $derived(data.pageData?.selection);
+    $effect(() => {
+        selection = shuffle(data.pageData?.selection ?? []);
+    });
 
 	// 4. filter: the URL (?year=2024) is the source of truth
     const selected = $derived(page.url.searchParams.getAll('year'));
@@ -38,13 +45,13 @@
 
     // keeps other params (e.g. the Kirby preview token)
     function setYears(years: string[]) {
-        const url = new URL(page.url);
+        const url = new URL(page.url.href);
         url.searchParams.delete('year');
         years.forEach((year) => url.searchParams.append('year', year));
         goto(url, { reset: false }); // keep scroll position and focus
     }
     function setQuery(q: string) {
-        const url = new URL(page.url);
+        const url = new URL(page.url.href);
         if (q.trim()) url.searchParams.set('q', q.trim());
         else url.searchParams.delete('q');
         goto(url, { replace: true, reset: false }); // typing shouldn't fill the history
@@ -90,15 +97,15 @@
     {#if !hasFilter}
         <h1 class="ft-title" bind:clientHeight={tth}>Artists</h1>
         <!-- current -->
-        <div class={['artists-selection relative w-full h-full px-main min-h-0 transition-opacity duration-400', filterOpen && 'opacity-85']} style:--card-w="25%">
+        <div class={['artists-selection relative w-full h-full px-main transition-opacity duration-400', filterOpen && 'opacity-85']} style:--card-w="clamp(300px, 26%, 600px)">
             <!-- filtered residents are defined in the root layout load -->
-            <Swiper infoString="selection of our residents" variant="cards" nav={true} data={data.pageData?.selection}  height="75%" slide={card} params={cardParamsArchive} />
+            <Swiper infoString="A selection of our residents" variant="cards" nav={true} data={selection}  height="72%" slide={card} params={cardParamsAlt} />
         </div>
         <!-- each year -->
         {#each byYear as group (group.year)}
         <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <h2 class="year-title">{group.year}</h2>
-            <ul class="lg:gap-x-0 gap-x-main w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
+            <ul class="lg:gap-x-0 gap-x-0.5 w-full grid grid-cols-2 lg:grid-cols-[repeat(auto-fill,minmax(min(100%,250px),1fr))] items-center">
             {#each group.artists as artist, i (artist.id)}
                 <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 50, duration: '600ms', opacityDuration: '600ms'}}>
                     {@render cardArchive(artist)}
@@ -131,13 +138,14 @@
 <style lang="postcss">
    	@reference '#lib/styles/app.css';
     .ft-title {
-        @apply lg:fixed lg:top-(--hh) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
+        @apply lg:fixed lg:top-(--hh-plus) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none max-lg:leading-tight;
+
     }
     .artists-grid {
-        @apply lg:w-(--page-w-inner) mt-(--tth) px-main;
+        @apply lg:w-(--page-w-inner) lg:mt-md first-of-type:mt-md lg:px-main;
     }
     .year-title {
-        @apply py-sm border-b-0 font-tz-mono lg:text-intro text-md leading-none text-left;
+        @apply py-sm border-b-0 font-tz-mono lg:text-intro text-md leading-none text-left border-b-6;
     }
     .filter-wrapper{
         @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;
@@ -146,7 +154,7 @@
         @apply from-(--thm)/85 via-white/85 to-(--thm)/85 backdrop-blur-xs;
     }
     .artists-selection{
-        @apply lg:block hidden;
+        @apply lg:block hidden mt-sm;
         /*@apply after:content-[''] after:bg-linear-to-l after:from-white to-transparent after:absolute after:w-1/4 after:right-0 after:top-0 after:h-full after:z-100;*/
     }
 </style>
