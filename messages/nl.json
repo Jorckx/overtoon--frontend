@@ -9,9 +9,15 @@
  "selecten": "selectie",
   "filter_by_year": "filter op jaartal",
 
+  "tab_artists": "residenten",
+  "recent": "recente",
+
   "subscribe": "inschrijven",
   "subscribe_mail": "e-mail adres",
   "subscribe_footer_text": "schrijf je in op onze nieuwsbrief",
-  "tab_artists": "residenten",
-  "recent": "recente"
+  "subscribe_msg_success": "Bedankt! Check je mailbox om je inschrijving te bevestigen.",
+  "subscribe_msg_error_exists": "Dit e-mailadres is al ingeschreven.",
+  "subscribe_msg_error_blocked": "Dit e-mailadres kan niet opnieuw worden ingeschreven. Neem contact met ons op.",
+  "subscribe_msg_error": "Er ging iets mis. Controleer je e-mailadres en probeer opnieuw.",
+  "subscribe_msg_error_catch": "Er ging iets mis. Probeer het later opnieuw."
 }

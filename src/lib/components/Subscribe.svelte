@@ -25,21 +25,21 @@
 
 			if (data.result === 'success') {
 				status = 'success';
-				message = 'Bedankt! Check je mailbox om je inschrijving te bevestigen.';
+				message = `${m.subscribe_msg_success()}`;
 				email = '';
 			} else if (data.result === 'exists') {
 				status = 'error';
-				message = 'Dit e-mailadres is al ingeschreven.';
+				message = `${m.subscribe_msg_error_exists()}`;
 			} else if (data.result === 'blocked') {
 				status = 'error';
-				message = 'Dit e-mailadres kan niet opnieuw worden ingeschreven. Neem contact met ons op.';
+				message = `${m.subscribe_msg_error_blocked()}`;
 			} else {
 				status = 'error';
-				message = 'Er ging iets mis. Controleer je e-mailadres en probeer opnieuw.';
+				message = `${m.subscribe_error()}`;
 			}
 		} catch {
 			status = 'error';
-			message = 'Er ging iets mis. Probeer het later opnieuw.';
+			message = `${m.subscribe_error_catch()}`;
 		}
 	}
 </script>
@@ -70,7 +70,7 @@
         @apply  mr-auto relative text-black w-full font-bold max-w-160;
 	}
 	.subscribe-message {
-	    @apply mt-1 text-sm text-black/60;
+	    @apply mt-sm text-sm text-black/35 font-tz;
 	}
 	.subscribe-form {
 	    @apply grid grid-cols-[1fr_auto] gap-x-main items-end ;

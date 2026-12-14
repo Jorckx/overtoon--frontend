@@ -9,10 +9,14 @@
   "selecten": "selection",
   "filter_by_year": "filter by year",
 
+  "tab_artists": "residents",
+  "recent": "recent",
+
   "subscribe": "subscribe",
   "subscribe_mail": "e-mail address",
   "subscribe_footer_text": "subscribe to our newsletter",
-  "tab_artists": "residents",
-  "recent": "recent"
-
-}
+  "subscribe_msg_success": "Thanks! Check your inbox to confirm your subscription.",
+  "subscribe_msg_error_exists": "This email address is already subscribed.",
+  "subscribe_msg_error_blocked": "This email address can't be subscribed again. Please contact us.",
+  "subscribe_msg_error": "Something went wrong. Check your email address and try again.",
+  "subscribe_msg_error_catch": "Something went wrong. Please try again later."}
