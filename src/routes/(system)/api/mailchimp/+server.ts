@@ -2,8 +2,8 @@ import { json } from '@sveltejs/kit';
 import { MAILCHIMP_API_KEY } from '$env/static/private';
 import type { RequestHandler } from './$types';
 
-const dc = 'us16';
-const listId = 'f60bdcc431';
+const dc = 'us21';
+const listId = 'cb0a03a590';
 const emailPattern = /^\S+@\S+\.\S+$/;
 
 const existsTitle = 'Member Exists';
