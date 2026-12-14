@@ -129,7 +129,7 @@
             </ul>
         </section>
         {:else}
-            <p class="text-center font-marfa font-bold text-intro text-black/35 py-main">no residents found</p>
+            <p class="text-left font-tz-mono text-md text-black/35 py-sm border-b-6">no artists found…</p>
         {/each}
     {:else}
         <!-- filter title -->
@@ -143,7 +143,7 @@
             {/each}
             </ul>
             {#if !filtered.length}
-                <p class="text-center font-marfa font-bold text-intro text-black/35 py-main">no residents found</p>
+                <p class="text-center font-tz-mono text-md text-black/35 py-sm border-b-6">no artists found…</p>
             {/if}
         </section>
 

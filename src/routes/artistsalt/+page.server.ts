@@ -3,7 +3,7 @@ import { useKqlQuery, getPreview, withPreview } from '#lib/utils/useKirby.js';
 import { getLocale, deLocalizeUrl } from '#lib/paraglide/runtime.js';
 import { pageQuery } from './query.js';
 import type { pageQueryType } from './query.js';
-import type { PageServerLoad } from './$types';
+import type { PageServerLoad } from './$types.js';
 // import type { KirbyQueryResponse } from 'kirby-types';
 
 
