@@ -108,9 +108,9 @@
 	</video>
 {:else if src}
 	<picture>
-		{#if !web && image?.webp}
+		<!-- {#if !web && image?.webp}
 			<source srcset={image.webp} {sizes} type="image/webp" />
-		{/if}
+		{/if} -->
 		<img
 			bind:this={imgEl}
 			{src}

@@ -12,8 +12,10 @@ export const globalSeoQuery = {
 		sitetitle: 'site.title',
 		seotitle: 'site.seotitle',
 		seotags: 'site.seotags',
-		seometa: 'site.seometa',
-		shareimage: getImages('site.shareimage ? site.shareimage.toFiles?.first : null')
+    seometa: 'site.seometa',
+    // broken queries after update KQL 3.0.0 >> 3.1.0
+		// shareimage: getImages('site.shareimage ? site.shareimage.toFiles?.first : null')
+		shareimage: getImages('site.shareimage.toFiles?.first'),
 	}
 };
 
@@ -25,8 +27,10 @@ export const getSeoQuery = {
 		seotitle: 'page.seotitle',
 		seotags: 'page.seotags',
 		seometa: 'page.seometa',
-		shareimage: getImages(
-			'page.shareimage ? page.shareimage.toFiles?.first : site.shareimage.toFiles?.first'
+    shareimage: getImages(
+      // broken queries after update KQL 3.0.0 >> 3.1.0
+			// 'page.shareimage ? page.shareimage.toFiles?.first : site.shareimage.toFiles?.first'
+			'page.shareimage.toFiles?.first ?? site.shareimage.toFiles?.first'
 		)
 	}
 }

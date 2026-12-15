@@ -29,7 +29,8 @@ export function getPageQuery(pageId: string) {
       links: {
         query: 'page.links.toStructure',
         select: {
-          id: 'structureItem.link.toPage ? structureItem.link.toPage.id : structureItem.link',
+          id: 'structureItem.link.toPage?.id ?? structureItem.link',
+          // id: 'structureItem.link.toPage ? structureItem.link.toPage.id : structureItem.link',
           label: true,
         }
       },

@@ -5,9 +5,9 @@ export type imageType = {
   url: string,
   type: string,
 	name?: string,
-	avif?: string | null,
-	webp?: string | null,
-	lowress?: string | null,
+	// avif?: string | null,
+	// webp?: string | null,
+	// lowress?: string | null,
 	width?: string,
 	height?: string,
 	srcset?: string,
@@ -28,10 +28,11 @@ export function getImages(imgQuery: string) {
 			category: true,
       url: true,
 			type: true,
-			name: true,
-			avif: 'file.type == "image" ? file.srcset("avif") : null',
-			webp: 'file.type == "image" ? file.srcset("webp") : null',
-			lowress: 'file.type == "image" ? file.srcset("lowress") : null',
+      name: true,
+			// broken queries after update KQL 3.0.0 >> 3.1.0
+			// avif: 'file.type == "image" ? file.srcset("avif") : null',
+			// webp: 'file.type == "image" ? file.srcset("webp") : null',
+			// lowress: 'file.type == "image" ? file.srcset("lowress") : null',
 			width: 'file.type == "image" ? file.s3_width : null',
 			height: 'file.type == "image" ? file.s3_height : null',
 			srcset: true,
@@ -40,7 +41,9 @@ export function getImages(imgQuery: string) {
 			alt: true,
 			caption: true,
       extension: true,
-      poster: 'file.type == "video" && file.poster.isNotEmpty ? file.poster.toFile.url : null',
+			// broken queries after update KQL 3.0.0 >> 3.1.0
+      // poster: 'file.type == "video" && file.poster.isNotEmpty ? file.poster.toFile.url : null',
+      poster: 'file.poster.toFile?.url'
     }
 	};
 }

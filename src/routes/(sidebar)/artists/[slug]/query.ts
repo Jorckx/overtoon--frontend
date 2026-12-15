@@ -25,7 +25,8 @@ export function getPageQuery(pageId: string) {
       links: {
         query: 'page.links.toStructure',
         select: {
-          id: 'structureItem.link.toPage ? structureItem.link.toPage.id : structureItem.link',
+          id: 'structureItem.link.toPage?.id ?? structureItem.link',
+          // id: 'structureItem.link.toPage ? structureItem.link.toPage.id : structureItem.link',
           label: true,
         }
       },
@@ -37,13 +38,13 @@ export function getPageQuery(pageId: string) {
           year: 'structureItem.start.toDate("y")',
           yearonly: 'structureItem.yearonly.toBool',
           residencetype: true,
-          event: {
-            query: 'structureItem.event.toPages',
-            select: {
-              id: true,
-              title: true
-            }
-          }
+          // event: {
+          //   query: 'structureItem.event.toPages',
+          //   select: {
+          //     id: true,
+          //     title: true
+          //   }
+          // }
         },
       },
       presentations: {
