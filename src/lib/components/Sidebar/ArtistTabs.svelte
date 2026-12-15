@@ -184,7 +184,7 @@
         {#if current}
         <div class="lg:hidden pt-sm">
             {#if gallery.length > 1}
-                <div class="pb-sm text-center text-base leading-none font-bold font-tz-mono">{galleryIndex + 1}/{gallery.length}</div>
+                <div class="pb-sm text-right text-base leading-none font-bold font-marfa text-black">{galleryIndex + 1}/{gallery.length}</div>
             {/if}
             {#key current.id}
                 {#if gallery.length > 1}

@@ -54,7 +54,7 @@
         @apply font-tz lg:text-base text-md leading-tight flex justify-end mb-sm;
     }
     .sidebar :global(.tab-button){
-        @apply cursor-pointer lg:text-base text-md last:before:content-['|_'];
+        @apply cursor-pointer lg:text-base text-md max-lg:last:before:content-['|_'];
     }
     .sidebar :global(.tab-title){
         @apply font-tz text-lg lg:text-md leading-none sticky top-0;
