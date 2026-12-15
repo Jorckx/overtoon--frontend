@@ -28,7 +28,7 @@
 <!-- SNIPPETS -->
 {#snippet activities()}
     <header class="sidebar-header justify-end">
-        <h3>projects</h3>
+        <h3>projects / events</h3>
     </header>
     <div class="sidebar-content">
         <ul>
@@ -79,7 +79,7 @@
 {/snippet}
 {#snippet periods()}
     <header class="sidebar-header justify-end">
-        <h3>Overtoon residency</h3>
+        <h3>residency at Overtoon</h3>
     </header>
     <div class="sidebar-content mb-0">
         <ul>
@@ -159,14 +159,14 @@
                 {@render activities()}
             </figure>
             {/if}
-            {#if page.data.pageData?.links.length}
-            <figure>
-                {@render links()}
-            </figure>
-            {/if}
             {#if page.data.pageData?.presentations?.length}
             <figure>
                 {@render presentations()}
+            </figure>
+            {/if}
+            {#if page.data.pageData?.links.length}
+            <figure>
+                {@render links()}
             </figure>
             {/if}
         </div>

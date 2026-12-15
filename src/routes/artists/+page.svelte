@@ -36,21 +36,34 @@
     const hasFilter = $derived(selected.length > 0 || query.trim() !== '');
     const years = $derived(getFieldValues(data.filteredArtists ?? [], 'years').reverse()); // newest first
 
+    // always scroll to the top after a filter/search change; reset: false keeps focus so typing isn't interrupted
+    async function navigate(url: URL, replace = false) {
+        await goto(url, { replace, reset: false });
+        window.scrollTo({ top: 0 });
+    }
     // keeps other params (e.g. the Kirby preview token)
     function setYears(years: string[]) {
         const url = new URL(page.url.href);
         url.searchParams.delete('year');
         years.forEach((year) => url.searchParams.append('year', year));
-        goto(url, { reset: false }); // keep scroll position and focus
+        navigate(url);
     }
     function setQuery(q: string) {
         const url = new URL(page.url.href);
         if (q.trim()) url.searchParams.set('q', q.trim());
         else url.searchParams.delete('q');
-        goto(url, { replace: true, reset: false }); // typing shouldn't fill the history
+        navigate(url, true); // typing shouldn't fill the history
     }
     let tth = $state(0)
     let filterOpen = $state(false); // dims the content while the filter is open
+
+    const handleReset = () => {
+      const url = new URL(page.url.href);
+      url.searchParams.delete('year');
+      url.searchParams.delete('q');
+      navigate(url);
+      filterOpen = false;
+    };
 </script>
 
 <!-- SNIPPETS -->
@@ -92,26 +105,23 @@
             <!-- filtered residents are defined in the root layout load -->
             <Swiper variant="cards" data={selection}  height="100%" slide={card} params={cardParams} />
         </section>
-    {:else}
-        <!-- filter title -->
-        <h1 class="ft-title" bind:clientHeight={tth}>residents {[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</h1>
-        <!-- filter years -->
-        <section class={['artists-grid transition-opacity duration-400', filterOpen && 'opacity-85']}>
-            <ul class="lg:gap-x-1.5 gap-x-1 w-full lg:px-main grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
-            {#each filtered as artist, i (i)}
-                <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
-                    {@render cardArchive(artist)}
-                </li>
-            {/each}
-            </ul>
-            {#if !filtered.length}
-                <p class="text-center font-marfa font-bold text-intro text-black/35 py-main">no residents found</p>
-            {/if}
-        </section>
-        <!-- <section class="w-full h-full min-h-0">
-            <Swiper variant="cards" data={filtered}  height="100%" slide={card} params={cardParams} />
-        </section> -->
-    {/if}
+        {:else}
+            <!-- filter title -->
+            <button class="ft-title cursor-pointer text-[blue] group" onclick={handleReset} bind:clientHeight={tth}>artists: <span class="group-hover:line-through">{[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</span></button>
+            <section class={['artists-grid pt-md transition-opacity duration-400', filterOpen && 'opacity-85']}>
+                <ul class="lg:gap-x-1.5 gap-x-main w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
+                {#each filtered as artist, i (i)}
+                    <li class="grow-0 h-full grid js:reveal" use:reveal={{delay: i * 100, duration: '0ms', opacityDuration: '600ms'}}>
+                        {@render cardArchive(artist)}
+                    </li>
+                {/each}
+                </ul>
+                {#if !filtered.length}
+                    <p class="text-center font-tz-mono text-md text-black/35 py-sm border-b-6">no artists found…</p>
+                {/if}
+            </section>
+        {/if}
+
 </article>
 <style lang="postcss">
    	@reference '#lib/styles/app.css';
@@ -119,7 +129,7 @@
         @apply lg:fixed top-(--hh-plus) right-main lg:w-(--sidebar-w-inner) w-full shrink-0 lg:border-b-6 border-b-4 py-main z-300 font-tz-mono lg:text-intro text-lg lowercase text-center text-pretty hyphens-none ;
     }
     .artists-grid {
-        @apply min-h-dvh lg:mx-30 mb-lg lg:mt-[calc(var(--tth))] mt-md;
+        @apply lg:w-(--page-w-inner) lg:mt-md first-of-type:mt-md lg:px-main mb-xl;
     }
     .filter-wrapper{
         @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;
