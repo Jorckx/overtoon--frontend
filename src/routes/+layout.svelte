@@ -94,10 +94,10 @@
 <style lang="postcss">
    	@reference '#lib/styles/app.css';
     main {
-        @apply min-h-[calc(100dvh-var(--hh))] pt-(--hh) transition-opacity delay-200 duration-500 opacity-0;
+        @apply min-h-[calc(100dvh-var(--hh))] pt-(--hh) invisible;
     }
     main.loaded{
-        @apply opacity-100;
+        @apply visible;
     }
     main::after{
         content: '';

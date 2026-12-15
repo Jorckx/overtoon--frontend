@@ -13,7 +13,7 @@
 	transform: var(--reveal-from);
 	transform-origin: bottom left;
 	transition:
-		opacity var(--opacity-duration, --duration, 0ms) var(--ease-1),
+		opacity var(--opacity-duration, var(--duration, 0ms)) var(--ease-1),
 		transform var(--duration, 300ms) var(--ease-2);
 	transition-delay: var(--reveal-delay, 0ms);
 

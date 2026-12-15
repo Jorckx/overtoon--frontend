@@ -15,7 +15,7 @@
 
 <!-- MARKUP -->
 <!-- ITEMS -->
-<section class="mb-xl js:reveal reveal-bottom" use:reveal={{duration: '400ms', delay: 200, opacityDuration: '300ms'}}>
+<section class="mb-xl">
     <ul class="lg:w-full gap-x-main mx-auto flex flex-row flex-wrap justify-between">
         {#if data.pageData?.children.length}
     {#each data.pageData?.children as activity, i (i)}

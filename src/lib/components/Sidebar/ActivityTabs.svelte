@@ -4,10 +4,21 @@
     import { page } from '$app/state';
     import { resolve } from '$app/paths';
     import { localizeHref } from '#lib/paraglide/runtime.js';
+    import Image from '#lib/components/Image.svelte';
    	// import { formatPeriod } from '#lib/utils/formatPeriod.js';
 
     // 3. state
     let activeTab = $state<string>('text');
+
+    // mobile gallery: one image at a time, tap for the next
+    let galleryIndex = $state(0);
+    const gallery = $derived(page.data.pageData?.gallery ?? []);
+    const current = $derived(gallery[galleryIndex] ?? gallery[0]);
+    // new activity -> back to the first image
+    $effect(() => {
+        void page.data.pageData?.id;
+        galleryIndex = 0;
+    });
 </script>
 
 <!-- SNIPPETS -->
@@ -36,6 +47,16 @@
     >
         text
     </button>
+    <!-- gallery tab (mobile only, the desktop gallery is next to the sidebar) -->
+    {#if gallery.length}
+    <button type="button" role="tab"
+        aria-selected={activeTab === 'gallery'}
+        class="tab-button lg:hidden {activeTab === 'gallery' ? '' : 'opacity-35'}"
+        onclick={() => (activeTab = 'gallery')}
+    >
+        gallery
+    </button>
+    {/if}
     <!-- sec tab -->
     {#if page.data.pageData?.artists.length}
     <button type="button" role="tab"
@@ -142,11 +163,31 @@
             </figure>
             {/if}
         </div>
+        {:else if activeTab === 'gallery' && current}
+        <div class="lg:hidden pt-main">
+            {#key current.id}
+                {#if gallery.length > 1}
+                    <button type="button" class="block w-full cursor-pointer" aria-label="Next image"
+                        onclick={() => (galleryIndex = (galleryIndex + 1) % gallery.length)}>
+                        <figure class="max-h-[60dvh] flex justify-center">
+                            <Image image={current} fit="contain" maxh="60dvh" />
+                        </figure>
+                    </button>
+                {:else}
+                    <figure class="max-h-[60dvh] flex justify-center">
+                        <Image image={current} fit="contain" maxh="60dvh" />
+                    </figure>
+                {/if}
+            {/key}
+            {#if gallery.length > 1}
+                <div class="pt-sm text-base leading-none font-bold font-tz-mono">{galleryIndex + 1}/{gallery.length}</div>
+            {/if}
+        </div>
         {/if}
     </div>
 
     <!-- tabs -->
-    <div class="flex justify-between gap-4 text-sm border-t-6 border-black pt-1" role="tablist">
+    <div class="tabs" role="tablist">
         {@render tabs()}
     </div>
 </div>

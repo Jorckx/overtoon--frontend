@@ -6,6 +6,7 @@ export type pageQueryType = {
   text?: string,
   images?: imageType;
   cover: imageType;
+  gallery?: imageType[];
   artists: artistType[];
   blocks?: string;
   seo: seoQueryType
@@ -19,6 +20,7 @@ export function getPageQuery(pageId: string) {
       text: 'page.text',
       images: getImages('page.files'),
       cover: getImages('page.cover.toFile'),
+      gallery: getImages('page.gallery.toFiles'),
       artists: {
         query: 'page.artists.toPages',
         select: {

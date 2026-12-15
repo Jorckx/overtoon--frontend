@@ -14,6 +14,16 @@
     // 2. state
     let activeTab = $state<string>('text');
 
+    // mobile gallery: one image at a time, tap for the next
+    let galleryIndex = $state(0);
+    const gallery = $derived(page.data.pageData?.gallery ?? []);
+    const current = $derived(gallery[galleryIndex] ?? gallery[0]);
+    // new artist -> back to the first image
+    $effect(() => {
+        void page.data.pageData?.id;
+        galleryIndex = 0;
+    });
+
     // 3. nav back
     // default for direct visits / reloads / arriving from elsewhere
     let backHref = $state(resolve(localizeHref('/artists')));
@@ -112,7 +122,7 @@
     >
         text
     </button>
-    <div class="flex gap-x-lg">
+    <div class="flex gap-x-sm">
         <!-- gallery tab -->
         <button type="button" role="tab"
             aria-selected={activeTab === 'gallery'}
@@ -171,17 +181,27 @@
             {/if}
         </div>
         {:else if activeTab === 'gallery'}
-        <div class="lg:hidden overflow-scroll">
-            <ul class="flex flex-col gap-y-main">
-                {#each page.data.pageData?.gallery as img (img.id)}
-                    <li>
-                        <figure>
-                            <Image image={img}/>
+        {#if current}
+        <div class="lg:hidden pt-sm">
+            {#if gallery.length > 1}
+                <div class="pb-sm text-center text-base leading-none font-bold font-tz-mono">{galleryIndex + 1}/{gallery.length}</div>
+            {/if}
+            {#key current.id}
+                {#if gallery.length > 1}
+                    <button type="button" class="block w-full cursor-pointer" aria-label="Next image"
+                        onclick={() => (galleryIndex = (galleryIndex + 1) % gallery.length)}>
+                        <figure class="max-h-[60dvh] flex justify-center">
+                            <Image image={current} fit="contain" maxh="60dvh" />
                         </figure>
-                    </li>
-                {/each}
-            </ul>
+                    </button>
+                {:else}
+                    <figure class="max-h-[60dvh] flex justify-center">
+                        <Image image={current} fit="contain" maxh="60dvh" />
+                    </figure>
+                {/if}
+            {/key}
         </div>
+        {/if}
         {/if}
     </div>
 
