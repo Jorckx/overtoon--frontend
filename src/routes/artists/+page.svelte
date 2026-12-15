@@ -107,7 +107,7 @@
         </section>
         {:else}
             <!-- filter title -->
-            <button class="ft-title cursor-pointer text-[blue] group" onclick={handleReset} bind:clientHeight={tth}>artists: <span class="group-hover:line-through">{[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</span></button>
+            <button class="ft-title cursor-pointer group" onclick={handleReset} bind:clientHeight={tth}>artists: <span class="group-hover:line-through">{[...selected, ...(query.trim() ? [`${query.trim()} …`] : [])].join(', ')}</span></button>
             <section class={['artists-grid pt-md transition-opacity duration-400', filterOpen && 'opacity-85']}>
                 <ul class="lg:gap-x-1.5 gap-x-main w-full grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 items-center">
                 {#each filtered as artist, i (i)}
