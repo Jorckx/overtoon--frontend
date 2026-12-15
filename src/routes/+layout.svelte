@@ -22,7 +22,10 @@
 
 	// 3. STATE
 	const path = $derived(deLocalizeHref(page.url.pathname));
-	const hasFooter = ['/about', '/residencies', '/activities', '/updates'];
+	// footer on every page, except the (sidebar) group and /artists
+	const noFooter = $derived(
+      page.route.id?.startsWith('/(sidebar)') || path === '/artists'
+	);
 	const hasOoo = ['/', '/artists', '/artistsalt',  '/residencies', '/activities', '/about', '/updates'];
 	const OooRight = ['/artists', '/artistsalt', '/residencies', '/activities', '/about', '/updates'];
 	const OooUp = ['/artists', '/artistsalt' ]; // add '/activities' if it has the filter
@@ -84,7 +87,7 @@
 <Ooo {slideOoo} {pushOoo} />
 {/if}
 
-{#if hasFooter.includes(path)}
+{#if !noFooter}
 	<Footer />
 {/if}
 
