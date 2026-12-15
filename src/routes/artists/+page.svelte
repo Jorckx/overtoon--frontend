@@ -99,7 +99,7 @@
     </div>
 
     {#if !hasFilter}
-        <h1 class="ft-title" bind:clientHeight={tth}>selected</h1>
+        <h1 class={["ft-title", !filterOpen ? "text-white mix-blend-difference contrast-100" : ""]} bind:clientHeight={tth} >selected artists</h1>
         <!-- current -->
         <section class={['w-full h-full min-h-0 transition-opacity duration-400', filterOpen && 'opacity-85']}>
             <!-- filtered residents are defined in the root layout load -->
