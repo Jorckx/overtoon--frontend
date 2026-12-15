@@ -59,7 +59,7 @@
                     <li><button onclick={consent.show} class="cookietoggle">cookie-instellingen</button></li>
                 </ul>
             	<ul class="nav-ter">
-            		<li>webdesign by <a href="https://studiodier.com" target="_blank">Studio Jore Dierckx</a></li>
+            		<li>webdesign / development by <a href="https://studiodier.com" target="_blank">Studio Jore Dierckx</a></li>
             	</ul>
             </div>
         </nav>

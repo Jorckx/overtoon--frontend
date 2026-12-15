@@ -70,7 +70,7 @@
         @apply mx-auto lg:max-w-300 font-tz;
     }
     .block > :global(p){
-        @apply not-last:mb-[1em] lg:text-base text-intro;
+        @apply not-last:mb-[1em] lg:text-base text-intro font-normal;
     }
     .block-type-heading {
         @apply  relative py-0  not-first:mt-[2em];
@@ -85,9 +85,11 @@
     .block-type-heading > *{
         @apply text-lg  not-last:mb-[1em];
     }
-    .block-type-heading > h3,
-    .block-type-heading > h4{
+    .block-type-heading > h3{
         @apply lg:text-intro text-md max-w-3/5 leading-none pb-main not-first:lg:pt-md;
+    }
+    .block-type-heading > h4{
+        @apply lg:text-base text-base font-bold font-marfa max-w-3/5 leading-none pb-main text-black/35;
     }
     .block-type-video, .block-type-gallery, .block-type-image {
         @apply my-md;
