@@ -14,8 +14,14 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
       },
+      // for the cache-strategy we need the version settings in the config to load the new Data.json via version.json
       version: {
-				name: child_process.execSync('git rev-parse HEAD').toString().trim()
+        //
+        name: child_process.execSync('git rev-parse HEAD').toString().trim(),
+        // Poll check: the client requests /_app/version.json every 60 seconds.
+        // If the version has changed, the next link click does a full page load
+        // instead of a client-side navigation.
+    		pollInterval: 60_000
       },
 			adapter: adapter()
 		}),
