@@ -81,7 +81,7 @@
                     in:fade={{ duration: 100, delay: 100 }}
                     out:fade={{ duration: 100 }}
                 >
-                    <li class="font-marfa font-bold text-purple-500">{newsitems[nth].category}</li>
+                    <li class="font-marfa font-bold text-indigo-400">{newsitems[nth].category}</li>
                     {#if newsitems[nth].highlightSum}
                         <li class="font-marfa font-bold ">{newsitems[nth]?.highlightSum}</li>
                     {/if}

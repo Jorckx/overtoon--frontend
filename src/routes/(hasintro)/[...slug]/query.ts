@@ -16,6 +16,7 @@ export function getPageQuery(pageId: string) {
       intro: true,
       images: getImages('page.files'),
       blocks: 'page.blocks.toBlocks',
+      parent: 'page.parent.id',
   		seo: getSeoQuery
   	}
   }

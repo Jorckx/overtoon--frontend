@@ -6,7 +6,7 @@
 {#snippet title()}
     <!-- title + subtitle -->
     <h3 class="text-md font-tz text-balance leading-tight">{item.title}</h3>
-    <h4 class="text-md text-black/35 font-tz text-balance leading-tight mb-0">{item.subtitle}</h4>
+    <h4 class="text-intro text-black/35 font-tz text-balance leading-tight mb-0 mt-sm">{@html item.intro}</h4>
 {/snippet}
 
 {#snippet dates()}
@@ -25,7 +25,7 @@
     <div class="card-date">
         {@render dates()}
         {#if item.category}
-            <p class=" text-black/35 text-intro hyphens-none leading-snug">{item.category}</p>
+            <p class=" text-indigo-400 font-bold text-intro hyphens-none leading-snug">{item.category}</p>
         {/if}
     </div>
     <div class="card-info">

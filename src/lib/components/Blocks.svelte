@@ -67,7 +67,7 @@
         @apply block;
     }
     .block-type-heading, .block-type-text, .block-type-quote {
-        @apply mx-auto lg:max-w-300 font-tz;
+        @apply lg:max-w-300 font-tz;
     }
     .block > :global(p){
         @apply not-last:mb-[1em] lg:text-base text-intro font-normal;

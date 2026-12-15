@@ -13,6 +13,7 @@ const updatesQuery = {
 		isListed: true,
 		id: true,
     title: true,
+    intro: true,
     subtitle: true,
     category: true,
     text: 'page.text.inline',
