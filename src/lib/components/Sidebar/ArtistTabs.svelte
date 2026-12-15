@@ -84,13 +84,19 @@
     <div class="sidebar-content mb-0">
         <ul>
             {#each page.data.pageData.periods as period, i (i)}
-                <li class="not-last:border-b border-black/5 font-marfa font-bold flex gap-sm items-center justify-between py-0.5">
-                    {#if period.yearonly}
-                    {formatDate(period.start, DATE_FORMATS.year)}
-                    {:else}
-                    {formatPeriod(period)}
-                    {/if}
-                    {#if period.residencetype}<span class="label">{period.residencetype}</span>{/if}
+                <li class="not-last:border-b border-black/5 font-marfa font-bold py-0.5">
+                    <svelte:element
+                        class="flex gap-sm items-center justify-between"
+                        this={page.data.pageData.periods.event?.length ? 'a' : 'div'}
+                        href={page.data.pageData.periods.event?.[0] ? page.data.pageData.periods.event[0].id : undefined}
+                    >
+                        {#if period.yearonly}
+                        {formatDate(period.start, DATE_FORMATS.year)}
+                        {:else}
+                        {formatPeriod(period)}
+                        {/if}
+                        {#if period.residencetype}<span class="label">{period.residencetype}</span>{/if}
+                    </svelte:element>
                 </li>
             {/each}
         </ul>

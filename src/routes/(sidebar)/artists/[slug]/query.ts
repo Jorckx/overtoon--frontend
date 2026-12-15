@@ -37,7 +37,13 @@ export function getPageQuery(pageId: string) {
           year: 'structureItem.start.toDate("y")',
           yearonly: 'structureItem.yearonly.toBool',
           residencetype: true,
-          event: 'structureItem.event.toPage.id'
+          event: {
+            query: 'structureItem.event.toPages',
+            select: {
+              id: true,
+              title: true
+            }
+          }
         },
       },
       presentations: {
