@@ -73,7 +73,7 @@
         @apply not-last:mb-[1em] lg:text-base text-intro;
     }
     .block-type-heading {
-        @apply  relative py-0  ;
+        @apply  relative py-0  not-first:mt-[2em];
     }
     .block-level-h2 {
         @apply bg-(--bg,--color-grey-200) w-fit md:h-(--hh) text-left mb-main ;
@@ -83,7 +83,7 @@
     }
 
     .block-type-heading > *{
-        @apply text-lg font-black not-last:mb-[1em];
+        @apply text-lg  not-last:mb-[1em];
     }
     .block-type-heading > h3,
     .block-type-heading > h4{

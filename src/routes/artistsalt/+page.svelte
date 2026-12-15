@@ -146,7 +146,6 @@
                 <p class="text-center font-tz-mono text-md text-black/35 py-sm border-b-6">no artists found…</p>
             {/if}
         </section>
-
     {/if}
     </div>
 </article>
