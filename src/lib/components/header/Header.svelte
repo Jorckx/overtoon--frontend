@@ -49,8 +49,9 @@ let closeMenu = () => {
                           href={resolve(localizeHref(deLocalizeHref(page.url.pathname), { locale }))}
                           hreflang={locale}
                           lang={locale}
+                          class="inline-block duration-300 transition-transform"
                           aria-current={locale === currentLang ? 'true' : undefined}
-                          class:font-italic={locale === currentLang}
+                          class:translate-y-[-0.25em]={locale === currentLang}
                           data-sveltekit-reload
                         >{locale}</a>
                       </li>
