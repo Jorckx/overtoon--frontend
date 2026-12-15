@@ -27,7 +27,7 @@ const toEndTime = ({ start, end, yearonly }: Period) => {
  * Each returned resident gets a single `period` (the active one, else the most recently ended one).
  * Residents with only upcoming periods are left out.
  */
-export function splitResidents<T extends ResidentInput>(residents: T[], now: number, limit = 5) {
+export function splitResidents<T extends ResidentInput>(residents: T[], now: number, limit = 3) {
 	const normalized = residents.flatMap((r) => {
 		const periods = (r.periods ?? [])
 			.map((p) => ({ start: toTime(p.start), end: toEndTime(p), raw: p }))

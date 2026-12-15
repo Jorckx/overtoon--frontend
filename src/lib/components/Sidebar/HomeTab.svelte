@@ -101,11 +101,11 @@
 {/snippet}
 <!-- Markup -->
 <!-- headline -->
-<div class="font-tz text-intro">
+<div class="font-tz text-base">
     {page.data.pageData?.headline}
 </div>
 <!-- sections -->
-<div class="flex flex-col justify-end gap-y-lg">
+<div class="flex flex-col justify-end gap-y-md">
     {#if page.data.pageData?.news.length }
     <figure class="sidebar-section">
         <header class="sidebar-header flex justify-between">
