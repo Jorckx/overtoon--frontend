@@ -160,7 +160,7 @@
         @apply lg:w-(--page-w-inner) lg:mt-md first-of-type:mt-md lg:px-main;
     }
     .year-title {
-        @apply py-sm font-tz-mono lg:text-intro text-md leading-none text-left lg:border-b-6;
+        @apply lg:py-sm py-md font-tz-mono lg:text-intro text-md leading-none lg:text-left lg:border-b-6;
     }
     .filter-wrapper{
         @apply fixed bg-linear-to-r from-(--thm) via-white to-(--thm) bottom-0 left-0 right-0 z-1000;

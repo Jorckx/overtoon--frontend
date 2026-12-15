@@ -43,6 +43,35 @@ export function getPageQuery(pageId: string) {
           links: true
         },
       },
+      specs: {
+        query: 'page.specs.toStructure',
+        select: {
+          description: 'structureItem.description.inline',
+          label: true,
+          names: {
+            query: 'structureItem.names.toStructure',
+            select: {
+              name: 'structureItem.name.inline',
+              link: 'structureItem.link',
+            }
+          }
+        },
+      },
+      featuring: {
+        query: 'page.featuring.toStructure',
+        select: {
+          description: 'structureItem.description.inline',
+          label: true,
+          names: {
+            query: 'structureItem.names.toStructure',
+            select: {
+              name: 'structureItem.name.inline',
+              link: 'structureItem.link',
+            }
+          }
+
+        },
+      },
       blocks: 'page.blocks.toBlocks',
   		seo: getSeoQuery
   	}

@@ -43,7 +43,7 @@
         class="tab-button {activeTab === 'details' ? '' : 'opacity-35'}"
         onclick={() => (activeTab = 'details')}
     >
-       details
+       info & links
     </button>
     {/if}
 {/snippet}
@@ -58,6 +58,44 @@
                     <a href={link.id}>
                         {link.label}
                     </a>
+                </li>
+            {/each}
+        </ul>
+    </div>
+{/snippet}
+{#snippet specs()}
+    <header class="sidebar-header justify-end">
+            <h3>Specifications</h3>
+    </header>
+    <div class="sidebar-content">
+        <ul>
+            {#each page.data.pageData.specs as spec, i (i)}
+                <li class="not-last:border-b border-black/10 justify-start py-0.5">
+                    {spec.description} {spec.label}
+                    <span>
+                    {#each spec.names as name, i (i)}
+                        {name.name}
+                    {/each}
+                    </span>
+                </li>
+            {/each}
+        </ul>
+    </div>
+{/snippet}
+{#snippet featuring()}
+    <header class="sidebar-header justify-end">
+            <h3>Credits</h3>
+    </header>
+    <div class="sidebar-content">
+        <ul>
+            {#each page.data.pageData.featuring as spec, i (i)}
+                <li class="not-last:border-b border-black/10 justify-start py-0.5">
+                    {spec.description} {spec.label}
+                    <span>
+                    {#each spec.names as name, i (i)}
+                        {name.name}
+                    {/each}
+                    </span>
                 </li>
             {/each}
         </ul>
@@ -93,6 +131,16 @@
                 {@render links()}
             </figure>
             {/if}
+            {#if page.data.pageData?.specs.length}
+            <figure>
+                {@render specs()}
+            </figure>
+            {/if}
+            {#if page.data.pageData?.featuring.length}
+            <figure>
+                {@render featuring()}
+            </figure>
+            {/if}
         </div>
         {/if}
     </div>
@@ -102,16 +150,3 @@
         {@render tabs()}
     </div>
 </div>
-
-<style>
-    @reference "#lib/styles/app.css";
-    .desc :global(p){
-        @apply mb-[1em];
-    }
-    .desc {
-        padding-bottom: 2rem;
-        /* fade the last 4rem to transparent */
-          -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
-                  mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
-    }
-</style>

@@ -119,7 +119,7 @@
         @apply lg:px-sm!;
     }
     .card-wrapper.archive .artist-name > h3{
-        @apply lg:text-base text-intro leading-tight;
+        @apply lg:text-base text-md leading-none lg:leading-tight;
     }
     .card-wrapper.archive .artist-name,
     .card-wrapper.archive .artist-latest li {

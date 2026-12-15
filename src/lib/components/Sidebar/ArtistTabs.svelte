@@ -53,8 +53,8 @@
         <ul>
             {#each page.data.pageData.presentations as presentation (presentation.id)}
                 <li class="not-last:border-b border-black/10 flex gap-4 justify-between py-0.5">
-                    <a href={resolve(presentation.id)}>
-                        {presentation.desc}
+                    <a href={resolve(presentation.link)}>
+                        {@html presentation.text}
                     </a>
                 </li>
             {/each}

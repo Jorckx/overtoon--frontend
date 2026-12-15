@@ -56,7 +56,7 @@
 {#if options.length > 1}
   <div bind:this={root} class={["w-full flex flex-col", open ? 'open' : '']}>
       <!-- toggle + aside (e.g. search) side by side -->
-      <div class="lg:gap-main gap-0.5 grid grid-cols-2 w-full lg:grid-cols-[minmax(0,1fr)_var(--sidebar-w-inner)]">
+      <div class="lg:gap-main gap-main grid grid-cols-2 w-full lg:grid-cols-[minmax(0,1fr)_var(--sidebar-w-inner)]">
         <button
           bind:this={trigger}
           type="button"
@@ -67,7 +67,7 @@
           {open ? '↓' : '↑'}&nbsp;filter by year
         </button>
         {#if aside}
-        <div class={['border-l-0 lg:border-t-2 border-t-4', open ? 'lg:border-t-6 lg:border-b-6 border-b-4' : '']}>{@render aside()}</div>
+            <div class={['border-l-0 lg:border-t-2 border-t-4', open ? 'lg:border-t-6 lg:border-b-6 border-b-4' : '']}>{@render aside()}</div>
         {/if}
       </div>
     <!-- list: expands the banner upwards -->
