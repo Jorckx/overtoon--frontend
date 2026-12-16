@@ -1,7 +1,9 @@
 import { useKqlQuery, type KqlPaginated } from '#lib/utils/useKirby.js';
-import { DEFAULT_LANG, LANGS } from '#lib/utils/i18n.js';
+// import { DEFAULT_LANG, LANGS } from '#lib/utils/i18n.js';
+import {locales, baseLocale } from '#lib/paraglide/runtime.js';
 
-export const SITE = 'https://4hoog.be';
+
+export const SITE = 'https://overtoon.org';
 
 export type Alternate = { hreflang: string; href: string };
 export type Entry = { loc: string; lastmod?: string; alternates?: Alternate[] };
@@ -76,7 +78,7 @@ export function sitemapIndex(entries: Entry[]): string {
 
 const urlFor = (lang: string | null, uri: string, prefix: string): string => {
 	const path = uri === 'home' ? '' : `/${uri}`;
-	const langPrefix = lang && lang !== DEFAULT_LANG ? `/${lang}` : '';
+	const langPrefix = lang && lang !== baseLocale ? `/${lang}` : '';
 	return `${SITE}${langPrefix}${prefix}${path}`;
 };
 
@@ -87,8 +89,8 @@ export async function kqlSitemap(
 	query: string,
 	{ prefix = '' }: { prefix?: string } = {}
 ): Promise<Entry[]> {
- 	const multilang = LANGS.length > 1;
-  const langs: (string | null)[] = multilang ? [...LANGS] : [null];
+ 	const multilang = locales.length > 1;
+  const langs: (string | null)[] = multilang ? [...locales] : [null];
 
 	const perLang = await Promise.all(
 		langs.map(async (lang) => {
@@ -129,7 +131,7 @@ export async function kqlSitemap(
 				hreflang: v.lang as string,
 				href: urlFor(v.lang, v.uri, prefix)
 			}));
-			const fallback = variants.find((v) => v.lang === DEFAULT_LANG) ?? variants[0];
+			const fallback = variants.find((v) => v.lang === baseLocale) ?? variants[0];
 			alternates.push({
 				hreflang: 'x-default',
 				href: urlFor(fallback.lang, fallback.uri, prefix)
