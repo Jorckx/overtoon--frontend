@@ -14,7 +14,7 @@ type KqlResult = KqlPaginated<KqlPage> | KqlPage[] | null | undefined;
 export const SITEMAPS = {
 	pages: { query: 'site.pages.listed' },
 	residencies: { query: "page('residencies').children.listed" },
-	news: { query: "page('news').children.listed" },
+	updates: { query: "page('updates').children.listed" },
 	artists: { query: "page('artists').children.listed" }
 } as const;
 
@@ -54,7 +54,6 @@ export function urlset(entries: Entry[]): string {
 
 	return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-   	'<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>',
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
 		...urls,
 		'</urlset>'
@@ -69,7 +68,6 @@ export function sitemapIndex(entries: Entry[]): string {
 
 	return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>',
 		'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
 		...items,
 		'</sitemapindex>'
